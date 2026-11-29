@@ -326,6 +326,23 @@ const anomalies = {
   patterns: [{ node: "MNG1101", type: "price_spike", count: 1 }],
 };
 
+const history = {
+  schemaVersion: "1.0",
+  dateCount: regionalDates.length,
+  dates: regionalDates,
+  dateStatus: regional.dateStatus,
+  periodCount: 50,
+  monthCount: 12,
+  nodes: regionalSeeds.map((seed) => ({
+    code: seed.code,
+    negativeBits: "AA==",
+    periodProfile: Array.from({ length: 600 }, (_, index) => seed.base + (index % 12)),
+  })),
+  marketByDate: regionalDates.map((_, index) => [index, 60 + index * 4, 58 + index * 4, 48 + index * 4, 72 + index * 4, 0, regionalSeeds.length, 8.4]),
+  marketPeriodByDate: regionalDates.map((_, index) => Array.from({ length: 50 }, (_, period) => (period === 49 ? null : 40 + index * 3 + period))),
+  notes: { marketByDate: "test fixture" },
+};
+
 const payloads: Record<string, unknown> = {
   "data/sample-summary.json": summary,
   "data/v1/manifest.json": manifest,
@@ -336,6 +353,7 @@ const payloads: Record<string, unknown> = {
   "data/v1/regional.json": regional,
   "data/geo/nz-coastline.json": coastline,
   "data/v1/anomalies.json": anomalies,
+  "data/v1/history.json": history,
 };
 
 function clickNav(name: string) {
@@ -372,6 +390,7 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByText("Data freshness")).toBeTruthy();
     expect(screen.getAllByText(/19 Nov 2026/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/CC BY 4.0/).length).toBeGreaterThan(0);
+    expect(document.querySelectorAll(".market-ribbon__item").length).toBe(4);
   });
 
   it("supports price explorer range and all-node selection", async () => {
@@ -417,8 +436,12 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getAllByText(/NZ\$/).length).toBeGreaterThan(0);
 
     clickNav("History");
-    expect(await screen.findByText(/Three years/)).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Historical analytics/i })).toBeTruthy();
     expect(screen.getByText("Coverage spine")).toBeTruthy();
+    expect(screen.getByRole("region", { name: "Exploration controls" })).toBeTruthy();
+    expect(screen.getByText("Long-term trend")).toBeTruthy();
+    expect(screen.getByText("Calendar heatmap")).toBeTruthy();
+    expect(screen.getByText("Time-of-day heatmap")).toBeTruthy();
 
     fireEvent.mouseEnter(screen.getByRole("button", { name: "Data gap: Dec 25" }));
     expect(await screen.findByText(/31 missing days/)).toBeTruthy();
@@ -449,5 +472,57 @@ describe("PowerWatch frontend foundation", () => {
     fireEvent.change(screen.getByLabelText("Filter severity"), { target: { value: "low" } });
     expect(screen.getByText(/1 matching/)).toBeTruthy();
     expect(screen.getByText("Price context unavailable")).toBeTruthy();
+  });
+
+  it("explores historical ranges, compares nodes and exposes exports", async () => {
+    render(<App />);
+    await screen.findByRole("heading", { name: /market has a pulse/i });
+    clickNav("History");
+    expect(await screen.findByText("Long-term trend")).toBeTruthy();
+
+    expect(await screen.findByRole("img", { name: /Historical price trend by month/ })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Daily" }));
+    expect(screen.getByRole("img", { name: /Historical price trend by day/ })).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText("Add node to comparison"), { target: { value: "MNG1101" } });
+    expect(screen.getByText(/1 selected nodes/)).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Mean price by calendar month and trading period" })).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText("Calendar heatmap metric"), { target: { value: "negative" } });
+    expect(screen.getAllByText(/negative node-days/i).length).toBeGreaterThan(0);
+
+    fireEvent.change(screen.getByLabelText("From"), { target: { value: "2026-11-20" } });
+    expect(screen.getByText(/3 values/)).toBeTruthy();
+
+    const calendarCell = document.querySelector(".calendar-heatmap__cell") as HTMLElement;
+    const periodCell = document.querySelector(".period-heatmap__row button") as HTMLElement;
+    const readouts = document.querySelectorAll(".history-readout");
+    fireEvent.mouseEnter(calendarCell);
+    expect(readouts[0].textContent).not.toContain("Hover a day");
+    expect(readouts[1].textContent).toContain("Hover a cell");
+    fireEvent.mouseEnter(periodCell);
+    expect(readouts[1].textContent).not.toContain("Hover a cell");
+    fireEvent.mouseLeave(document.querySelector(".calendar-heatmap") as HTMLElement);
+    expect(readouts[0].textContent).toContain("Hover a day");
+
+    const originalCreate = URL.createObjectURL;
+    const originalRevoke = URL.revokeObjectURL;
+    const createObjectURL = vi.fn(() => "blob:test");
+    const revokeObjectURL = vi.fn();
+    const anchorClick = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    Object.defineProperty(URL, "createObjectURL", { configurable: true, value: createObjectURL });
+    Object.defineProperty(URL, "revokeObjectURL", { configurable: true, value: revokeObjectURL });
+    fireEvent.click(screen.getByRole("button", { name: "Export daily CSV" }));
+    expect(createObjectURL).toHaveBeenCalledTimes(1);
+    fireEvent.click(screen.getByRole("button", { name: "Export summary CSV" }));
+    expect(createObjectURL).toHaveBeenCalledTimes(2);
+    expect(revokeObjectURL).toHaveBeenCalledTimes(2);
+    anchorClick.mockRestore();
+    Object.defineProperty(URL, "createObjectURL", { configurable: true, value: originalCreate });
+    Object.defineProperty(URL, "revokeObjectURL", { configurable: true, value: originalRevoke });
+
+    fireEvent.click(screen.getByRole("button", { name: /Mangere · MNG1101 ×/ }));
+    expect(screen.queryByText(/1 selected nodes/)).toBeNull();
+    expect(screen.getByText("Anomaly lens")).toBeTruthy();
   });
 });

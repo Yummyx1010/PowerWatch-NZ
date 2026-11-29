@@ -13,6 +13,7 @@ from .anomalies import write_anomaly_payload
 from .config import NSP_TABLE_BLOB, UNIQUE_REPRESENTATIVE_NODES
 from .download import fetch_file
 from .history import coverage_summary, load_manifest, mark_processed, spec_from_entry, write_json
+from .history_analytics import write_history_payload
 from .nodes import load_node_mapping
 from .overview import write_overview_payload
 from .quality import aggregate_quality, validate_source
@@ -186,6 +187,10 @@ def build_history(
         Path(processed_dir),
         mapping_path,
         Path(public_dir) / "anomalies.json",
+    )
+    write_history_payload(
+        Path(processed_dir),
+        Path(public_dir) / "history.json",
     )
 
     return {

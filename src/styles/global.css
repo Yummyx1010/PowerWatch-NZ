@@ -3,6 +3,7 @@
 @import "./overview.css";
 @import "./regions.css";
 @import "./anomalies.css";
+@import "./history.css";
 
 *,
 *::before,

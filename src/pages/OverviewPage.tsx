@@ -156,22 +156,22 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
         ) : null}
 
         <div className="market-ribbon" aria-label="Market-wide and selected-node metrics">
-          <div>
+          <div className="market-ribbon__item">
             <span className="market-ribbon__label"><i aria-hidden="true" /> Market mean</span>
             <strong className="market-ribbon__value">{formatNzd(marketMean)}</strong>
             <span className="market-ribbon__hint">All {formatCount(withLatest.length)} priced nodes · NZ$/MWh</span>
           </div>
-          <div>
+          <div className="market-ribbon__item">
             <span className="market-ribbon__label"><i aria-hidden="true" /> Market median</span>
             <strong className="market-ribbon__value">{formatNzd(marketMedian)}</strong>
             <span className="market-ribbon__hint">Robust centre of today's node distribution</span>
           </div>
-          <div>
+          <div className="market-ribbon__item">
             <span className="market-ribbon__label"><i className="interim" aria-hidden="true" /> Selected mean</span>
             <strong className="market-ribbon__value">{formatNzd(selectedMean)}</strong>
             <span className="market-ribbon__hint">{formatCount(selectedCodes.length)} selected nodes · NZ$/MWh</span>
           </div>
-          <div>
+          <div className="market-ribbon__item">
             <span className="market-ribbon__label"><i aria-hidden="true" /> Selected spread</span>
             <strong className="market-ribbon__value">{formatNzd(selectedSpread)}</strong>
             <span className="market-ribbon__hint">Within current selection · NZ$/MWh</span>

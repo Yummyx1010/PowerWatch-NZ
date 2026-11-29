@@ -18,7 +18,7 @@ function Shell() {
     overview: <OverviewPage navigate={navigate} />,
     regions: <RegionsPage />,
     anomalies: <AnomaliesPage />,
-    history: <HistoryPage />,
+    history: <HistoryPage navigate={navigate} />,
     method: <MethodPage />,
   }[route];
 

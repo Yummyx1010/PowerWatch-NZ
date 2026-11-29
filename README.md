@@ -1,7 +1,7 @@
 # NZ PowerWatch
 
 A modern, public-data product for exploring New Zealand's wholesale electricity market.
-Current scope: **M0–M5**, including the full-node wholesale history, Market Overview, Regional Intelligence and explainable anomaly detection.
+Current scope: **M0–M6**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection and interactive historical analytics.
 
 ## What works
 
@@ -17,6 +17,9 @@ Current scope: **M0–M5**, including the full-node wholesale history, Market Ov
 - Anomaly Intelligence with explainable spike/volatility/divergence detection, separate
   negative-price market events, interactive timeline, filtering, event details, recurring patterns
   and simultaneous clusters; summaries are integrated into Overview and Regions.
+- Historical Analytics with custom date/node ranges, trend granularities, repeating patterns,
+  year-over-year and node comparisons, distributions, duration/volatility views, calendar and
+  time-of-day heatmaps, M5 anomaly filtering and CSV exports (M6).
 - Python pipeline with ~3 years of official Electricity Authority price data (M1).
 - Incremental, checksummed downloads with an explicit manifest covering 58 source files.
 - DST-exact trading-period timestamps (46/48/50 periods), Final vs Interim price status, and

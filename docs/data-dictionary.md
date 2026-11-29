@@ -65,6 +65,11 @@ Raw files remain untouched in `data/raw/`; standardised records live in
   `market_event_only` or `mixed`), a `dominantType`, and event IDs capped at 40 entries. The
   frontend draws event price context from the existing full-history `regional.json` series; no
   duplicate price arrays are added to this payload.
+- `public/data/v1/history.json` (M6): lazy-loaded analytics payload with the shared dates/status
+  array, per-date market aggregates, cross-node means for trading periods 1–50, per-node
+  month×period profiles, and base64 negative-day bitsets aligned to the shared dates. The
+  frontend combines it with the daily means in `regional.json` for custom-range queries, heatmaps,
+  distributions, comparisons, anomaly filtering and CSV exports.
 - `public/data/geo/nz-coastline.json`: simplified Natural Earth 110m New Zealand coastline
   (public domain), used as the geographically accurate base map for the interactive Regions map.
 - `public/data/v1/overview.json` (M3): recent half-hour rows for the three representative nodes
