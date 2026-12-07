@@ -1,7 +1,7 @@
 # NZ PowerWatch
 
 A modern, public-data product for exploring New Zealand's wholesale electricity market.
-Current scope: **M0–M6**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection and interactive historical analytics.
+Current scope: **M0–M7**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection, interactive historical analytics and an offline LightGBM next-day forecast workspace.
 
 ## What works
 
@@ -20,6 +20,10 @@ Current scope: **M0–M6**, including the full-node wholesale history, Market Ov
 - Historical Analytics with custom date/node ranges, trend granularities, repeating patterns,
   year-over-year and node comparisons, distributions, duration/volatility views, calendar and
   time-of-day heatmaps, M5 anomaly filtering and CSV exports (M6).
+- Forecast Intelligence workspace with offline LightGBM next-day nodal price forecasts,
+  calibrated prediction intervals, out-of-sample backtests, frozen model provenance, baseline and
+  walk-forward evaluation, grouped diagnostics and explainability (M7-A/B). No additional model
+  families, external datasets or multi-horizon forecasts are included.
 - Python pipeline with ~3 years of official Electricity Authority price data (M1).
 - Incremental, checksummed downloads with an explicit manifest covering 58 source files.
 - DST-exact trading-period timestamps (46/48/50 periods), Final vs Interim price status, and
@@ -57,6 +61,8 @@ python -m pipeline.cli status
 python -m pipeline.cli profile data/raw/20261119_FinalEnergyPrices.csv
 python -m pipeline.cli download          # M0 small samples only
 python -m pipeline.cli export            # M0 committed sample + summary JSON
+python -m pipeline.cli forecast train    # train M7 LightGBM + write static forecasts
+python -m pipeline.cli forecast infer    # regenerate forecasts from persisted model only
 ```
 
 ### 3. Run the frontend

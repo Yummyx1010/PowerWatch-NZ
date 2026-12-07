@@ -11,6 +11,7 @@ from .build import build_history
 from .config import HISTORY_END, HISTORY_START, SAMPLE_DOWNLOADS
 from .download import describe_sample, download_samples
 from .export import write_frontend_summary, write_price_sample
+from .forecast import infer_forecast, train_forecast
 from .history import DEFAULT_MANIFEST, load_manifest, sync_sources
 from .profile import profile_price_csv, read_price_csv
 
@@ -21,6 +22,9 @@ DEFAULT_PROCESSED = Path("data/processed")
 DEFAULT_PUBLIC_V1 = Path("public/data/v1")
 DEFAULT_QUALITY = Path("data/quality-report.json")
 DEFAULT_SOURCES_QUALITY = Path("data/quality-by-source.json")
+DEFAULT_MODEL_DIR = Path("artifacts/forecast")
+DEFAULT_FORECASTS = Path("public/data/v1/forecasts.json")
+DEFAULT_MODEL_REPORT = Path("docs/forecast-model.md")
 
 
 def _download(args: argparse.Namespace) -> None:
@@ -119,6 +123,43 @@ def _status(args: argparse.Namespace) -> None:
     print(json.dumps(payload, indent=2, ensure_ascii=False))
 
 
+def _forecast_train(args: argparse.Namespace) -> None:
+    result = train_forecast(
+        processed_dir=Path(args.processed_dir),
+        model_dir=Path(args.model_dir),
+        output_path=Path(args.output),
+        report_path=Path(args.report),
+        manifest_path=Path(args.manifest) if args.manifest else None,
+        history_days=args.history_days,
+    )
+    test = result["evaluation"]["test"]
+    point = test["models"]["lightgbm_p50"]
+    print(
+        f"model={result['metadata']['modelVersion']} "
+        f"training_seconds={result['metadata']['trainingTimeSeconds']} "
+        f"test_mae={point['mae']} baseline_mae={test['baselines']['persistence']['mae']} "
+        f"interval_coverage={test['interval']['empiricalCoverage']}"
+    )
+    print(f"forecasts: {args.output}")
+    print(f"model artifacts: {args.model_dir}")
+    print(f"model card: {args.report}")
+
+
+def _forecast_infer(args: argparse.Namespace) -> None:
+    payload = infer_forecast(
+        processed_dir=Path(args.processed_dir),
+        model_dir=Path(args.model_dir),
+        output_path=Path(args.output),
+        history_days=args.history_days,
+        manifest_path=Path(args.manifest) if args.manifest else None,
+    )
+    print(
+        f"forecasts={len(payload['nodes'])} generated_at={payload['generatedAt']} "
+        f"stale={payload['isStale']} model={payload['modelVersion']}"
+    )
+    print(f"forecasts: {args.output}")
+
+
 def _add_sync_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--start", default=HISTORY_START.isoformat())
     parser.add_argument("--end", default=HISTORY_END.isoformat())
@@ -178,6 +219,26 @@ def build_parser() -> argparse.ArgumentParser:
     status_parser = subparsers.add_parser("status", help="Print manifest coverage and source status")
     status_parser.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     status_parser.set_defaults(handler=_status)
+
+    forecast_parser = subparsers.add_parser("forecast", help="Train or run the offline M7 forecast model")
+    forecast_commands = forecast_parser.add_subparsers(dest="forecast_command", required=True)
+
+    forecast_train = forecast_commands.add_parser("train", help="Train LightGBM and write static forecasts")
+    forecast_train.add_argument("--processed-dir", default=str(DEFAULT_PROCESSED))
+    forecast_train.add_argument("--model-dir", default=str(DEFAULT_MODEL_DIR))
+    forecast_train.add_argument("--output", default=str(DEFAULT_FORECASTS))
+    forecast_train.add_argument("--report", default=str(DEFAULT_MODEL_REPORT))
+    forecast_train.add_argument("--manifest", default=str(DEFAULT_PUBLIC_V1 / "manifest.json"))
+    forecast_train.add_argument("--history-days", type=int, default=30)
+    forecast_train.set_defaults(handler=_forecast_train)
+
+    forecast_infer = forecast_commands.add_parser("infer", help="Generate forecasts from persisted artifacts")
+    forecast_infer.add_argument("--processed-dir", default=str(DEFAULT_PROCESSED))
+    forecast_infer.add_argument("--model-dir", default=str(DEFAULT_MODEL_DIR))
+    forecast_infer.add_argument("--output", default=str(DEFAULT_FORECASTS))
+    forecast_infer.add_argument("--manifest", default=str(DEFAULT_PUBLIC_V1 / "manifest.json"))
+    forecast_infer.add_argument("--history-days", type=int, default=30)
+    forecast_infer.set_defaults(handler=_forecast_infer)
 
     return parser
 

@@ -1046,6 +1046,7 @@ button.coverage-strip__tick:focus-visible {
 }
 
 @media (max-width: 560px) {
+  .site-header__right .status-pill { display: none; }
   .status-pill { font-size: 0.62rem; padding: 6px 9px; }
   .page-intro h1 { font-size: clamp(2.3rem, 12vw, 3.4rem); }
   .stat-rail { grid-template-columns: 1fr; }

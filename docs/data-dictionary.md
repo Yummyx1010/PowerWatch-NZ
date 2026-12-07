@@ -70,6 +70,12 @@ Raw files remain untouched in `data/raw/`; standardised records live in
   month×period profiles, and base64 negative-day bitsets aligned to the shared dates. The
   frontend combines it with the daily means in `regional.json` for custom-range queries, heatmaps,
   distributions, comparisons, anomaly filtering and CSV exports.
+- `public/data/v1/forecasts.json` (M7-A): static next-day nodal daily-mean forecasts from the
+  persisted LightGBM residual model. Contains model/feature versions, generated and data versions,
+  stale status, evaluation summary, and per-node p10/p50/p90 values with actual values where
+  published. Every forecast row is `valueKind = model_output` and `illustrative = false`; no
+  illustrative placeholders are emitted. The trained boosters, feature definitions, calibration
+  and full metrics are persisted separately under `artifacts/forecast/`.
 - `public/data/geo/nz-coastline.json`: simplified Natural Earth 110m New Zealand coastline
   (public domain), used as the geographically accurate base map for the interactive Regions map.
 - `public/data/v1/overview.json` (M3): recent half-hour rows for the three representative nodes

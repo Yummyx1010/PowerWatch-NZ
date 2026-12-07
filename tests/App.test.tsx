@@ -343,6 +343,100 @@ const history = {
   notes: { marketByDate: "test fixture" },
 };
 
+const forecasts = {
+  schemaVersion: "1.0",
+  modelVersion: "m7-test-residual-v2",
+  featureVersion: "m7-test-features-v1",
+  generatedAt: "2026-12-06T00:00:00+00:00",
+  generatedFor: "2026-12-06",
+  asOf: "2026-11-22",
+  dataVersion: "2026-11-23",
+  staleAfterDays: 7,
+  isStale: true,
+  staleReason: "data version is 13 days old",
+  dataAgeDays: 13,
+  source: "offline_lightgbm_model",
+  model: {
+    version: "m7-test-residual-v2",
+    featureVersion: "m7-test-features-v1",
+    hashes: { "model_50.txt": "abcdef1234567890" },
+    calibration: { lowerOffset: -2, upperOffset: 3 },
+    testSetStatus: "development_holdout_indirectly_used_for_model_selection",
+    experimentHistory: ["direct target rejected", "residual target adopted"],
+    futureEvaluationStrategy: "prospective frozen evaluation",
+    pointInTimeAudit: { passed: true },
+    featureImportance: [{ feature: "lag_1", gain: 100 }, { feature: "cross_median", gain: 80 }],
+    walkForward: [{
+      name: "wf-test",
+      protocol: { test_start: "2026-01-01", test_end: "2026-03-31" },
+      rows: {},
+      seconds: 1,
+      evaluation: {
+        evaluatedSamples: 10,
+        models: { lightgbm_p50: { mae: 12 } },
+        baselines: { persistence: { mae: 14 } },
+        interval: { empiricalCoverage: 0.9 },
+      },
+    }],
+    evaluation: {
+      test: {
+        evaluatedSamples: 10,
+        models: { lightgbm_p50: { mae: 12 } },
+        baselines: {
+          lag7: { mae: 20 }, anchor: { mae: 14 }, rolling7: { mae: 15 },
+          seasonal: { mae: 30 }, persistence: { mae: 14 },
+        },
+        groups: {
+          season: { Summer: { count: 10, model: { mae: 12 }, persistence: { mae: 14 }, interval: { empiricalCoverage: 0.9 } } },
+          month: { "01": { count: 10, model: { mae: 12 }, persistence: { mae: 14 }, interval: { empiricalCoverage: 0.9 } } },
+        },
+      },
+    },
+    limitations: ["extreme events are not reliably predicted"],
+  },
+  evaluation: {
+    test: {
+      evaluatedSamples: 10,
+      models: { lightgbm_p50: { mae: 12 } },
+      baselines: {
+        lag7: { mae: 20 }, anchor: { mae: 14 }, rolling7: { mae: 15 },
+        seasonal: { mae: 30 }, persistence: { mae: 14 },
+      },
+      groups: {
+        season: { Summer: { count: 10, model: { mae: 12 }, persistence: { mae: 14 }, interval: { empiricalCoverage: 0.9 } } },
+        month: { "01": { count: 10, model: { mae: 12 }, persistence: { mae: 14 }, interval: { empiricalCoverage: 0.9 } } },
+      },
+    },
+  },
+  predictionInterval: {
+    nominalCoverage: 0.9,
+    empiricalCoverage: 0.92,
+    averageWidth: 20,
+    intervalScore: 24,
+    quantileLossP10: 4,
+    quantileLossP50: 6,
+    quantileLossP90: 5,
+    quantileConsistency: 1,
+    count: 10,
+  },
+  developmentHoldoutNotice: "development holdout only",
+  recordComposition: {
+    total: 3,
+    historicalBacktest: 2,
+    operationalForecast: 1,
+    unpublishedTarget: 0,
+    distinctNodes: 2,
+    distinctTargetDates: 2,
+  },
+  schemaConsistency: { allTargetDatesAreNextCalendarDay: true, allValuesAreModelOutputs: true, noIllustrativeValues: true },
+  nodes: [
+    { node: "MNG1101", label: "Mangere", featureDate: "2026-11-19", targetDate: "2026-11-20", forecastDate: "2026-11-20", p10: 40, p50: 50, p90: 60, actual: 52, observedPrice: 52, isObserved: true, absoluteError: 2, recordKind: "historical_backtest", targetStatus: "Final", isFuture: false, valueKind: "model_output", illustrative: false },
+    { node: "MNG1101", label: "Mangere", featureDate: "2026-11-22", targetDate: "2026-11-23", forecastDate: "2026-11-23", p10: 44, p50: 55, p90: 66, actual: null, observedPrice: null, isObserved: false, absoluteError: null, recordKind: "operational_forecast", targetStatus: "unpublished", isFuture: true, valueKind: "model_output", illustrative: false },
+    { node: "OTA2201", label: "Otahuhu", featureDate: "2026-11-19", targetDate: "2026-11-20", forecastDate: "2026-11-20", p10: 48, p50: 58, p90: 68, actual: 60, observedPrice: 60, isObserved: true, absoluteError: 2, recordKind: "historical_backtest", targetStatus: "Final", isFuture: false, valueKind: "model_output", illustrative: false },
+  ],
+  notes: {},
+};
+
 const payloads: Record<string, unknown> = {
   "data/sample-summary.json": summary,
   "data/v1/manifest.json": manifest,
@@ -354,6 +448,7 @@ const payloads: Record<string, unknown> = {
   "data/geo/nz-coastline.json": coastline,
   "data/v1/anomalies.json": anomalies,
   "data/v1/history.json": history,
+  "data/v1/forecasts.json": forecasts,
 };
 
 function clickNav(name: string) {
@@ -406,7 +501,7 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByRole("button", { name: "Remove Mangere" })).toBeTruthy();
   });
 
-  it("navigates to all five page foundations", async () => {
+  it("navigates to all six page foundations", async () => {
     render(<App />);
     await screen.findByRole("heading", { name: /market has a pulse/i });
 
@@ -446,6 +541,11 @@ describe("PowerWatch frontend foundation", () => {
     fireEvent.mouseEnter(screen.getByRole("button", { name: "Data gap: Dec 25" }));
     expect(await screen.findByText(/31 missing days/)).toBeTruthy();
     expect(screen.getByText(/published as incomplete/)).toBeTruthy();
+
+    clickNav("Forecast");
+    expect(await screen.findByRole("heading", { name: /Forecast workspace/i })).toBeTruthy();
+    expect(screen.getByText(/stale model snapshot/i)).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Actual and predicted nodal daily mean prices/i })).toBeTruthy();
 
     clickNav("Method");
     expect(await screen.findByText(/Receipts, not/)).toBeTruthy();
@@ -524,5 +624,29 @@ describe("PowerWatch frontend foundation", () => {
     fireEvent.click(screen.getByRole("button", { name: /Mangere · MNG1101 ×/ }));
     expect(screen.queryByText(/1 selected nodes/)).toBeNull();
     expect(screen.getByText("Anomaly lens")).toBeTruthy();
+  });
+
+  it("explores forecast records, freshness and provenance", async () => {
+    render(<App />);
+    await screen.findByRole("heading", { name: /market has a pulse/i });
+    clickNav("Forecast");
+    expect(await screen.findByRole("heading", { name: /Forecast workspace/i })).toBeTruthy();
+
+    expect(screen.getByRole("alert").textContent).toMatch(/stale/i);
+    expect(screen.getByText("Walk-forward stability")).toBeTruthy();
+    expect(screen.getByText("Uncertainty")).toBeTruthy();
+    expect(screen.getByText("Model explainability")).toBeTruthy();
+    expect(screen.getByText("Same weekday last week")).toBeTruthy();
+    expect(screen.getAllByText("Summer").length).toBeGreaterThan(0);
+    expect(screen.getByRole("img", { name: /Actual and predicted nodal daily mean prices/i })).toBeTruthy();
+
+    fireEvent.change(screen.getByLabelText("Forecast node"), { target: { value: "OTA2201" } });
+    expect(screen.getByText(/Otahuhu · latest/)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Backtests" }));
+    expect(screen.getAllByText("Out-of-sample backtest").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Stale operational snapshot")).toBeNull();
+
+    expect(screen.getByText(/Methodology, experiment history and limitations/i)).toBeTruthy();
   });
 });

@@ -138,7 +138,7 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
             </aside>
             <a
               className="page-header__method"
-              href={ROUTES[4].path}
+              href={ROUTES.find((route) => route.id === "method")?.path ?? "#/method"}
               onClick={(event) => {
                 event.preventDefault();
                 navigate("method");

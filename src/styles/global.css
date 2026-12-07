@@ -4,6 +4,7 @@
 @import "./regions.css";
 @import "./anomalies.css";
 @import "./history.css";
+@import "./forecast.css";
 
 *,
 *::before,

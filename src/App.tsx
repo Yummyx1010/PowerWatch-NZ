@@ -4,6 +4,7 @@ import { SiteHeader } from "./components/SiteHeader";
 import { StatePanel } from "./components/ui";
 import { useHashRoute } from "./lib/router";
 import { AnomaliesPage } from "./pages/AnomaliesPage";
+import { ForecastPage } from "./pages/ForecastPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { MethodPage } from "./pages/MethodPage";
 import { OverviewPage } from "./pages/OverviewPage";
@@ -19,6 +20,7 @@ function Shell() {
     regions: <RegionsPage />,
     anomalies: <AnomaliesPage />,
     history: <HistoryPage navigate={navigate} />,
+    forecast: <ForecastPage />,
     method: <MethodPage />,
   }[route];
 
