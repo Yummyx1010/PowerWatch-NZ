@@ -1,7 +1,7 @@
 # NZ PowerWatch
 
 A modern, public-data product for exploring New Zealand's wholesale electricity market.
-Current scope: **M0–M7**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection, interactive historical analytics and an offline LightGBM next-day forecast workspace.
+Current scope: **M0–M7-D**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection, interactive historical analytics, an offline LightGBM next-day forecast workspace, a research-only Elevated Price Risk classifier and offline PCA/KMeans node behaviour clustering.
 
 ## What works
 
@@ -24,6 +24,12 @@ Current scope: **M0–M7**, including the full-node wholesale history, Market Ov
   calibrated prediction intervals, out-of-sample backtests, frozen model provenance, baseline and
   walk-forward evaluation, grouped diagnostics and explainability (M7-A/B). No additional model
   families, external datasets or multi-horizon forecasts are included.
+- Research-only Elevated Price Risk classifier with point-in-time P95 labels, Logistic Regression
+  and LightGBM candidates, calibrated probabilities, event-level evaluation and frozen artifacts
+  (M7-C). It did not meet all pre-registered acceptance criteria and is not a production risk service.
+- Offline PCA/KMeans node behaviour clustering with price-derived features, k selection, temporal
+  stability checks and market-interpretable cluster profiles (M7-D). This is descriptive research,
+  not a trading signal.
 - Python pipeline with ~3 years of official Electricity Authority price data (M1).
 - Incremental, checksummed downloads with an explicit manifest covering 58 source files.
 - DST-exact trading-period timestamps (46/48/50 periods), Final vs Interim price status, and
@@ -63,6 +69,10 @@ python -m pipeline.cli download          # M0 small samples only
 python -m pipeline.cli export            # M0 committed sample + summary JSON
 python -m pipeline.cli forecast train    # train M7 LightGBM + write static forecasts
 python -m pipeline.cli forecast infer    # regenerate forecasts from persisted model only
+python -m pipeline.cli risk train        # train/evaluate M7-C risk classifiers
+python -m pipeline.cli risk infer        # regenerate risk scores from persisted artifacts
+python -m pipeline.cli cluster train     # fit PCA/KMeans node clusters
+python -m pipeline.cli cluster assign    # assign nodes using persisted clustering artifacts
 ```
 
 ### 3. Run the frontend

@@ -19,8 +19,8 @@ const FRESHNESS_LABEL: Record<DataFreshness, string> = {
 
 export function SiteHeader({ route, navigate, freshness, statusLabel }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const forecastScope = route === "forecast";
-  const headerLabel = forecastScope
+  const researchScope = route === "forecast" || route === "risk" || route === "clusters";
+  const headerLabel = researchScope
     ? freshness === "fresh"
       ? "HISTORY FRESH"
       : freshness === "stale"
@@ -70,8 +70,8 @@ export function SiteHeader({ route, navigate, freshness, statusLabel }: SiteHead
         <div className="site-header__right">
           <div
             className={`status-pill status-pill--${freshness}`}
-            title={forecastScope ? `Historical dataset snapshot · ${statusLabel}` : statusLabel}
-            aria-label={`${forecastScope ? "Historical data" : "Data"} status: ${headerLabel}`}
+            title={researchScope ? `Historical dataset snapshot · ${statusLabel}` : statusLabel}
+            aria-label={`${researchScope ? "Historical data" : "Data"} status: ${headerLabel}`}
           >
             <span className="status-pill__dot" aria-hidden="true" />
             {headerLabel}

@@ -4,11 +4,13 @@ import { SiteHeader } from "./components/SiteHeader";
 import { StatePanel } from "./components/ui";
 import { useHashRoute } from "./lib/router";
 import { AnomaliesPage } from "./pages/AnomaliesPage";
+import { ClustersPage } from "./pages/ClustersPage";
 import { ForecastPage } from "./pages/ForecastPage";
 import { HistoryPage } from "./pages/HistoryPage";
 import { MethodPage } from "./pages/MethodPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { RegionsPage } from "./pages/RegionsPage";
+import { RiskPage } from "./pages/RiskPage";
 
 function Shell() {
   const { route, navigate } = useHashRoute();
@@ -21,6 +23,8 @@ function Shell() {
     anomalies: <AnomaliesPage />,
     history: <HistoryPage navigate={navigate} />,
     forecast: <ForecastPage />,
+    risk: <RiskPage />,
+    clusters: <ClustersPage />,
     method: <MethodPage />,
   }[route];
 

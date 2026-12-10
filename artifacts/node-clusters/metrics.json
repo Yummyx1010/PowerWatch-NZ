@@ -1,0 +1,207 @@
+{
+  "clusterSearch": [
+    {
+      "k": 2,
+      "quality": {
+        "calinskiHarabasz": 87.404,
+        "clusterSizes": [
+          167,
+          82
+        ],
+        "daviesBouldin": 0.995,
+        "minClusterSize": 82,
+        "silhouette": 0.434
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.95,
+        "projectedVsRefitAri": 1.0
+      }
+    },
+    {
+      "k": 3,
+      "quality": {
+        "calinskiHarabasz": 121.701,
+        "clusterSizes": [
+          160,
+          82,
+          7
+        ],
+        "daviesBouldin": 1.085,
+        "minClusterSize": 7,
+        "silhouette": 0.491
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.503,
+        "projectedVsRefitAri": 0.903
+      }
+    },
+    {
+      "k": 4,
+      "quality": {
+        "calinskiHarabasz": 143.78,
+        "clusterSizes": [
+          160,
+          82,
+          5,
+          2
+        ],
+        "daviesBouldin": 0.849,
+        "minClusterSize": 2,
+        "silhouette": 0.497
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.563,
+        "projectedVsRefitAri": 0.581
+      }
+    },
+    {
+      "k": 5,
+      "quality": {
+        "calinskiHarabasz": 146.759,
+        "clusterSizes": [
+          34,
+          160,
+          48,
+          2,
+          5
+        ],
+        "daviesBouldin": 0.762,
+        "minClusterSize": 2,
+        "silhouette": 0.482
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.663,
+        "projectedVsRefitAri": 0.807
+      }
+    },
+    {
+      "k": 6,
+      "quality": {
+        "calinskiHarabasz": 161.234,
+        "clusterSizes": [
+          161,
+          34,
+          2,
+          48,
+          2,
+          2
+        ],
+        "daviesBouldin": 0.615,
+        "minClusterSize": 2,
+        "silhouette": 0.484
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.849,
+        "projectedVsRefitAri": 0.542
+      }
+    },
+    {
+      "k": 7,
+      "quality": {
+        "calinskiHarabasz": 175.835,
+        "clusterSizes": [
+          34,
+          52,
+          48,
+          2,
+          2,
+          109,
+          2
+        ],
+        "daviesBouldin": 0.694,
+        "minClusterSize": 2,
+        "silhouette": 0.434
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.786,
+        "projectedVsRefitAri": 0.563
+      }
+    },
+    {
+      "k": 8,
+      "quality": {
+        "calinskiHarabasz": 197.082,
+        "clusterSizes": [
+          33,
+          47,
+          52,
+          2,
+          2,
+          34,
+          2,
+          77
+        ],
+        "daviesBouldin": 0.646,
+        "minClusterSize": 2,
+        "silhouette": 0.511
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.64,
+        "projectedVsRefitAri": 0.58
+      }
+    },
+    {
+      "k": 9,
+      "quality": {
+        "calinskiHarabasz": 228.622,
+        "clusterSizes": [
+          34,
+          77,
+          2,
+          2,
+          1,
+          52,
+          1,
+          47,
+          33
+        ],
+        "daviesBouldin": 0.493,
+        "minClusterSize": 1,
+        "silhouette": 0.51
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.649,
+        "projectedVsRefitAri": 0.584
+      }
+    },
+    {
+      "k": 10,
+      "quality": {
+        "calinskiHarabasz": 257.577,
+        "clusterSizes": [
+          47,
+          52,
+          34,
+          2,
+          2,
+          1,
+          75,
+          2,
+          1,
+          33
+        ],
+        "daviesBouldin": 0.502,
+        "minClusterSize": 1,
+        "silhouette": 0.521
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.698,
+        "projectedVsRefitAri": 0.614
+      }
+    }
+  ],
+  "selection": {
+    "k": 3,
+    "method": "max silhouette among stable candidates",
+    "stableCandidates": 2
+  }
+}

@@ -437,6 +437,70 @@ const forecasts = {
   notes: {},
 };
 
+const risk = {
+  schemaVersion: "1.0",
+  modelVersion: "m7c-test",
+  featureVersion: "m7c-test-features",
+  generatedAt: "2026-12-06T00:00:00+00:00",
+  generatedFor: "2026-12-06",
+  asOf: "2026-11-22",
+  dataVersion: "2026-11-23",
+  isStale: true,
+  staleReason: "old data",
+  dataAgeDays: 13,
+  targetDefinition: "Next-day node daily mean exceeds prior-only P95 threshold",
+  alertRate: 0.05,
+  decisionThreshold: 0.02,
+  calibrationMethod: "Platt",
+  modelSelection: { selectedModel: "lightgbm", status: "research_only", acceptance: { passed: false, apMultipleOfBaseRate: 360.74, apRelativeGainPercent: 35974.3, apGainPass: true, foldApPass: false, pointInTimeAudit: true }, productionReady: false, operationalUse: "research_only_do_not_use_for_production_risk_decisions" },
+  productionReady: false,
+  operationalUse: "research_only_do_not_use_for_production_risk_decisions",
+  mustNotBeUsedFor: ["production alerts", "trading decisions"],
+  summary: { averagePrecision: 0.136, rocAuc: 0.9495, brier: 0.0004, eventRecall: null },
+  developmentEvaluation: {
+    lightgbm: { metrics: { samples: 100, positives: 5, baseRate: 0.05, averagePrecision: 0.136, rocAuc: 0.9495, brier: 0.0004, logLoss: 0.003, precision: 0.052, recall: 0.526, alertRate: 0.004 } },
+    logistic: { metrics: { samples: 100, positives: 5, baseRate: 0.05, averagePrecision: 0.116, rocAuc: 0.97, brier: 0.0006, logLoss: 0.002, precision: 0.06, recall: 0.789, alertRate: 0.005 } },
+  },
+  walkForward: [{ name: "w1", protocol: { test_start: "2026-01-01", test_end: "2026-03-31" }, evaluation: { lightgbm: { metrics: { samples: 50, positives: 2, averagePrecision: 0.5, rocAuc: 0.9, baseRate: 0.04 } } } }],
+  valueKind: "model_output",
+  illustrative: false,
+  forecastGenerationSeconds: 0.1,
+  records: [
+    { node: "MNG1101", label: "Mangere", featureDate: "2026-11-19", targetDate: "2026-11-20", riskScore: 0.03, alert: true, threshold: 0.02, p95Threshold: 120, observedPrice: 140, observedOutcome: true, recordKind: "historical_backtest", targetStatus: "Final", valueKind: "model_output", illustrative: false },
+    { node: "MNG1101", label: "Mangere", featureDate: "2026-11-22", targetDate: "2026-11-23", riskScore: 0.01, alert: false, threshold: 0.02, p95Threshold: 125, observedPrice: null, observedOutcome: null, recordKind: "operational_snapshot", targetStatus: "unpublished", valueKind: "model_output", illustrative: false },
+  ],
+  notes: { researchOnly: "research only" },
+};
+
+const clusters = {
+  schemaVersion: "1.0",
+  modelVersion: "m7d-test",
+  featureVersion: "m7d-test-features",
+  generatedAt: "2026-12-07T00:00:00+00:00",
+  dataVersion: "2026-11-23",
+  asOf: "2026-11-22",
+  modelKind: "descriptive_node_behaviour_clustering",
+  valueKind: "model_output",
+  illustrative: false,
+  selectedK: 2,
+  pcaExplainedVariance: [0.6, 0.3],
+  pcaExplainedVarianceTotal: 0.9,
+  clusterSearch: [
+    { k: 2, quality: { silhouette: 0.49, calinskiHarabasz: 120, daviesBouldin: 1.1, minClusterSize: 1, clusterSizes: [1, 1] }, stability: { commonNodes: 2, projectedVsRefitAri: 0.9, earlyVsRefitAri: 0.5 } },
+  ],
+  selectionQuality: { silhouette: 0.49, calinskiHarabasz: 120, daviesBouldin: 1.1, minClusterSize: 1, clusterSizes: [1, 1] },
+  selectionStability: { commonNodes: 2, projectedVsRefitAri: 0.9, earlyVsRefitAri: 0.5 },
+  clusters: [
+    { cluster: 0, count: 1, share: 0.5, islandMix: { NI: 1 }, regionMix: { A: 1 }, profile: { log_median_price: 4.7, daily_volatility: 100, relative_volatility: 8, mean_relative_to_market: -0.5, market_correlation: 0.99, spike_rate_300: 0.1, negative_day_rate: 0, intraday_range: 120 }, representativeNodes: ["MNG1101"] },
+    { cluster: 1, count: 1, share: 0.5, islandMix: { SI: 1 }, regionMix: { B: 1 }, profile: { log_median_price: 4.8, daily_volatility: 130, relative_volatility: 25, mean_relative_to_market: 1.7, market_correlation: 0.98, spike_rate_300: 0.12, negative_day_rate: 0, intraday_range: 150 }, representativeNodes: ["OTA2201"] },
+  ],
+  nodes: [
+    { node: "MNG1101", label: "Mangere", island: "NI", region: "A", cluster: 0, pca1: -1.2, pca2: 0.4 },
+    { node: "OTA2201", label: "Otahuhu", island: "SI", region: "B", cluster: 1, pca1: 1.4, pca2: -0.3 },
+  ],
+  notes: { purpose: "descriptive research" },
+};
+
 const payloads: Record<string, unknown> = {
   "data/sample-summary.json": summary,
   "data/v1/manifest.json": manifest,
@@ -449,6 +513,8 @@ const payloads: Record<string, unknown> = {
   "data/v1/anomalies.json": anomalies,
   "data/v1/history.json": history,
   "data/v1/forecasts.json": forecasts,
+  "data/v1/spike-risk.json": risk,
+  "data/v1/node-clusters.json": clusters,
 };
 
 function clickNav(name: string) {
@@ -501,7 +567,7 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByRole("button", { name: "Remove Mangere" })).toBeTruthy();
   });
 
-  it("navigates to all six page foundations", async () => {
+  it("navigates to all eight page foundations", async () => {
     render(<App />);
     await screen.findByRole("heading", { name: /market has a pulse/i });
 
@@ -546,6 +612,16 @@ describe("PowerWatch frontend foundation", () => {
     expect(await screen.findByRole("heading", { name: /Forecast workspace/i })).toBeTruthy();
     expect(screen.getByText(/stale model snapshot/i)).toBeTruthy();
     expect(screen.getByRole("img", { name: /Actual and predicted nodal daily mean prices/i })).toBeTruthy();
+
+    clickNav("Risk");
+    expect(await screen.findByRole("heading", { name: /Elevated risk workspace/i })).toBeTruthy();
+    expect(screen.getByText(/failed pre-registered acceptance criteria/i)).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Elevated price risk scores by target date/i })).toBeTruthy();
+
+    clickNav("Clusters");
+    expect(await screen.findByRole("heading", { name: /Node clusters/i })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Node clusters in PCA space/i })).toBeTruthy();
+    expect(screen.getByText("Node assignments")).toBeTruthy();
 
     clickNav("Method");
     expect(await screen.findByText(/Receipts, not/)).toBeTruthy();

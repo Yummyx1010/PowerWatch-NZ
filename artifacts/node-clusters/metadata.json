@@ -1,0 +1,448 @@
+{
+  "analysisWindow": {
+    "end": "2026-11-22",
+    "start": "2023-11-01"
+  },
+  "clusterProfiles": [
+    {
+      "cluster": 0,
+      "count": 160,
+      "islandMix": {
+        "NI": 148,
+        "Unknown": 12
+      },
+      "profile": {
+        "daily_volatility": 122.769,
+        "intraday_range": 131.758,
+        "log_median_price": 4.787,
+        "market_correlation": 0.999,
+        "mean_relative_to_market": -0.558,
+        "negative_day_rate": 0.0,
+        "relative_volatility": 7.497,
+        "spike_rate_300": 0.092
+      },
+      "regionMix": {
+        "Auckland": 1,
+        "Auckland (Vector)": 14,
+        "Bay of Islands (Top Energy)": 1,
+        "Central Hawke's Bay (Centralines)": 1,
+        "Counties (Counties Power)": 3,
+        "Eastern Bay of Plenty (Horizon Energy)": 6,
+        "Hawke's Bay (Unison Networks)": 5,
+        "King Country (The Lines Company)": 13,
+        "Kāpiti and Horowhenua (Electra)": 2,
+        "Manawatū (Powerco)": 6,
+        "Rotorua (Unison Networks)": 7,
+        "Southern Hawke's Bay (Scanpower)": 3,
+        "Tairāwhiti and Wairoa (Firstlight Network)": 1,
+        "Taranaki (Powerco)": 13,
+        "Taupō (Unison Networks)": 9,
+        "Tauranga (Powerco)": 5,
+        "Thames Valley (Powerco)": 14,
+        "Unmapped": 15,
+        "Waikato (WEL Networks)": 5,
+        "Waipa (Waipa Networks)": 3,
+        "Wairarapa (Powerco)": 2,
+        "Waitemata (Vector)": 7,
+        "Wellington": 1,
+        "Wellington (Wellington Electricity)": 14,
+        "Whanganui (Powerco)": 6,
+        "Whangārei and Kaipara (Northpower)": 3
+      },
+      "representativeNodes": [
+        "KAW0111",
+        "MAT1101",
+        "KAW0112",
+        "WAI0331",
+        "KAW1101"
+      ],
+      "share": 0.6426
+    },
+    {
+      "cluster": 1,
+      "count": 82,
+      "islandMix": {
+        "NI": 1,
+        "SI": 71,
+        "Unknown": 10
+      },
+      "profile": {
+        "daily_volatility": 138.221,
+        "intraday_range": 152.052,
+        "log_median_price": 4.747,
+        "market_correlation": 0.987,
+        "mean_relative_to_market": 1.729,
+        "negative_day_rate": 0.0,
+        "relative_volatility": 25.085,
+        "spike_rate_300": 0.123
+      },
+      "regionMix": {
+        "Ashburton (Electricity Ashburton)": 1,
+        "Buller (Buller Electricity)": 2,
+        "Central Canterbury (Orion New Zealand)": 12,
+        "Central Otago (Aurora Energy)": 5,
+        "Christchurch": 1,
+        "Dunedin (Aurora Energy)": 3,
+        "Hawke's Bay (Unison Networks)": 1,
+        "Invercargill (Electricity Invercargill)": 1,
+        "Marlborough (Marlborough Lines)": 2,
+        "North Canterbury (MainPower NZ)": 7,
+        "Otago (OtagoNet)": 2,
+        "Queenstown (Aurora Energy)": 1,
+        "South Canterbury (Alpine Energy)": 9,
+        "Southland (The Power Company)": 6,
+        "Tasman (Network Tasman)": 4,
+        "Unmapped": 10,
+        "Waitaki (Network Waitaki)": 8,
+        "West Coast (Westpower)": 7
+      },
+      "representativeNodes": [
+        "FHL0331",
+        "BEN2201",
+        "BEN2202",
+        "AVI2201",
+        "WTK0111"
+      ],
+      "share": 0.3293
+    },
+    {
+      "cluster": 2,
+      "count": 7,
+      "islandMix": {
+        "NI": 3,
+        "SI": 2,
+        "Unknown": 2
+      },
+      "profile": {
+        "daily_volatility": 47.57,
+        "intraday_range": 98.381,
+        "log_median_price": 4.283,
+        "market_correlation": 0.972,
+        "mean_relative_to_market": -0.305,
+        "negative_day_rate": 0.0,
+        "relative_volatility": 9.131,
+        "spike_rate_300": 0.007
+      },
+      "regionMix": {
+        "Southland (The Power Company)": 2,
+        "Taranaki (Powerco)": 1,
+        "Thames Valley (Powerco)": 1,
+        "Unmapped": 2,
+        "Waipa (Waipa Networks)": 1
+      },
+      "representativeNodes": [
+        "OHG1101",
+        "ATU1101",
+        "WHU1101",
+        "HTU0331",
+        "BOB0331"
+      ],
+      "share": 0.0281
+    }
+  ],
+  "clusterSearch": [
+    {
+      "k": 2,
+      "quality": {
+        "calinskiHarabasz": 87.404,
+        "clusterSizes": [
+          167,
+          82
+        ],
+        "daviesBouldin": 0.995,
+        "minClusterSize": 82,
+        "silhouette": 0.434
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.95,
+        "projectedVsRefitAri": 1.0
+      }
+    },
+    {
+      "k": 3,
+      "quality": {
+        "calinskiHarabasz": 121.701,
+        "clusterSizes": [
+          160,
+          82,
+          7
+        ],
+        "daviesBouldin": 1.085,
+        "minClusterSize": 7,
+        "silhouette": 0.491
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.503,
+        "projectedVsRefitAri": 0.903
+      }
+    },
+    {
+      "k": 4,
+      "quality": {
+        "calinskiHarabasz": 143.78,
+        "clusterSizes": [
+          160,
+          82,
+          5,
+          2
+        ],
+        "daviesBouldin": 0.849,
+        "minClusterSize": 2,
+        "silhouette": 0.497
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.563,
+        "projectedVsRefitAri": 0.581
+      }
+    },
+    {
+      "k": 5,
+      "quality": {
+        "calinskiHarabasz": 146.759,
+        "clusterSizes": [
+          34,
+          160,
+          48,
+          2,
+          5
+        ],
+        "daviesBouldin": 0.762,
+        "minClusterSize": 2,
+        "silhouette": 0.482
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.663,
+        "projectedVsRefitAri": 0.807
+      }
+    },
+    {
+      "k": 6,
+      "quality": {
+        "calinskiHarabasz": 161.234,
+        "clusterSizes": [
+          161,
+          34,
+          2,
+          48,
+          2,
+          2
+        ],
+        "daviesBouldin": 0.615,
+        "minClusterSize": 2,
+        "silhouette": 0.484
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.849,
+        "projectedVsRefitAri": 0.542
+      }
+    },
+    {
+      "k": 7,
+      "quality": {
+        "calinskiHarabasz": 175.835,
+        "clusterSizes": [
+          34,
+          52,
+          48,
+          2,
+          2,
+          109,
+          2
+        ],
+        "daviesBouldin": 0.694,
+        "minClusterSize": 2,
+        "silhouette": 0.434
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.786,
+        "projectedVsRefitAri": 0.563
+      }
+    },
+    {
+      "k": 8,
+      "quality": {
+        "calinskiHarabasz": 197.082,
+        "clusterSizes": [
+          33,
+          47,
+          52,
+          2,
+          2,
+          34,
+          2,
+          77
+        ],
+        "daviesBouldin": 0.646,
+        "minClusterSize": 2,
+        "silhouette": 0.511
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.64,
+        "projectedVsRefitAri": 0.58
+      }
+    },
+    {
+      "k": 9,
+      "quality": {
+        "calinskiHarabasz": 228.622,
+        "clusterSizes": [
+          34,
+          77,
+          2,
+          2,
+          1,
+          52,
+          1,
+          47,
+          33
+        ],
+        "daviesBouldin": 0.493,
+        "minClusterSize": 1,
+        "silhouette": 0.51
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.649,
+        "projectedVsRefitAri": 0.584
+      }
+    },
+    {
+      "k": 10,
+      "quality": {
+        "calinskiHarabasz": 257.577,
+        "clusterSizes": [
+          47,
+          52,
+          34,
+          2,
+          2,
+          1,
+          75,
+          2,
+          1,
+          33
+        ],
+        "daviesBouldin": 0.502,
+        "minClusterSize": 1,
+        "silhouette": 0.521
+      },
+      "stability": {
+        "commonNodes": 241,
+        "earlyVsRefitAri": 0.698,
+        "projectedVsRefitAri": 0.614
+      }
+    }
+  ],
+  "createdAt": "2026-12-08T08:29:17+00:00",
+  "dataVersion": "2026-11-23",
+  "featureColumns": [
+    "log_median_price",
+    "log_price_p10",
+    "log_price_p90",
+    "price_iqr_log",
+    "daily_volatility",
+    "relative_volatility",
+    "mean_relative_to_market",
+    "p95_relative_to_market",
+    "market_correlation",
+    "market_beta",
+    "spike_rate_300",
+    "spike_rate_500",
+    "negative_day_rate",
+    "intraday_range",
+    "peak_period_sin",
+    "peak_period_cos",
+    "evening_share",
+    "weekend_gap",
+    "seasonal_range",
+    "unexpected_period_rate"
+  ],
+  "featureDescriptions": {
+    "daily_volatility": "Standard deviation of daily mean price",
+    "evening_share": "Evening half-hour mean relative to overall node mean",
+    "intraday_range": "Difference between highest and lowest average half-hour price",
+    "log_median_price": "Log median daily mean price",
+    "log_price_p10": "Log 10th percentile daily mean price",
+    "log_price_p90": "Log 90th percentile daily mean price",
+    "market_beta": "Sensitivity to the daily market median",
+    "market_correlation": "Correlation with the daily market median",
+    "mean_relative_to_market": "Average deviation from the daily market median",
+    "negative_day_rate": "Share of days with negative daily minimum price",
+    "p95_relative_to_market": "Upper-tail deviation from the daily market median",
+    "peak_period_cos": "Cyclic encoding of the highest-price trading period",
+    "peak_period_sin": "Cyclic encoding of the highest-price trading period",
+    "price_iqr_log": "Log interquartile range of daily means",
+    "relative_volatility": "Volatility after removing the daily market median",
+    "seasonal_range": "Monthly mean range relative to node median",
+    "spike_rate_300": "Share of days with daily mean at or above $300/MWh",
+    "spike_rate_500": "Share of days with daily mean at or above $500/MWh",
+    "unexpected_period_rate": "Share of days without 48 trading periods",
+    "weekend_gap": "Weekday minus weekend mean daily price"
+  },
+  "featureVersion": "m7d-node-behaviour-features-v1",
+  "limitations": [
+    "Descriptive historical clustering, not forecasting or trading advice.",
+    "Cluster labels are not stable across independently refitted models.",
+    "No external demand, weather, outage or constraint data are used."
+  ],
+  "modelHashes": {
+    "model.joblib": "d425aecdcb3fa11093d92b69367df39545a0bfc831b387b3c439236370002870"
+  },
+  "modelVersion": "m7d-node-clusters-v1",
+  "nodeCount": 249,
+  "pcaComponents": 10,
+  "pcaExplainedVariance": [
+    0.40846178717462706,
+    0.20258768169298483,
+    0.15639673317351385,
+    0.08790127836193587,
+    0.05177006779954575,
+    0.03771416893857289,
+    0.021807833625455714,
+    0.012222237859752641,
+    0.008270640002874951,
+    0.004663738396985837
+  ],
+  "pcaExplainedVarianceTotal": 0.9918,
+  "schemaVersion": "1.0",
+  "seed": 42,
+  "selection": {
+    "k": 3,
+    "method": "max silhouette among stable candidates",
+    "stableCandidates": 2
+  },
+  "selectionQuality": {
+    "calinskiHarabasz": 121.701,
+    "clusterSizes": [
+      160,
+      82,
+      7
+    ],
+    "daviesBouldin": 1.085,
+    "minClusterSize": 7,
+    "silhouette": 0.491
+  },
+  "selectionStability": {
+    "commonNodes": 241,
+    "earlyVsRefitAri": 0.503,
+    "projectedVsRefitAri": 0.903
+  },
+  "stabilityWindows": {
+    "earlyEnd": "2025-03-31",
+    "recentStart": "2025-04-01"
+  },
+  "trainingTimeSeconds": 48.825,
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "python": "3.12.7",
+    "scikitLearn": "1.5.1"
+  }
+}

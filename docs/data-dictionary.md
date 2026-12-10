@@ -76,6 +76,19 @@ Raw files remain untouched in `data/raw/`; standardised records live in
   published. Every forecast row is `valueKind = model_output` and `illustrative = false`; no
   illustrative placeholders are emitted. The trained boosters, feature definitions, calibration
   and full metrics are persisted separately under `artifacts/forecast/`.
+- `public/data/v1/spike-risk.json` (M7-C): research-only static Elevated Price Risk scores from
+  the frozen classifier. Contains target definition, alert threshold, model-selection status,
+  acceptance checks, freshness metadata and per-node records. Each record carries a calibrated
+  risk score, P95 threshold, observed outcome where published, and a `recordKind` of
+  `historical_backtest`, `operational_snapshot` or `unavailable_target`. Final, Interim and
+  unpublished target statuses are preserved. The model artifact, calibrator and full evaluation
+  are persisted under `artifacts/spike-risk/`. `productionReady` is false and `operationalUse` is
+  `research_only_do_not_use_for_production_risk_decisions`.
+- `public/data/v1/node-clusters.json` (M7-D): descriptive node behaviour clusters from the frozen
+  PCA/KMeans model. Contains selected k, PCA variance, cluster profiles, island/region mix,
+  representative nodes and per-node cluster/PCA coordinates. It is market structure research, not
+  a forecast, alert or trading signal. The fitted pipeline and full metrics are persisted under
+  `artifacts/node-clusters/`.
 - `public/data/geo/nz-coastline.json`: simplified Natural Earth 110m New Zealand coastline
   (public domain), used as the geographically accurate base map for the interactive Regions map.
 - `public/data/v1/overview.json` (M3): recent half-hour rows for the three representative nodes

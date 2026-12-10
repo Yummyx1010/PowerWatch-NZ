@@ -6,6 +6,8 @@ export const ROUTES = [
   { id: "anomalies", path: "#/anomalies", label: "Price Anomalies", short: "Anomalies" },
   { id: "history", path: "#/history", label: "Historical Analytics", short: "History" },
   { id: "forecast", path: "#/forecast", label: "Forecast Intelligence", short: "Forecast" },
+  { id: "risk", path: "#/risk", label: "Elevated Price Risk", short: "Risk" },
+  { id: "clusters", path: "#/clusters", label: "Node Clusters", short: "Clusters" },
   { id: "method", path: "#/method", label: "Data & Methodology", short: "Method" },
 ] as const;
 
