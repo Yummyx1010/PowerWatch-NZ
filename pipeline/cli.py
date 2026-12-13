@@ -16,6 +16,7 @@ from .history import DEFAULT_MANIFEST, load_manifest, sync_sources
 from .profile import profile_price_csv, read_price_csv
 from .spike_risk import infer_risk, train_risk
 from .node_clusters import assign_clusters, train_clusters
+from .lstm_benchmark import infer_lstm_benchmark, train_lstm_benchmark
 
 DEFAULT_RAW_DIR = Path("data/raw")
 DEFAULT_SAMPLE_DIR = Path("data/samples")
@@ -33,6 +34,9 @@ DEFAULT_RISK_REPORT = Path("docs/spike-risk-model.md")
 DEFAULT_CLUSTER_MODEL_DIR = Path("artifacts/node-clusters")
 DEFAULT_CLUSTER_PAYLOAD = Path("public/data/v1/node-clusters.json")
 DEFAULT_CLUSTER_REPORT = Path("docs/node-clustering.md")
+DEFAULT_LSTM_MODEL_DIR = Path("artifacts/lstm-benchmark")
+DEFAULT_LSTM_PAYLOAD = Path("public/data/v1/lstm-benchmark.json")
+DEFAULT_LSTM_REPORT = Path("docs/lstm-benchmark.md")
 
 
 def _download(args: argparse.Namespace) -> None:
@@ -232,6 +236,39 @@ def _cluster_assign(args: argparse.Namespace) -> None:
     print(f"cluster payload: {args.output}")
 
 
+def _lstm_train(args: argparse.Namespace) -> None:
+    result = train_lstm_benchmark(
+        processed_dir=Path(args.processed_dir),
+        model_dir=Path(args.model_dir),
+        output_path=Path(args.output),
+        report_path=Path(args.report),
+        manifest_path=Path(args.manifest) if args.manifest else None,
+        regression_model_dir=Path(args.regression_dir),
+    )
+    metadata = result["metadata"]
+    overall = metadata["evaluation"]["overall"]
+    print(
+        f"status={metadata['status']} lstm_mae={overall['lstm']['mae']} "
+        f"lgbm_mae={overall['lightgbm']['mae']} persistence_mae={overall['persistence']['mae']} "
+        f"seconds={metadata['trainingSeconds']}"
+    )
+    print(f"lstm artifacts: {args.model_dir}")
+    print(f"benchmark payload: {args.output}")
+    print(f"model card: {args.report}")
+
+
+def _lstm_infer(args: argparse.Namespace) -> None:
+    payload = infer_lstm_benchmark(
+        processed_dir=Path(args.processed_dir),
+        model_dir=Path(args.model_dir),
+        output_path=Path(args.output),
+        manifest_path=Path(args.manifest) if args.manifest else None,
+        regression_model_dir=Path(args.regression_dir),
+    )
+    print(f"records={len(payload['records'])} status={payload['status']} generated_at={payload['generatedAt']}")
+    print(f"benchmark payload: {args.output}")
+
+
 def _add_sync_arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--start", default=HISTORY_START.isoformat())
     parser.add_argument("--end", default=HISTORY_END.isoformat())
@@ -348,6 +385,26 @@ def build_parser() -> argparse.ArgumentParser:
     cluster_assign.add_argument("--output", default=str(DEFAULT_CLUSTER_PAYLOAD))
     cluster_assign.add_argument("--manifest", default=str(DEFAULT_PUBLIC_V1 / "manifest.json"))
     cluster_assign.set_defaults(handler=_cluster_assign)
+
+    lstm_parser = subparsers.add_parser("lstm", help="Train or run the M7-F LSTM forecasting benchmark")
+    lstm_commands = lstm_parser.add_subparsers(dest="lstm_command", required=True)
+
+    lstm_train = lstm_commands.add_parser("train", help="Train and evaluate LSTM against M7-A and baselines")
+    lstm_train.add_argument("--processed-dir", default=str(DEFAULT_PROCESSED))
+    lstm_train.add_argument("--model-dir", default=str(DEFAULT_LSTM_MODEL_DIR))
+    lstm_train.add_argument("--output", default=str(DEFAULT_LSTM_PAYLOAD))
+    lstm_train.add_argument("--report", default=str(DEFAULT_LSTM_REPORT))
+    lstm_train.add_argument("--manifest", default=str(DEFAULT_PUBLIC_V1 / "manifest.json"))
+    lstm_train.add_argument("--regression-dir", default="artifacts/forecast")
+    lstm_train.set_defaults(handler=_lstm_train)
+
+    lstm_infer = lstm_commands.add_parser("infer", help="Regenerate benchmark scores from persisted artifacts")
+    lstm_infer.add_argument("--processed-dir", default=str(DEFAULT_PROCESSED))
+    lstm_infer.add_argument("--model-dir", default=str(DEFAULT_LSTM_MODEL_DIR))
+    lstm_infer.add_argument("--output", default=str(DEFAULT_LSTM_PAYLOAD))
+    lstm_infer.add_argument("--manifest", default=str(DEFAULT_PUBLIC_V1 / "manifest.json"))
+    lstm_infer.add_argument("--regression-dir", default="artifacts/forecast")
+    lstm_infer.set_defaults(handler=_lstm_infer)
 
     return parser
 

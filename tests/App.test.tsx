@@ -501,6 +501,45 @@ const clusters = {
   notes: { purpose: "descriptive research" },
 };
 
+const lstm = {
+  schemaVersion: "1.0",
+  modelVersion: "m7f-test",
+  generatedAt: "2026-12-08T00:00:00+00:00",
+  dataVersion: "2026-11-23",
+  isStale: false,
+  staleReason: null,
+  status: "deep_learning_benchmark_only",
+  targetMode: "residual_next_day_daily_mean",
+  modelVersionName: "LSTM residual benchmark",
+  modelParameters: 12345,
+  trainingSeconds: 42.5,
+  acceptance: { persistenceImprovementPass: false, maeVsLightGbmPass: false, rmseVsLightGbmPass: true, foldsPass: false, extremePass: false },
+  evaluation: {
+    counts: { samples: 100, extremeHigh: 10, negativeTarget: 2 },
+    overall: {
+      lstm: { count: 100, mae: 34, rmse: 46, mape: 0.2, medianAbsoluteError: 25 },
+      lightgbm: { count: 100, mae: 30, rmse: 42, mape: 0.18, medianAbsoluteError: 22 },
+      persistence: { count: 100, mae: 39, rmse: 50, mape: 0.23, medianAbsoluteError: 28 },
+      lag7: { count: 100, mae: 45, rmse: 58, mape: 0.3, medianAbsoluteError: 35 },
+      rolling7: { count: 100, mae: 41, rmse: 53, mape: 0.26, medianAbsoluteError: 31 },
+      seasonal: { count: 100, mae: 47, rmse: 60, mape: 0.32, medianAbsoluteError: 37 },
+    },
+    extremeHigh: {
+      lstm: { count: 10, mae: 300, rmse: 340, mape: 0.5, medianAbsoluteError: 280 },
+      lightgbm: { count: 10, mae: 290, rmse: 330, mape: 0.48, medianAbsoluteError: 275 },
+      persistence: { count: 10, mae: 289, rmse: 328, mape: 0.47, medianAbsoluteError: 270 },
+    },
+    negativeTarget: {},
+  },
+  walkForward: [{ name: "w1", protocol: { test_start: "2026-01-01", test_end: "2026-03-31" }, metrics: { lstm: { count: 50, mae: 34, rmse: 46, mape: 0.2, medianAbsoluteError: 25 }, persistence: { count: 50, mae: 39, rmse: 50, mape: 0.23, medianAbsoluteError: 28 } }, lightgbm: { mae: 30, rmse: 42 }, epochs: 6 }],
+  complexity: { lstmParameters: 12345, lightgbmModelSizeBytes: 815134, lightgbmBestIterations: 600 },
+  records: [
+    { node: "MNG1101", label: "Mangere", featureDate: "2026-11-19", targetDate: "2026-11-20", actual: 82, lstm: 80, lightgbm: 78, persistence: 79, anchor: 79, recordKind: "historical_backtest", valueKind: "model_output", illustrative: false },
+    { node: "MNG1101", label: "Mangere", featureDate: "2026-11-22", targetDate: "2026-11-23", actual: null, lstm: 81, lightgbm: 80, persistence: 79, anchor: 79, recordKind: "unavailable_target", valueKind: "model_output", illustrative: false },
+  ],
+  notes: { purpose: "deep learning benchmark" },
+};
+
 const payloads: Record<string, unknown> = {
   "data/sample-summary.json": summary,
   "data/v1/manifest.json": manifest,
@@ -515,6 +554,7 @@ const payloads: Record<string, unknown> = {
   "data/v1/forecasts.json": forecasts,
   "data/v1/spike-risk.json": risk,
   "data/v1/node-clusters.json": clusters,
+  "data/v1/lstm-benchmark.json": lstm,
 };
 
 function clickNav(name: string) {
@@ -567,7 +607,7 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByRole("button", { name: "Remove Mangere" })).toBeTruthy();
   });
 
-  it("navigates to all eight page foundations", async () => {
+  it("navigates to all nine page foundations", async () => {
     render(<App />);
     await screen.findByRole("heading", { name: /market has a pulse/i });
 
@@ -622,6 +662,11 @@ describe("PowerWatch frontend foundation", () => {
     expect(await screen.findByRole("heading", { name: /Node clusters/i })).toBeTruthy();
     expect(screen.getByRole("img", { name: /Node clusters in PCA space/i })).toBeTruthy();
     expect(screen.getByText("Node assignments")).toBeTruthy();
+
+    clickNav("LSTM");
+    expect(await screen.findByRole("heading", { name: /LSTM benchmark/i })).toBeTruthy();
+    expect(screen.getByText(/did not meet all pre-registered retention criteria/i)).toBeTruthy();
+    expect(screen.getByRole("img", { name: /Recent actual and predicted daily prices/i })).toBeTruthy();
 
     clickNav("Method");
     expect(await screen.findByText(/Receipts, not/)).toBeTruthy();

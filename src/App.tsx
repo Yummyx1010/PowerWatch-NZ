@@ -7,6 +7,7 @@ import { AnomaliesPage } from "./pages/AnomaliesPage";
 import { ClustersPage } from "./pages/ClustersPage";
 import { ForecastPage } from "./pages/ForecastPage";
 import { HistoryPage } from "./pages/HistoryPage";
+import { LstmPage } from "./pages/LstmPage";
 import { MethodPage } from "./pages/MethodPage";
 import { OverviewPage } from "./pages/OverviewPage";
 import { RegionsPage } from "./pages/RegionsPage";
@@ -25,6 +26,7 @@ function Shell() {
     forecast: <ForecastPage />,
     risk: <RiskPage />,
     clusters: <ClustersPage />,
+    lstm: <LstmPage />,
     method: <MethodPage />,
   }[route];
 

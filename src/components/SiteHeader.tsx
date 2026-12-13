@@ -19,7 +19,7 @@ const FRESHNESS_LABEL: Record<DataFreshness, string> = {
 
 export function SiteHeader({ route, navigate, freshness, statusLabel }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const researchScope = route === "forecast" || route === "risk" || route === "clusters";
+  const researchScope = route === "forecast" || route === "risk" || route === "clusters" || route === "lstm";
   const headerLabel = researchScope
     ? freshness === "fresh"
       ? "HISTORY FRESH"

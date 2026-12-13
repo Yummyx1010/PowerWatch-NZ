@@ -1,7 +1,7 @@
 # NZ PowerWatch
 
 A modern, public-data product for exploring New Zealand's wholesale electricity market.
-Current scope: **M0–M7-D**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection, interactive historical analytics, an offline LightGBM next-day forecast workspace, a research-only Elevated Price Risk classifier and offline PCA/KMeans node behaviour clustering.
+Current scope: **M0–M7-F**, including the full-node wholesale history, Market Overview, Regional Intelligence, explainable anomaly detection, interactive historical analytics, an offline LightGBM next-day forecast workspace, a research-only Elevated Price Risk classifier, offline PCA/KMeans node behaviour clustering and an LSTM deep-learning forecasting benchmark.
 
 ## What works
 
@@ -30,6 +30,9 @@ Current scope: **M0–M7-D**, including the full-node wholesale history, Market 
 - Offline PCA/KMeans node behaviour clustering with price-derived features, k selection, temporal
   stability checks and market-interpretable cluster profiles (M7-D). This is descriptive research,
   not a trading signal.
+- LSTM residual forecasting benchmark with identical chronological splits, frozen LightGBM and
+  statistical baselines, extreme-price and walk-forward evaluation, training-cost accounting and
+  a dedicated comparison page (M7-F). Results determine whether LSTM is formal or benchmark-only.
 - Python pipeline with ~3 years of official Electricity Authority price data (M1).
 - Incremental, checksummed downloads with an explicit manifest covering 58 source files.
 - DST-exact trading-period timestamps (46/48/50 periods), Final vs Interim price status, and
@@ -73,6 +76,8 @@ python -m pipeline.cli risk train        # train/evaluate M7-C risk classifiers
 python -m pipeline.cli risk infer        # regenerate risk scores from persisted artifacts
 python -m pipeline.cli cluster train     # fit PCA/KMeans node clusters
 python -m pipeline.cli cluster assign    # assign nodes using persisted clustering artifacts
+python -m pipeline.cli lstm train        # train/evaluate the LSTM forecasting benchmark
+python -m pipeline.cli lstm infer        # regenerate benchmark scores from persisted artifacts
 ```
 
 ### 3. Run the frontend

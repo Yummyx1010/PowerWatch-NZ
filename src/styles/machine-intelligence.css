@@ -157,6 +157,40 @@
 .cluster-profile small { color: var(--ink-faint); font-size: 0.54rem; }
 .mi-dot { display: inline-block; width: 7px; height: 7px; margin-right: 5px; border-radius: 50%; }
 
+.mi-notice--fresh { border: 1px solid rgb(23 156 138 / 40%); background: rgb(23 156 138 / 7%); }
+.mi-notice--fresh strong { color: var(--sky); }
+.lstm-select { display: grid; gap: 4px; min-width: 220px; }
+.lstm-select span { font-size: 0.64rem; color: var(--ink-faint); }
+.lstm-select select { min-height: 34px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); color: var(--ink); font: inherit; font-size: 0.74rem; }
+.lstm-bars { display: grid; gap: 8px; }
+.lstm-bars > div { display: grid; grid-template-columns: 130px minmax(0, 1fr) 64px; gap: 8px; align-items: center; font-size: 0.68rem; }
+.lstm-bars__track { height: 8px; border-radius: 999px; background: var(--paper-deep); overflow: hidden; }
+.lstm-bars__track i { display: block; height: 100%; border-radius: inherit; background: var(--ink-faint); }
+.lstm-bars > div.is-lstm .lstm-bars__track i { background: var(--violet); }
+.lstm-bars > div.is-lgbm .lstm-bars__track i { background: var(--sky); }
+.lstm-bars > div.is-lstm span { color: var(--violet-deep); font-weight: 600; }
+.lstm-bars > strong { text-align: right; font-family: var(--font-mono); font-size: 0.64rem; }
+.lstm-bars p { margin: 6px 0 0; color: var(--ink-faint); font-size: 0.58rem; }
+.lstm-extreme { display: grid; gap: 8px; }
+.lstm-extreme > div { display: grid; gap: 2px; padding-bottom: 7px; border-bottom: 1px solid var(--line); }
+.lstm-extreme > div:last-of-type { border-bottom: 0; }
+.lstm-extreme span { font-size: 0.62rem; color: var(--ink-faint); }
+.lstm-extreme strong { font-family: var(--font-display); font-size: 1rem; }
+.lstm-extreme p { margin: 4px 0 0; font-size: 0.6rem; color: var(--ink-faint); }
+.lstm-chart__svg { display: block; width: 100%; height: auto; }
+.lstm-line { fill: none; stroke-width: 2.2; stroke-linejoin: round; }
+.lstm-line--actual { stroke: var(--ink-soft); }
+.lstm-line--lgbm { stroke: var(--sky); }
+.lstm-line--lstm { stroke: var(--violet); stroke-dasharray: 5 3; }
+.mi-legend i.actual { background: var(--ink-soft); }
+.mi-legend i.lgbm { background: var(--sky); }
+.mi-legend i.lstm { background: var(--violet); }
+.lstm-cost { display: grid; gap: 8px; }
+.lstm-cost > div { display: flex; justify-content: space-between; gap: 8px; font-size: 0.68rem; }
+.lstm-cost span { color: var(--ink-faint); }
+.lstm-cost strong { font-family: var(--font-mono); }
+.lstm-cost p { margin: 4px 0 0; font-size: 0.6rem; color: var(--ink-faint); }
+
 @media (max-width: 1180px) {
   .mi-focus, .mi-summary, .mi-method__grid { grid-template-columns: minmax(0, 1fr); }
   .mi-stats--wide { grid-template-columns: repeat(3, minmax(0, 1fr)); }

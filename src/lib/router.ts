@@ -8,6 +8,7 @@ export const ROUTES = [
   { id: "forecast", path: "#/forecast", label: "Forecast Intelligence", short: "Forecast" },
   { id: "risk", path: "#/risk", label: "Elevated Price Risk", short: "Risk" },
   { id: "clusters", path: "#/clusters", label: "Node Clusters", short: "Clusters" },
+  { id: "lstm", path: "#/lstm", label: "LSTM Benchmark", short: "LSTM" },
   { id: "method", path: "#/method", label: "Data & Methodology", short: "Method" },
 ] as const;
 

@@ -89,6 +89,11 @@ Raw files remain untouched in `data/raw/`; standardised records live in
   representative nodes and per-node cluster/PCA coordinates. It is market structure research, not
   a forecast, alert or trading signal. The fitted pipeline and full metrics are persisted under
   `artifacts/node-clusters/`.
+- `public/data/v1/lstm-benchmark.json` (M7-F): static deep-learning benchmark comparison. Contains
+  LSTM, frozen M7-A LightGBM and statistical-baseline metrics on identical development samples,
+  extreme high-price performance, walk-forward stability, training cost, complexity, acceptance
+  status and recent per-node predictions. Records are `valueKind = model_output` and
+  `illustrative = false`. Artifacts and full metrics are persisted under `artifacts/lstm-benchmark/`.
 - `public/data/geo/nz-coastline.json`: simplified Natural Earth 110m New Zealand coastline
   (public domain), used as the geographically accurate base map for the interactive Regions map.
 - `public/data/v1/overview.json` (M3): recent half-hour rows for the three representative nodes
