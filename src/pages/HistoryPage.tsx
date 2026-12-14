@@ -29,7 +29,7 @@ type BarRow = { label: string; value: number };
 const MONTH_LABELS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const WEEKDAY_LABELS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 const SEASON_ORDER = ["Summer", "Autumn", "Winter", "Spring"];
-const LINE_COLORS = ["#6b4cf1", "#179c8a", "#ff7a63", "#d4941b"];
+const LINE_COLORS = ["#1765b5", "#0f8f8a", "#bd3f2b", "#b8730b"];
 const GRANULARITIES: Array<{ id: Granularity; label: string }> = [
   { id: "day", label: "Daily" },
   { id: "week", label: "Weekly" },
@@ -262,7 +262,7 @@ function MultiLineChart({
 function PatternBars({
   title,
   rows,
-  color = "#6b4cf1",
+  color = "#1765b5",
   valueFormatter = formatNzdPerMwh,
 }: {
   title: string;
@@ -777,9 +777,9 @@ export function HistoryPage({ navigate }: { navigate: (route: RouteId) => void }
       <header className="module-header history-header">
         <div className="shell module-header__inner">
           <div>
-            <p className="eyebrow">Market intelligence · historical</p>
-            <h1>Historical <em>analytics.</em></h1>
-            <p>Range-filtered, node-aware views across every priced node and published trading day.</p>
+            <p className="eyebrow">Market Intelligence</p>
+            <h1>Historical Analytics</h1>
+            <p>Trends, seasonality and historical events across every priced node.</p>
           </div>
           <span className="module-header__badge">{formatCount(coverage.finalDays)} final days · {formatCount(regional.nodeCount)} nodes</span>
         </div>

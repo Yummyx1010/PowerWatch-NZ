@@ -1,11 +1,22 @@
 import { useMemo, useState } from "react";
-import { RegionalCompare } from "../components/RegionalCompare";
+import { NZNodeMap, type NodeMapMetric } from "../components/NZNodeMap";
+import { NodeTable, sortNodes, type NodeSortKey } from "../components/NodeTable";
+import { PriceDistribution } from "../components/PriceDistribution";
+import { RegionalCompare, type ComparisonRange } from "../components/RegionalCompare";
 import { usePowerWatchData } from "../components/DataProvider";
-import { Panel, StatePanel } from "../components/ui";
+import { AnalysisToolbar, MetricStrip, WorkspacePanel } from "../components/Workspace";
+import { StatePanel } from "../components/ui";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { colorForNode } from "../lib/nodeColors";
-import { ROUTES, type RouteId } from "../lib/router";
 import type { RegionalNode } from "../lib/data";
+import type { RouteId } from "../lib/router";
+
+const RANGES: Array<{ id: ComparisonRange; label: string }> = [
+  { id: "7D", label: "7D" },
+  { id: "30D", label: "30D" },
+  { id: "90D", label: "90D" },
+  { id: "ALL", label: "All" },
+];
 
 function mean(values: number[]): number | null {
   if (!values.length) return null;
@@ -20,42 +31,38 @@ function median(values: number[]): number | null {
 }
 
 export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void }) {
-  const { data, loading, freshness, reload } = usePowerWatchData();
+  const { data, loading, reload } = usePowerWatchData();
   const regional = data.regional;
-  const [selectedCodes, setSelectedCodes] = useState<string[]>(
-    regional?.representativeNodes ?? [],
-  );
+  const [range, setRange] = useState<ComparisonRange>("30D");
+  const [island, setIsland] = useState("ALL");
+  const [region, setRegion] = useState("ALL");
+  const [metric, setMetric] = useState<NodeMapMetric>("latest");
   const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<NodeSortKey>("price");
+  const [selectedCodes, setSelectedCodes] = useState<string[]>(regional?.representativeNodes ?? []);
 
-  const matches = useMemo(() => {
+  const regions = useMemo(() => regional ? Array.from(new Set(regional.nodes.map((node) => node.region))).sort() : [], [regional]);
+
+  const filteredNodes = useMemo(() => {
     if (!regional) return [];
     const needle = query.trim().toLowerCase();
-    if (!needle) return [];
-    return regional.nodes
-      .filter((node) =>
-        node.label.toLowerCase().includes(needle) ||
-        node.code.toLowerCase().includes(needle) ||
-        node.region.toLowerCase().includes(needle),
-      )
-      .slice(0, 8);
-  }, [regional, query]);
+    const result = regional.nodes.filter((node) => {
+      if (island !== "ALL" && node.island !== island) return false;
+      if (region !== "ALL" && node.region !== region) return false;
+      if (!needle) return true;
+      return node.label.toLowerCase().includes(needle) || node.code.toLowerCase().includes(needle) || node.region.toLowerCase().includes(needle);
+    });
+    return sortNodes(result, sort);
+  }, [regional, island, region, query, sort]);
 
   if (!regional) {
     return (
-      <div className="shell">
+      <div className="enterprise-page">
         <StatePanel
           tone={loading ? "loading" : "error"}
           title={loading ? "Reading market snapshot" : "Market snapshot unavailable"}
-          message={
-            loading
-              ? "Loading all-node wholesale prices…"
-              : data.errors.join(" · ") || "regional.json could not be loaded."
-          }
-          action={
-            loading ? undefined : (
-              <button className="button button--ghost" type="button" onClick={reload}>Retry</button>
-            )
-          }
+          message={loading ? "Loading all-node wholesale prices…" : data.errors.join(" · ") || "regional.json could not be loaded."}
+          action={loading ? undefined : <button className="button button--ghost" type="button" onClick={reload}>Retry</button>}
         />
       </div>
     );
@@ -64,218 +71,154 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
   const latestIndex = regional.dates.length - 1;
   const latestDate = regional.dates[latestIndex] ?? "—";
   const latestStatus = regional.dateStatus[latestIndex] ?? "—";
-  const withLatest = regional.nodes.filter((node) => node.latest !== null);
-  const marketValues = withLatest.map((node) => node.latest as number);
+  const pricedNodes = filteredNodes.filter((node) => node.latest !== null);
+  const marketValues = pricedNodes.map((node) => node.latest as number);
   const marketMean = mean(marketValues);
   const marketMedian = median(marketValues);
-  const marketHigh = withLatest.reduce<RegionalNode | null>(
-    (best, node) => (!best || (node.latest ?? 0) > (best.latest ?? 0) ? node : best),
-    null,
-  );
-  const marketLow = withLatest.reduce<RegionalNode | null>(
-    (best, node) => (!best || (node.latest ?? 0) < (best.latest ?? 0) ? node : best),
-    null,
-  );
+  const marketHigh = pricedNodes.reduce<RegionalNode | null>((best, node) => (!best || (node.latest ?? 0) > (best.latest ?? 0) ? node : best), null);
+  const marketLow = pricedNodes.reduce<RegionalNode | null>((best, node) => (!best || (node.latest ?? 0) < (best.latest ?? 0) ? node : best), null);
   const marketSpread = marketHigh && marketLow ? (marketHigh.latest ?? 0) - (marketLow.latest ?? 0) : 0;
-  const negativeNodes = withLatest.filter((node) => (node.latest ?? 0) < 0).length;
-
-  const selectedNodes = regional.nodes.filter((node) => selectedCodes.includes(node.code));
-  const selectedValues = selectedNodes
-    .filter((node) => node.latest !== null)
-    .map((node) => node.latest as number);
+  const negativeNodes = pricedNodes.filter((node) => (node.latest ?? 0) < 0).length;
+  const mappedNodes = filteredNodes.filter((node) => node.hasMapPosition);
+  const selectedNodes = filteredNodes.filter((node) => selectedCodes.includes(node.code));
+  const selectedValues = selectedNodes.filter((node) => node.latest !== null).map((node) => node.latest as number);
   const selectedMean = mean(selectedValues);
-  const selectedSpread = selectedValues.length
-    ? Math.max(...selectedValues) - Math.min(...selectedValues)
-    : 0;
-  const selectedVolatility = mean(
-    selectedNodes
-      .map((node) => node.volatility7d)
-      .filter((value): value is number => value !== null),
+  const selectedSpread = selectedValues.length ? Math.max(...selectedValues) - Math.min(...selectedValues) : 0;
+  const selectedVolatility = mean(selectedNodes.map((node) => node.volatility7d).filter((value): value is number => value !== null));
+  const selectedAnomalies = (data.anomalies?.events ?? []).filter((event) => selectedCodes.includes(event.node));
+  const islandMean = (code: "NI" | "SI") => mean(
+    filteredNodes.filter((node) => node.island === code && node.latest !== null).map((node) => node.latest as number),
   );
-  const selectedHigh = selectedNodes.reduce<RegionalNode | null>(
-    (best, node) => (!best || (node.latest ?? 0) > (best.latest ?? 0) ? node : best),
-    null,
-  );
+  const northMean = islandMean("NI");
+  const southMean = islandMean("SI");
 
   const toggleNode = (code: string) => {
-    setSelectedCodes((current) =>
-      current.includes(code) ? current.filter((item) => item !== code) : [...current, code],
-    );
+    setSelectedCodes((current) => current.includes(code) ? current.filter((item) => item !== code) : [...current, code]);
+  };
+
+  const resetContext = () => {
+    setRange("30D");
+    setIsland("ALL");
+    setRegion("ALL");
+    setMetric("latest");
+    setQuery("");
+    setSort("price");
+    setSelectedCodes(regional.representativeNodes);
   };
 
   return (
-    <div className="page page--overview">
-      <section className="page-header" aria-labelledby="hero-title">
-        <div className="shell page-header__inner">
-          <div className="page-header__copy">
-            <p className="eyebrow">Wholesale electricity intelligence · Aotearoa NZ</p>
-            <h1 id="hero-title">
-              The market has a <em>pulse.</em>
-            </h1>
-            <p className="page-header__lede">
-              Market-wide signals first. Select any pricing node to compare it with the market.
-            </p>
-          </div>
-          <div className="page-header__side">
-            <aside className="hero-tick hero-tick--compact" aria-label="Market-wide snapshot">
-              <p className="hero-tick__label">
-                Market snapshot · {formatShortDate(latestDate)} · {latestStatus}
-              </p>
-              <div className="hero-tick__prices">
-                <div className="hero-tick__row">
-                  <i style={{ background: "var(--violet)" }} aria-hidden="true" />
-                  <span>Nodes priced</span>
-                  <strong>{formatCount(withLatest.length)}</strong>
-                  <small>/{formatCount(regional.nodeCount)}</small>
-                </div>
-                <div className="hero-tick__row">
-                  <i style={{ background: "var(--coral)" }} aria-hidden="true" />
-                  <span>Market spread</span>
-                  <strong>{formatNzd(marketSpread)}</strong>
-                  <small>NZ$/MWh</small>
-                </div>
-              </div>
-            </aside>
-            <a
-              className="page-header__method"
-              href={ROUTES.find((route) => route.id === "method")?.path ?? "#/method"}
-              onClick={(event) => {
-                event.preventDefault();
-                navigate("method");
-              }}
-            >
-              Data & method <span aria-hidden="true">→</span>
-            </a>
-          </div>
+    <div className="enterprise-page enterprise-page--overview overview-v3">
+      <header className="overview-v3__header">
+        <div>
+          <p className="overview-v3__eyebrow">Market intelligence · NZEM</p>
+          <h1>Market Overview</h1>
+          <p>Live nodal prices, geography and linked selection context.</p>
         </div>
-      </section>
+        <div className="overview-v3__meta">
+          <span>{formatShortDate(latestDate)}</span>
+          <span>{latestStatus}</span>
+          <span>{formatCount(regional.nodeCount)} nodes</span>
+          <button className="enterprise-link-button" type="button" onClick={() => navigate("method")}>Data & methodology</button>
+        </div>
+      </header>
 
-      <div className="shell page__body">
-        {freshness === "stale" ? (
-          <StatePanel tone="stale" title="Static snapshot" message="Check Data & Methodology for the current data version." />
-        ) : null}
+      <AnalysisToolbar
+        summary={`${formatCount(filteredNodes.length)} nodes in context · ${formatCount(selectedNodes.length)} selected`}
+        onReset={resetContext}
+      >
+        <div className="toolbar-group" role="group" aria-label="Time range">
+          {RANGES.map((item) => <button key={item.id} type="button" aria-pressed={range === item.id} onClick={() => setRange(item.id)}>{item.label}</button>)}
+        </div>
+        <label className="toolbar-field"><span>Island</span><select value={island} onChange={(event) => setIsland(event.target.value)}><option value="ALL">All islands</option><option value="NI">North Island</option><option value="SI">South Island</option></select></label>
+        <label className="toolbar-field"><span>Region</span><select value={region} onChange={(event) => setRegion(event.target.value)}><option value="ALL">All regions</option>{regions.map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
+        <label className="toolbar-field"><span>Map metric</span><select value={metric} onChange={(event) => setMetric(event.target.value as NodeMapMetric)}><option value="latest">Latest price</option><option value="mean7d">7-day mean</option><option value="volatility7d">7-day volatility</option></select></label>
+        <label className="toolbar-search"><span>Node</span><input type="search" value={query} aria-label="Search market nodes" placeholder="Name, code or region" onChange={(event) => setQuery(event.target.value)} /></label>
+      </AnalysisToolbar>
 
-        <div className="market-ribbon" aria-label="Market-wide and selected-node metrics">
-          <div className="market-ribbon__item">
-            <span className="market-ribbon__label"><i aria-hidden="true" /> Market mean</span>
-            <strong className="market-ribbon__value">{formatNzd(marketMean)}</strong>
-            <span className="market-ribbon__hint">All {formatCount(withLatest.length)} priced nodes · NZ$/MWh</span>
-          </div>
-          <div className="market-ribbon__item">
-            <span className="market-ribbon__label"><i aria-hidden="true" /> Market median</span>
-            <strong className="market-ribbon__value">{formatNzd(marketMedian)}</strong>
-            <span className="market-ribbon__hint">Robust centre of today's node distribution</span>
-          </div>
-          <div className="market-ribbon__item">
-            <span className="market-ribbon__label"><i className="interim" aria-hidden="true" /> Selected mean</span>
-            <strong className="market-ribbon__value">{formatNzd(selectedMean)}</strong>
-            <span className="market-ribbon__hint">{formatCount(selectedCodes.length)} selected nodes · NZ$/MWh</span>
-          </div>
-          <div className="market-ribbon__item">
-            <span className="market-ribbon__label"><i aria-hidden="true" /> Selected spread</span>
-            <strong className="market-ribbon__value">{formatNzd(selectedSpread)}</strong>
-            <span className="market-ribbon__hint">Within current selection · NZ$/MWh</span>
-          </div>
+      <MetricStrip items={[
+        { label: "Market mean", value: formatNzd(marketMean), note: `${formatCount(pricedNodes.length)} priced nodes` },
+        { label: "Market median", value: formatNzd(marketMedian), note: "NZ$/MWh" },
+        { label: "Market spread", value: formatNzd(marketSpread), note: `${marketHigh?.label ?? "—"} to ${marketLow?.label ?? "—"}`, tone: marketSpread > 100 ? "warning" : "neutral" },
+        { label: "Negative nodes", value: formatCount(negativeNodes), note: "latest observation", tone: negativeNodes ? "critical" : "positive" },
+        { label: "Selected mean", value: formatNzd(selectedMean), note: `${formatCount(selectedNodes.length)} nodes` },
+        { label: "Selected 7d σ", value: formatNzd(selectedVolatility), note: "average volatility" },
+      ]} />
+
+      <div className="overview-v3__grid">
+        <WorkspacePanel
+          title="Price comparison"
+          subtitle="Daily mean prices for selected nodes. Missing node-days remain gaps."
+          className="ov3-chart"
+          actions={<div className="selection-chips">{selectedNodes.map((node) => <button key={node.code} type="button" onClick={() => toggleNode(node.code)} aria-label={`Remove ${node.label}`}><i style={{ background: colorForNode(node.code) }} />{node.label}<span>×</span></button>)}</div>}
+          flush
+        >
+          {selectedNodes.length ? (
+            <RegionalCompare regional={regional} selectedNodes={selectedNodes} range={range} onRangeChange={setRange} showRangeControls={false} />
+          ) : (
+            <StatePanel tone="empty" title="No nodes selected" message="Select nodes from the map or node table." />
+          )}
+        </WorkspacePanel>
+
+        <WorkspacePanel title="Price distribution" subtitle="Latest prices by bin. Click a bar to select its nodes." className="ov3-distribution" flush>
+          <PriceDistribution nodes={pricedNodes} onSelectBin={(codes) => setSelectedCodes(codes)} />
+        </WorkspacePanel>
+
+        <div className="ov3-map">
+          <NZNodeMap regional={regional} coastline={data.coastline} nodes={mappedNodes} selectedCodes={selectedCodes} onToggleNode={toggleNode} metric={metric} compact />
         </div>
 
-        <section className="dashboard" id="price-explorer" aria-label="Primary market view">
-          <Panel
-            title="Price explorer"
-            note="Daily mean prices in NZ$/MWh. Default nodes are Otahuhu, Haywards and Islington; choose any node from the full dataset."
-            flush
-          >
-            {selectedNodes.length ? (
-              <RegionalCompare regional={regional} selectedNodes={selectedNodes} />
-            ) : (
-              <StatePanel tone="empty" title="No nodes selected" message="Search and select nodes to compare prices." />
-            )}
-          </Panel>
+        <WorkspacePanel title="Regional context" subtitle="Island means are filtered node averages, not official island prices." className="ov3-context">
+          <div className="ov3-context__art" aria-hidden="true">
+            <img src={`${import.meta.env.BASE_URL}illustrations/energy-scene.png`} alt="" />
+          </div>
+          <div className="ov3-context__body">
+            <div><span>North Island</span><strong>{formatNzd(northMean)}</strong></div>
+            <div><span>South Island</span><strong>{formatNzd(southMean)}</strong></div>
+            <div><span>Latest spread</span><strong>{formatNzd(marketSpread)}</strong></div>
+            <div><span>Mapped nodes</span><strong>{formatCount(regional.mappedNodeCount)}</strong></div>
+          </div>
+        </WorkspacePanel>
 
-          <aside className="panel panel--story">
-            <div className="panel__head">
-              <h2>Compare nodes</h2>
-              <p>Search by name, ID or region. Selections drive the chart and selected-node metrics.</p>
-            </div>
-            <div className="panel__body">
-              <input
-                type="search"
-                value={query}
-                placeholder="Search all 249 nodes…"
-                aria-label="Search market nodes"
-                className="overview-node-search"
-                onChange={(event) => setQuery(event.target.value)}
-              />
-              {matches.length ? (
-                <div className="overview-node-results">
-                  {matches.map((node) => (
-                    <button key={node.code} type="button" onClick={() => toggleNode(node.code)}>
-                      <i style={{ background: colorForNode(node.code) }} />
-                      <span>{node.label}</span>
-                      <small>{node.code}</small>
-                    </button>
-                  ))}
+        <WorkspacePanel
+          title="Node universe"
+          subtitle="Click a node to add or remove it from the linked analysis context."
+          className="ov3-table"
+          actions={<span className="workspace-count">{formatCount(filteredNodes.length)} rows</span>}
+          flush
+        >
+          <NodeTable nodes={filteredNodes} selectedCodes={selectedCodes} onToggleNode={toggleNode} sort={sort} onSortChange={setSort} />
+        </WorkspacePanel>
+
+        <aside className="ov3-side">
+          <WorkspacePanel title="Selection detail" subtitle="Latest values for the active selection.">
+            <div className="selection-detail">
+              {selectedNodes.slice(0, 5).map((node) => (
+                <div key={node.code}>
+                  <span><i style={{ background: colorForNode(node.code) }} /><strong>{node.label}</strong><small>{node.code} · {node.region}</small></span>
+                  <b>{formatNzd(node.latest)}</b>
                 </div>
-              ) : null}
-              <div className="selected-chips">
-                {selectedNodes.map((node) => (
-                  <button key={node.code} type="button" onClick={() => toggleNode(node.code)} aria-label={`Remove ${node.label}`}>
-                    <i style={{ background: colorForNode(node.code) }} />
-                    {node.label}
-                    <span aria-hidden="true">×</span>
-                  </button>
-                ))}
-              </div>
-              <p className="selected-note">
-                Selected: {formatCount(selectedCodes.length)} nodes · mean {formatNzd(selectedMean)} · spread {formatNzd(selectedSpread)} · average 7d σ {formatNzd(selectedVolatility)}
-              </p>
+              ))}
+              {!selectedNodes.length ? <p className="workspace-empty">No nodes selected.</p> : null}
             </div>
-          </aside>
-        </section>
+            <dl className="detail-grid">
+              <div><dt>Selected spread</dt><dd>{formatNzd(selectedSpread)}</dd></div>
+              <div><dt>Selected events</dt><dd>{formatCount(selectedAnomalies.length)}</dd></div>
+              <div><dt>Mapped</dt><dd>{formatCount(selectedNodes.filter((node) => node.hasMapPosition).length)}</dd></div>
+              <div><dt>Final days</dt><dd>{formatCount(selectedNodes.reduce((total, node) => total + node.finalDays, 0))}</dd></div>
+            </dl>
+          </WorkspacePanel>
 
-        <section className="section">
-          <Panel title="Market story" note="Market-wide facts and selected-node facts are labelled separately. No cause is inferred.">
-            <div className="market-story__columns">
-              <ul className="insight-list">
-                <li><strong>Market-wide</strong><span>{formatCount(withLatest.length)} priced nodes on {formatShortDate(latestDate)}; {latestStatus} data.</span></li>
-                <li><strong>Market distribution</strong><span>Mean {formatNzd(marketMean)}, median {formatNzd(marketMedian)} · NZ$/MWh.</span></li>
-                <li><strong>Market extremes</strong><span>{marketHigh?.label ?? "—"} {formatNzd(marketHigh?.latest)} vs {marketLow?.label ?? "—"} {formatNzd(marketLow?.latest)}.</span></li>
-                <li><strong>Negative prices</strong><span>{formatCount(negativeNodes)} nodes below $0 in the latest observation.</span></li>
-              </ul>
-              <ul className="insight-list">
-                <li><strong>Selected nodes</strong><span>{formatCount(selectedCodes.length)} nodes · mean {formatNzd(selectedMean)} NZ$/MWh.</span></li>
-                <li><strong>Selected spread</strong><span>{formatNzd(selectedSpread)} NZ$/MWh within the current selection.</span></li>
-                <li><strong>Highest selected</strong><span>{selectedHigh?.label ?? "—"} at {formatNzd(selectedHigh?.latest)} NZ$/MWh.</span></li>
-                <li><strong>Comparable window</strong><span>Volatility uses the last 7 published trading dates per node.</span></li>
-              </ul>
-            </div>
-          </Panel>
-        </section>
-
-        <section className="supporting" aria-label="Supporting context">
-          <Panel title="Recent extremes" note="Market-wide extremes from the latest available trading day.">
-            <ul className="data-list">
-              <li><span>Highest node</span><strong>{formatNzd(marketHigh?.latest)}<small>{marketHigh?.label ?? "—"}</small></strong></li>
-              <li><span>Lowest node</span><strong>{formatNzd(marketLow?.latest)}<small>{marketLow?.label ?? "—"}</small></strong></li>
-              <li><span>Market spread</span><strong>{formatNzd(marketSpread)}<small>NZ$/MWh</small></strong></li>
-            </ul>
-          </Panel>
-          <Panel title="Data freshness" note="Snapshot boundary and status.">
-            <ul className="data-list">
-              <li><span>Latest data</span><strong>{formatShortDate(latestDate)}</strong></li>
-              <li><span>Price status</span><strong>{latestStatus}</strong></li>
-              <li><span>Source files</span><strong>{formatCount(data.manifest?.sourceCount)}</strong></li>
-              <li><span>Known gap</span><strong>{formatCount(data.manifest?.coverage.gapDays)} days</strong></li>
-            </ul>
-          </Panel>
-          <Panel title="Anomaly signal" note="Market-wide flags from the full node universe.">
-            <ul className="data-list">
-              <li><span>Statistical flags</span><strong>{formatCount(data.anomalies?.summary.statisticalCount)}</strong></li>
-              <li><span>Negative-price events</span><strong>{formatCount(data.anomalies?.summary.marketEventCount)}<small>Market events, not automatic anomalies</small></strong></li>
-              <li><span>High / critical</span><strong>{formatCount((data.anomalies?.summary.byTier.high ?? 0) + (data.anomalies?.summary.byTier.critical ?? 0))}</strong></li>
-              <li><span>Simultaneous clusters</span><strong>{formatCount(data.anomalies?.summary.simultaneousClusters)}</strong></li>
-            </ul>
-          </Panel>
-        </section>
+          <WorkspacePanel title="Market signals" subtitle="Observed facts only. No cause is inferred.">
+            <dl className="detail-grid">
+              <div><dt>Highest node</dt><dd>{marketHigh?.label ?? "—"} · {formatNzd(marketHigh?.latest)}</dd></div>
+              <div><dt>Lowest node</dt><dd>{marketLow?.label ?? "—"} · {formatNzd(marketLow?.latest)}</dd></div>
+              <div><dt>Statistical flags</dt><dd>{formatCount(data.anomalies?.summary.statisticalCount)}</dd></div>
+              <div><dt>Simultaneous clusters</dt><dd>{formatCount(data.anomalies?.summary.simultaneousClusters)}</dd></div>
+              <div><dt>Source files</dt><dd>{formatCount(data.manifest?.sourceCount)}</dd></div>
+              <div><dt>Known gaps</dt><dd>{formatCount(data.manifest?.coverage.gapDays)} days</dd></div>
+            </dl>
+          </WorkspacePanel>
+        </aside>
       </div>
     </div>
   );

@@ -22,12 +22,12 @@ function Panel({ title, note, actions, children, className = "" }: {
   className?: string;
 }) {
   return (
-    <section className={`mi-panel ${className}`.trim()}>
-      <div className="mi-panel__head">
+    <section className={`mi-panel workspace-panel ${className}`.trim()}>
+      <div className="mi-panel__head workspace-panel__head">
         <div><h2>{title}</h2>{note ? <p>{note}</p> : null}</div>
-        {actions ? <div className="mi-panel__actions">{actions}</div> : null}
+        {actions ? <div className="mi-panel__actions workspace-panel__actions">{actions}</div> : null}
       </div>
-      <div className="mi-panel__body">{children}</div>
+      <div className="mi-panel__body workspace-panel__body">{children}</div>
     </section>
   );
 }
@@ -128,9 +128,9 @@ export function LstmPage() {
       <header className="module-header mi-header">
         <div className="shell module-header__inner">
           <div>
-            <p className="eyebrow">Machine intelligence · deep learning benchmark</p>
-            <h1>LSTM <em>benchmark.</em></h1>
-            <p>Fair next-day price comparison against frozen residual LightGBM and statistical baselines.</p>
+            <p className="eyebrow">Machine Learning</p>
+            <h1>LSTM Benchmark</h1>
+            <p>Deep-learning comparison against the frozen LightGBM forecast and baselines.</p>
           </div>
           <span className={`module-header__badge${formal ? "" : " module-header__badge--warning"}`}>
             {formal ? "FORMAL MODEL" : "BENCHMARK ONLY"}

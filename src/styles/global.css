@@ -6,6 +6,10 @@
 @import "./history.css";
 @import "./forecast.css";
 @import "./machine-intelligence.css";
+@import "./dashboard.css";
+@import "./enterprise.css";
+@import "./unified.css";
+@import "./redesign.css";
 
 *,
 *::before,
@@ -23,19 +27,10 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.55;
+  font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgba(16, 22, 36, 0.055) 0.7px, transparent 0.7px);
-  background-size: 18px 18px;
-  pointer-events: none;
 }
 
 a {

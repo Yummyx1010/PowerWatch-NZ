@@ -194,11 +194,9 @@ export function AnomaliesPage() {
       <header className="module-header">
         <div className="shell module-header__inner">
           <div>
-            <p className="eyebrow">Price anomaly intelligence</p>
-            <h1>
-              Strange days, <em>carefully explained.</em>
-            </h1>
-            <p>Statistical flags and market events are separated. No cause is inferred.</p>
+            <p className="eyebrow">Market Intelligence</p>
+            <h1>Price Anomalies</h1>
+            <p>Rule-based events and statistical flags, separated and traceable.</p>
           </div>
           <span className="module-header__badge">
             {formatCount(anomalies.summary.eventCount)} events · {formatCount(anomalies.nodeCount)} nodes

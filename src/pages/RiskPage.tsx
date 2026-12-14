@@ -36,12 +36,12 @@ function Panel({ title, note, actions, children, className = "" }: {
   className?: string;
 }) {
   return (
-    <section className={`mi-panel ${className}`.trim()}>
-      <div className="mi-panel__head">
+    <section className={`mi-panel workspace-panel ${className}`.trim()}>
+      <div className="mi-panel__head workspace-panel__head">
         <div><h2>{title}</h2>{note ? <p>{note}</p> : null}</div>
-        {actions ? <div className="mi-panel__actions">{actions}</div> : null}
+        {actions ? <div className="mi-panel__actions workspace-panel__actions">{actions}</div> : null}
       </div>
-      <div className="mi-panel__body">{children}</div>
+      <div className="mi-panel__body workspace-panel__body">{children}</div>
     </section>
   );
 }
@@ -150,9 +150,9 @@ export function RiskPage() {
       <header className="module-header mi-header">
         <div className="shell module-header__inner">
           <div>
-            <p className="eyebrow">Machine intelligence · research</p>
-            <h1>Elevated risk <em>workspace.</em></h1>
-            <p>Explore research-only probabilities for unusually high next-day nodal prices.</p>
+            <p className="eyebrow">Machine Learning</p>
+            <h1>Elevated Price Risk</h1>
+            <p>Research-only classification of unusually high next-day prices.</p>
           </div>
           <span className="module-header__badge module-header__badge--warning">RESEARCH ONLY · NOT PRODUCTION</span>
         </div>

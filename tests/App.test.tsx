@@ -583,40 +583,56 @@ describe("PowerWatch frontend foundation", () => {
   it("renders the overview with real sample and manifest data", async () => {
     render(<App />);
 
-    expect(await screen.findByRole("heading", { name: /market has a pulse/i })).toBeTruthy();
-    expect(screen.getAllByRole("link", { name: "Regions" }).length).toBeGreaterThan(0);
-    expect(await screen.findByText("Price explorer")).toBeTruthy();
-    expect(screen.getByText("Market story")).toBeTruthy();
-    expect(screen.getByText("Recent extremes")).toBeTruthy();
-    expect(screen.getByText("Data freshness")).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Market Overview/i })).toBeTruthy();
+    expect(screen.getAllByRole("link", { name: "Regional Intelligence" }).length).toBeGreaterThan(0);
+    expect(await screen.findByText("Price comparison")).toBeTruthy();
+    expect(screen.getByText("Node universe")).toBeTruthy();
+    expect(screen.getByText("Selection detail")).toBeTruthy();
+    expect(screen.getByText("Market signals")).toBeTruthy();
     expect(screen.getAllByText(/19 Nov 2026/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/CC BY 4.0/).length).toBeGreaterThan(0);
-    expect(document.querySelectorAll(".market-ribbon__item").length).toBe(4);
+    expect(document.querySelectorAll(".metric-strip__item").length).toBe(6);
   });
 
   it("supports price explorer range and all-node selection", async () => {
     render(<App />);
-    await screen.findByText("Price explorer");
+    await screen.findByText("Price comparison");
 
-    const monthRange = screen.getByRole("button", { name: "30 days" });
+    const monthRange = screen.getByRole("button", { name: "30D" });
     fireEvent.click(monthRange);
     expect(monthRange.getAttribute("aria-pressed")).toBe("true");
 
     fireEvent.change(screen.getByLabelText("Search market nodes"), { target: { value: "Mangere" } });
-    fireEvent.click(document.querySelector(".overview-node-results button") as HTMLButtonElement);
+    fireEvent.click(screen.getAllByRole("button", { name: /Mangere/ })[0]);
     expect(screen.getByRole("button", { name: "Remove Mangere" })).toBeTruthy();
   });
 
-  it("navigates to all nine page foundations", async () => {
+  it("links overview filters, map metric and node context", async () => {
     render(<App />);
-    await screen.findByRole("heading", { name: /market has a pulse/i });
+    await screen.findByRole("heading", { name: /Market Overview/i });
+
+    const summary = screen.getByText(/nodes in context/);
+    const before = summary.textContent;
+    fireEvent.change(screen.getByLabelText("Island"), { target: { value: "NI" } });
+    expect(screen.getByText(/nodes in context/).textContent).not.toBe(before);
+
+    fireEvent.change(screen.getByLabelText("Map metric"), { target: { value: "mean7d" } });
+    expect(screen.getAllByText(/7-day mean/).length).toBeGreaterThan(0);
+
+    fireEvent.change(screen.getByLabelText("Search market nodes"), { target: { value: "Mangere" } });
+    expect(screen.getAllByRole("button", { name: /Mangere/ }).length).toBeGreaterThan(0);
+  });
+
+  it("navigates to all ten page foundations", async () => {
+    render(<App />);
+    await screen.findByRole("heading", { name: /Market Overview/i });
 
     clickNav("Regions");
-    expect(await screen.findByText("Pricing node map")).toBeTruthy();
+    expect(await screen.findByText("Node map")).toBeTruthy();
     expect(screen.getByText("Node explorer")).toBeTruthy();
     expect(screen.getByText("Selected node comparison")).toBeTruthy();
-    expect(screen.getByText("Price ranking")).toBeTruthy();
-    expect(screen.getByText("Spread & volatility")).toBeTruthy();
+    expect(screen.getByText("Spread analysis")).toBeTruthy();
+    expect(screen.getByText("Regional summary")).toBeTruthy();
     expect(document.querySelectorAll(".nz-map__land").length).toBe(2);
 
     fireEvent.change(screen.getByLabelText("Search nodes"), { target: { value: "Mangere" } });
@@ -628,7 +644,7 @@ describe("PowerWatch frontend foundation", () => {
     expect(mangereMarker.getAttribute("aria-pressed")).toBe("true");
 
     clickNav("Anomalies");
-    expect(await screen.findByText(/Strange days/)).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Price Anomalies" })).toBeTruthy();
     expect(screen.getByText("Event timeline")).toBeTruthy();
     expect(screen.getByText("Detected events")).toBeTruthy();
     expect(screen.getByText("Event detail")).toBeTruthy();
@@ -644,22 +660,30 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByText("Calendar heatmap")).toBeTruthy();
     expect(screen.getByText("Time-of-day heatmap")).toBeTruthy();
 
+    clickNav("ML");
+    expect(await screen.findByRole("heading", { name: /Model Registry/i })).toBeTruthy();
+    expect(screen.getByText("What is in production, and what is not")).toBeTruthy();
+    expect(screen.getByText("Clear operating rules")).toBeTruthy();
+
+    clickNav("History");
+    expect(await screen.findByRole("heading", { name: /Historical analytics/i })).toBeTruthy();
+
     fireEvent.mouseEnter(screen.getByRole("button", { name: "Data gap: Dec 25" }));
     expect(await screen.findByText(/31 missing days/)).toBeTruthy();
     expect(screen.getByText(/published as incomplete/)).toBeTruthy();
 
     clickNav("Forecast");
-    expect(await screen.findByRole("heading", { name: /Forecast workspace/i })).toBeTruthy();
+    expect((await screen.findAllByRole("heading", { name: /Price Forecast/i })).length).toBeGreaterThan(0);
     expect(screen.getByText(/stale model snapshot/i)).toBeTruthy();
     expect(screen.getByRole("img", { name: /Actual and predicted nodal daily mean prices/i })).toBeTruthy();
 
     clickNav("Risk");
-    expect(await screen.findByRole("heading", { name: /Elevated risk workspace/i })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Elevated Price Risk/i })).toBeTruthy();
     expect(screen.getByText(/failed pre-registered acceptance criteria/i)).toBeTruthy();
     expect(screen.getByRole("img", { name: /Elevated price risk scores by target date/i })).toBeTruthy();
 
     clickNav("Clusters");
-    expect(await screen.findByRole("heading", { name: /Node clusters/i })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Node Clustering/i })).toBeTruthy();
     expect(screen.getByRole("img", { name: /Node clusters in PCA space/i })).toBeTruthy();
     expect(screen.getByText("Node assignments")).toBeTruthy();
 
@@ -669,13 +693,28 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByRole("img", { name: /Recent actual and predicted daily prices/i })).toBeTruthy();
 
     clickNav("Method");
-    expect(await screen.findByText(/Receipts, not/)).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: /Data & Methodology/i })).toBeTruthy();
     expect(screen.getByText("Quality checks actually run")).toBeTruthy();
+  });
+
+  it("supports sidebar collapse and machine-learning submenu toggle", async () => {
+    render(<App />);
+    await screen.findByRole("heading", { name: /Market Overview/i });
+
+    const collapse = screen.getByRole("button", { name: "Collapse sidebar" });
+    fireEvent.click(collapse);
+    expect(screen.getByRole("button", { name: "Expand sidebar" })).toBeTruthy();
+
+    const submenu = screen.getByRole("button", { name: "Machine Learning" });
+    expect(submenu.getAttribute("aria-expanded")).toBe("true");
+    fireEvent.click(submenu);
+    expect(submenu.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.getAllByRole("link", { name: "ML Overview" }).length).toBeGreaterThan(0);
   });
 
   it("separates all-history totals from filtered events and opens price context", async () => {
     render(<App />);
-    await screen.findByRole("heading", { name: /market has a pulse/i });
+    await screen.findByRole("heading", { name: /Market Overview/i });
     clickNav("Anomalies");
     expect(await screen.findByText("Event timeline")).toBeTruthy();
 
@@ -697,7 +736,7 @@ describe("PowerWatch frontend foundation", () => {
 
   it("explores historical ranges, compares nodes and exposes exports", async () => {
     render(<App />);
-    await screen.findByRole("heading", { name: /market has a pulse/i });
+    await screen.findByRole("heading", { name: /Market Overview/i });
     clickNav("History");
     expect(await screen.findByText("Long-term trend")).toBeTruthy();
 
@@ -749,9 +788,9 @@ describe("PowerWatch frontend foundation", () => {
 
   it("explores forecast records, freshness and provenance", async () => {
     render(<App />);
-    await screen.findByRole("heading", { name: /market has a pulse/i });
+    await screen.findByRole("heading", { name: /Market Overview/i });
     clickNav("Forecast");
-    expect(await screen.findByRole("heading", { name: /Forecast workspace/i })).toBeTruthy();
+    expect((await screen.findAllByRole("heading", { name: /Price Forecast/i })).length).toBeGreaterThan(0);
 
     expect(screen.getByRole("alert").textContent).toMatch(/stale/i);
     expect(screen.getByText("Walk-forward stability")).toBeTruthy();

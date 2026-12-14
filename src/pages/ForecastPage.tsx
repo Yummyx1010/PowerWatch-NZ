@@ -51,15 +51,15 @@ function Panel({
   className?: string;
 }) {
   return (
-    <section className={`forecast-panel ${className}`.trim()}>
-      <div className="forecast-panel__head">
+    <section className={`forecast-panel workspace-panel ${className}`.trim()}>
+      <div className="forecast-panel__head workspace-panel__head">
         <div>
           <h2>{title}</h2>
           {note ? <p>{note}</p> : null}
         </div>
-        {actions ? <div className="forecast-panel__actions">{actions}</div> : null}
+        {actions ? <div className="forecast-panel__actions workspace-panel__actions">{actions}</div> : null}
       </div>
-      <div className="forecast-panel__body">{children}</div>
+      <div className="forecast-panel__body workspace-panel__body">{children}</div>
     </section>
   );
 }
@@ -160,9 +160,9 @@ export function ForecastPage() {
       <header className="module-header forecast-header">
         <div className="shell module-header__inner">
           <div>
-            <p className="eyebrow">Predictive intelligence</p>
-            <h1>Forecast <em>workspace.</em></h1>
-            <p>Explore next-day nodal price estimates, calibrated ranges and how they behaved out of sample.</p>
+            <p className="eyebrow">Machine Learning</p>
+            <h1>Price Forecast</h1>
+            <p>Next-day nodal forecasts, calibrated intervals and out-of-sample behaviour.</p>
           </div>
           <span className={`module-header__badge${stale ? " module-header__badge--warning" : ""}`}>
             {stale ? "STALE MODEL SNAPSHOT" : "MODEL SNAPSHOT CURRENT"}

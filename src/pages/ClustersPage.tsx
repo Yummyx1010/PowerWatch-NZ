@@ -51,7 +51,6 @@ function PcaScatter({ payload, activeCluster, onSelect }: { payload: ClusterPayl
         {[0, 0.5, 1].map((ratio, index) => (
           <text key={`x${index}`} x={left + ratio * (width - left - right)} y={height - 10} textAnchor={index === 0 ? "start" : index === 2 ? "end" : "middle"} className="mi-axis">{((ratio * (xMax - xMin)) + xMin).toFixed(1)}</text>
         ))}
-        <text x={width - right} y={height - 1} textAnchor="end" className="mi-axis">PC1 · {formatPercent(payload.pcaExplainedVariance[0] ?? 0)} variance</text>
         <text x={4} y={top - 5} className="mi-axis">PC2</text>
         {nodes.map((node, index) => {
           const dimmed = activeCluster !== null && node.cluster !== activeCluster;
@@ -114,9 +113,9 @@ export function ClustersPage() {
       <header className="module-header mi-header">
         <div className="shell module-header__inner">
           <div>
-            <p className="eyebrow">Machine intelligence · market structure</p>
-            <h1>Node <em>clusters.</em></h1>
-            <p>Explore nodes grouped by historical price behaviour, not geography.</p>
+            <p className="eyebrow">Machine Learning</p>
+            <h1>Node Clustering</h1>
+            <p>Behavioural groups derived from historical prices, not geography.</p>
           </div>
           <span className="module-header__badge">DESCRIPTIVE RESEARCH · {payload.modelVersion}</span>
         </div>
@@ -133,7 +132,7 @@ export function ClustersPage() {
 
         <section className="mi-focus">
           <div className="mi-panel">
-            <div className="mi-panel__head"><div><h2>Behaviour space</h2><p>PCA projection of price behaviour features. Click a cluster to filter.</p></div></div>
+            <div className="mi-panel__head"><div><h2>Behaviour space</h2><p>PC1 explains {formatPercent(payload.pcaExplainedVariance[0] ?? 0)} of variance. Click a cluster to filter.</p></div></div>
             <div className="mi-panel__body"><PcaScatter payload={payload} activeCluster={activeCluster} onSelect={setActiveCluster} /></div>
           </div>
           <div className="mi-panel">

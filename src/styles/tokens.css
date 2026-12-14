@@ -1,41 +1,56 @@
 :root {
-  --ink: #101624;
-  --ink-soft: #39435a;
-  --ink-faint: #6d7688;
-  --paper: #f6f7f2;
-  --paper-deep: #eceee5;
+  /* Enterprise Energy Intelligence palette */
+  --ink: #172b3d;
+  --ink-soft: #475a6c;
+  --ink-faint: #64748b;
+  --paper: #f4f6f9;
+  --paper-deep: #e9eef4;
   --surface: #ffffff;
-  --line: #dfe2d6;
+  --line: #dde3ea;
+  --line-soft: #e9edf2;
 
-  --violet: #6b4cf1;
-  --violet-deep: #4830c4;
-  --violet-soft: #eee9ff;
-  --lime: #c9f05a;
-  --lime-soft: #f2fad6;
-  --coral: #ff7a63;
-  --coral-soft: #ffe4de;
-  --sky: #8ed8f8;
-  --sky-soft: #e3f5fd;
+  --blue: #1765b5;
+  --blue-deep: #0f4f91;
+  --blue-soft: #e8f1fb;
+  --teal: #0f8f8a;
+  --teal-soft: #e7f5f3;
+  --amber: #b8730b;
+  --amber-soft: #fff4df;
+  --red: #bd3f2b;
+  --red-soft: #fdece8;
+  --green: #17855e;
+  --green-soft: #e8f5ef;
 
-  --font-display: "Space Grotesk", "Arial Black", sans-serif;
-  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+  /* Analytical palette — retained for data differentiation only */
+  --violet: #1765b5;
+  --violet-deep: #0f4f91;
+  --violet-soft: #e8f1fb;
+  --lime: #b8d77e;
+  --lime-soft: #f3f8e9;
+  --coral: #bd3f2b;
+  --coral-soft: #fdece8;
+  --sky: #6aa9df;
+  --sky-soft: #e8f1fb;
 
-  --radius-sm: 12px;
-  --radius-md: 20px;
-  --radius-lg: 30px;
-  --shadow-soft: 0 18px 50px rgba(16, 22, 36, 0.08);
-  --shadow-lift: 0 26px 70px rgba(16, 22, 36, 0.14);
+  --font-display: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-body: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-soft: 0 2px 8px rgb(23 43 61 / 6%);
+  --shadow-lift: 0 8px 24px rgb(23 43 61 / 10%);
 
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+  --space-9: 56px;
 
-  --max-width: 1180px;
+  --max-width: 1480px;
 }

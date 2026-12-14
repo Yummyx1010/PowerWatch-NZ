@@ -14,12 +14,14 @@ export function Panel({
   flush?: boolean;
 }) {
   return (
-    <section className={`panel ${className}`.trim()}>
-      <div className="panel__head">
-        <h2>{title}</h2>
-        {note ? <p>{note}</p> : null}
-      </div>
-      <div className={`panel__body${flush ? " panel__body--flush" : ""}`}>{children}</div>
+    <section className={`panel workspace-panel ${className}`.trim()}>
+      <header className="panel__head workspace-panel__head">
+        <div>
+          <h2>{title}</h2>
+          {note ? <p>{note}</p> : null}
+        </div>
+      </header>
+      <div className={`panel__body workspace-panel__body${flush ? " panel__body--flush workspace-panel__body--flush" : ""}`}>{children}</div>
     </section>
   );
 }
@@ -72,6 +74,16 @@ export function SectionHeading({
   );
 }
 
+export function StatusBadge({
+  tone = "neutral",
+  children,
+}: {
+  tone?: "neutral" | "validated" | "research" | "descriptive" | "benchmark" | "warning";
+  children: ReactNode;
+}) {
+  return <span className={`status-badge status-badge--${tone}`}>{children}</span>;
+}
+
 export function StatePanel({
   tone = "empty",
   title,
@@ -84,75 +96,13 @@ export function StatePanel({
   action?: ReactNode;
 }) {
   return (
-    <div className={`state-panel state-panel--${tone}`} role="status">
+    <div className={`state-panel unified-state state-panel--${tone}`} role="status">
       <span className="state-panel__mark" aria-hidden="true" />
       <div>
         <strong>{title}</strong>
         <p>{message}</p>
         {action}
       </div>
-    </div>
-  );
-}
-
-export function DataCard({
-  label,
-  value,
-  hint,
-  tone,
-}: {
-  label: string;
-  value: ReactNode;
-  hint?: string;
-  tone?: "violet" | "lime" | "coral" | "sky";
-}) {
-  return (
-    <div className={`data-card${tone ? ` data-card--${tone}` : ""}`}>
-      <span className="data-card__label">{label}</span>
-      <strong className="data-card__value">{value}</strong>
-      {hint ? <span className="data-card__hint">{hint}</span> : null}
-    </div>
-  );
-}
-
-export function ChartFrame({
-  title,
-  subtitle,
-  status,
-  children,
-  minHeight = 260,
-}: {
-  title: string;
-  subtitle: string;
-  status: "real" | "planned";
-  children: ReactNode;
-  minHeight?: number;
-}) {
-  return (
-    <section className="chart-frame" style={{ minHeight }}>
-      <div className="chart-frame__head">
-        <div>
-          <h3>{title}</h3>
-          <p>{subtitle}</p>
-        </div>
-        <span className={`chart-frame__badge chart-frame__badge--${status}`}>
-          {status === "real" ? "REAL DATA" : "PLANNED"}
-        </span>
-      </div>
-      <div className="chart-frame__body">{children}</div>
-    </section>
-  );
-}
-
-export function PlannedPanel({ title, milestone, description }: { title: string; milestone: string; description: string }) {
-  return (
-    <div className="planned-panel">
-      <span className="planned-panel__spark" aria-hidden="true">✳</span>
-      <div>
-        <strong>{title}</strong>
-        <p>{description}</p>
-      </div>
-      <span className="planned-panel__milestone">{milestone}</span>
     </div>
   );
 }

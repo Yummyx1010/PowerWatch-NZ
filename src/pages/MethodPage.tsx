@@ -58,10 +58,9 @@ export function MethodPage() {
     <div className="page page--method">
       <div className="shell">
         <PageIntro
-          eyebrow="Data & methodology"
-          title="Receipts, not"
-          accent="vibes."
-          lede="A portfolio product should be able to show its work. This page documents where the data comes from, how it is versioned and what the current snapshot does — and does not — prove."
+          eyebrow="Resources"
+          title="Data & Methodology"
+          lede="Sources, processing rules, quality checks and snapshot limitations."
           badge={`Snapshot ${manifest.dataVersion}`}
         />
 

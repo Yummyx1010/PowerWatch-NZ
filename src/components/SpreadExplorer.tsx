@@ -4,13 +4,14 @@ import { colorForNode } from "../lib/nodeColors";
 import { formatNzd, formatShortDate } from "../lib/format";
 
 const VIEW_W = 720;
-const VIEW_H = 180;
+const VIEW_H = 420;
 const PAD_L = 48;
 const PAD_R = 14;
 const PAD_T = 14;
 const PAD_B = 28;
 
 type RangeId = "7D" | "30D" | "90D" | "ALL";
+export type SpreadRange = RangeId;
 const RANGES: Array<{ id: RangeId; label: string; days: number | null }> = [
   { id: "7D", label: "7d", days: 7 },
   { id: "30D", label: "30d", days: 30 },
@@ -18,11 +19,24 @@ const RANGES: Array<{ id: RangeId; label: string; days: number | null }> = [
   { id: "ALL", label: "All", days: null },
 ];
 
-export function SpreadExplorer({ regional, selectedNodes }: { regional: RegionalV1; selectedNodes: RegionalNode[] }) {
-  const [range, setRange] = useState<RangeId>("30D");
+export function SpreadExplorer({
+  regional,
+  selectedNodes,
+  range: controlledRange,
+  onRangeChange,
+  showRangeControls = true,
+}: {
+  regional: RegionalV1;
+  selectedNodes: RegionalNode[];
+  range?: RangeId;
+  onRangeChange?: (range: RangeId) => void;
+  showRangeControls?: boolean;
+}) {
+  const [internalRange, setInternalRange] = useState<RangeId>("30D");
   const [primary, setPrimary] = useState(selectedNodes[0]?.code ?? "");
   const [secondary, setSecondary] = useState(selectedNodes[1]?.code ?? "");
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const range = controlledRange ?? internalRange;
 
   const left = selectedNodes.find((node) => node.code === primary) ?? selectedNodes[0];
   const right = selectedNodes.find((node) => node.code === secondary) ?? selectedNodes[1];
@@ -77,13 +91,15 @@ export function SpreadExplorer({ regional, selectedNodes }: { regional: Regional
             {selectedNodes.map((node) => <option key={node.code} value={node.code}>{node.label}</option>)}
           </select>
         </div>
-        <div className="spread-explorer__ranges" role="group" aria-label="Spread range">
-          {RANGES.map((item) => (
-            <button key={item.id} type="button" aria-pressed={range === item.id} onClick={() => { setRange(item.id); setHoverIndex(null); }}>
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {showRangeControls ? (
+          <div className="spread-explorer__ranges" role="group" aria-label="Spread range">
+            {RANGES.map((item) => (
+              <button key={item.id} type="button" aria-pressed={range === item.id} onClick={() => { setInternalRange(item.id); onRangeChange?.(item.id); setHoverIndex(null); }}>
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ) : null}
       </div>
 
       <svg viewBox={`0 0 ${VIEW_W} ${VIEW_H}`} role="img" aria-label="Price spread between selected nodes">

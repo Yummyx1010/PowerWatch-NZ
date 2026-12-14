@@ -3,9 +3,9 @@ import type { CoastlineV1, RegionalNode, RegionalV1 } from "../lib/data";
 import { colorForPrice } from "../lib/nodeColors";
 import { formatNzd } from "../lib/format";
 
-const VIEW_W = 720;
-const VIEW_H = 960;
-const MIN_W = 180;
+const VIEW_W = 560;
+const VIEW_H = 940;
+const MIN_W = 140;
 
 interface NZNodeMapProps {
   regional: RegionalV1;
@@ -13,11 +13,14 @@ interface NZNodeMapProps {
   nodes: RegionalNode[];
   selectedCodes: string[];
   onToggleNode: (code: string) => void;
+  metric?: NodeMapMetric;
+  compact?: boolean;
 }
 
 type ViewBox = { x: number; y: number; w: number; h: number };
+export type NodeMapMetric = "latest" | "mean7d" | "volatility7d";
 
-export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleNode }: NZNodeMapProps) {
+export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleNode, metric = "latest", compact = false }: NZNodeMapProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const dragRef = useRef<{ clientX: number; clientY: number; x: number; y: number } | null>(null);
   const [view, setView] = useState<ViewBox>({ x: 0, y: 0, w: VIEW_W, h: VIEW_H });
@@ -62,7 +65,28 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
     }
   }, [polygons, nodes]);
 
-  const prices = nodes.map((node) => node.latest).filter((value): value is number => value !== null);
+  const regionCenters = useMemo(() => {
+    const groups = new Map<string, Array<[number, number]>>();
+    nodes.forEach((node) => {
+      if (node.lon === null || node.lat === null) return;
+      const point = position.project(node.lon, node.lat);
+      const list = groups.get(node.region) ?? [];
+      list.push(point);
+      groups.set(node.region, list);
+    });
+    return [...groups.entries()]
+      .map(([region, points]) => ({
+        region,
+        count: points.length,
+        x: points.reduce((total, point) => total + point[0], 0) / points.length,
+        y: points.reduce((total, point) => total + point[1], 0) / points.length,
+      }))
+      .sort((a, b) => b.count - a.count)
+      .slice(0, 5);
+  }, [nodes, position]);
+
+  const metricValue = (node: RegionalNode) => node[metric];
+  const prices = nodes.map(metricValue).filter((value): value is number => value !== null);
   const priceMin = prices.length ? Math.min(...prices) : 0;
   const priceMax = prices.length ? Math.max(...prices) : 1;
 
@@ -81,6 +105,28 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
       const ratioY = (cy - current.y) / current.h;
       return clampView({ x: cx - ratioX * w, y: cy - ratioY * h, w, h });
     });
+  };
+
+  const fitToSelection = () => {
+    const points = nodes
+      .filter((node) => selectedCodes.includes(node.code) && node.lon !== null && node.lat !== null)
+      .map((node) => position.project(node.lon as number, node.lat as number));
+    if (!points.length) {
+      setView({ x: 0, y: 0, w: VIEW_W, h: VIEW_H });
+      return;
+    }
+    const minX = Math.min(...points.map((point) => point[0]));
+    const maxX = Math.max(...points.map((point) => point[0]));
+    const minY = Math.min(...points.map((point) => point[1]));
+    const maxY = Math.max(...points.map((point) => point[1]));
+    const ratio = VIEW_H / VIEW_W;
+    const spanX = Math.max(120, (maxX - minX) * 1.7);
+    const spanY = Math.max(spanX * ratio, (maxY - minY) * 1.5);
+    const width = Math.min(VIEW_W, spanY / ratio);
+    const height = width * ratio;
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    setView(clampView({ x: cx - width / 2, y: cy - height / 2, w: width, h: height }));
   };
 
   const svgPoint = (event: { clientX: number; clientY: number }) => {
@@ -125,20 +171,22 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
   const hoveredStatus = hoveredNode?.latestIndex !== null && hoveredNode?.latestIndex !== undefined
     ? regional.dateStatus[hoveredNode.latestIndex]
     : "—";
+  const metricLabel = metric === "latest" ? "Latest price" : metric === "mean7d" ? "7-day mean" : "7-day volatility";
   const proxyCount = nodes.filter((node) => node.coordinateSource === "official_nsp_substation_proxy").length;
 
   return (
-    <section className="nz-map" aria-labelledby="nz-map-title">
+    <section className={`nz-map${compact ? " nz-map--compact" : ""}`} aria-labelledby="nz-map-title">
       <div className="nz-map__head">
         <div>
-          <h2 id="nz-map-title">Pricing node map</h2>
+          <h2 id="nz-map-title">Node map</h2>
           <p>
-            {nodes.length} nodes · Natural Earth coastline · {proxyCount} same-substation coordinate proxies
+            {metricLabel} · {nodes.length} nodes · {proxyCount} coordinate proxies
           </p>
         </div>
         <div className="nz-map__controls">
           <button type="button" onClick={() => zoomBy(0.82)} aria-label="Zoom in">+</button>
           <button type="button" onClick={() => zoomBy(1.22)} aria-label="Zoom out">−</button>
+          <button type="button" onClick={fitToSelection}>Fit</button>
           <button type="button" onClick={() => setView({ x: 0, y: 0, w: VIEW_W, h: VIEW_H })}>Reset</button>
         </div>
       </div>
@@ -172,17 +220,23 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
               {centroid.lat > -41 ? "North Island" : "South Island"}
             </text>
           ))}
+          {view.w < VIEW_W * 0.72 ? regionCenters.map((center) => (
+            <text key={`region-${center.region}`} x={center.x} y={center.y} className="nz-map__region-label">
+              {center.region}
+            </text>
+          )) : null}
           {nodes.map((node) => {
             const [x, y] = position.project(node.lon as number, node.lat as number);
             const selected = selectedCodes.includes(node.code);
-            const color = colorForPrice(node.latest, priceMin, priceMax);
+            const value = metricValue(node);
+            const color = colorForPrice(value, priceMin, priceMax);
             return (
               <g
                 key={node.code}
                 className={`nz-map__node${selected ? " nz-map__node--selected" : ""}`}
                 role="button"
                 tabIndex={0}
-                aria-label={`${node.label}, ${node.code}, ${node.latest === null ? "no price" : formatNzd(node.latest)}`}
+                aria-label={`${node.label}, ${node.code}, ${value === null ? "no value" : formatNzd(value)}`}
                 aria-pressed={selected}
                 onClick={(event) => {
                   event.stopPropagation();
@@ -214,7 +268,7 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
           <div className="nz-map__tooltip" role="status">
             <strong>{hoveredNode.label}</strong>
             <span>{hoveredNode.code} · {hoveredNode.region} · {hoveredNode.island}</span>
-            <b>{formatNzd(hoveredNode.latest)} /MWh</b>
+            <b>{formatNzd(metricValue(hoveredNode))} {metric === "volatility7d" ? "σ" : "/MWh"}</b>
             <small>
               {hoveredStatus} · 7d σ {formatNzd(hoveredNode.volatility7d)}
             </small>
@@ -231,7 +285,7 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
         <span><i style={{ background: "#c9f05a" }} /> lower mid</span>
         <span><i style={{ background: "#ffbd6b" }} /> upper mid</span>
         <span><i style={{ background: "#ff7a63" }} /> high</span>
-        <span className="nz-map__range">{formatNzd(priceMin)} – {formatNzd(priceMax)} /MWh</span>
+        <span className="nz-map__range">{metricLabel}: {formatNzd(priceMin)} – {formatNzd(priceMax)}</span>
       </div>
     </section>
   );

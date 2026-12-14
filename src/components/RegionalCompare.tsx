@@ -4,7 +4,7 @@ import { colorForNode } from "../lib/nodeColors";
 import { formatNzd, formatShortDate } from "../lib/format";
 
 const VIEW_W = 900;
-const VIEW_H = 300;
+const VIEW_H = 420;
 const PAD_L = 52;
 const PAD_R = 16;
 const PAD_T = 16;
@@ -12,6 +12,7 @@ const PAD_B = 34;
 const MAX_LINES = 8;
 
 type RangeId = "7D" | "30D" | "90D" | "1Y" | "ALL";
+export type ComparisonRange = RangeId;
 
 const RANGES: Array<{ id: RangeId; label: string; days: number | null }> = [
   { id: "7D", label: "7 days", days: 7 },
@@ -21,9 +22,22 @@ const RANGES: Array<{ id: RangeId; label: string; days: number | null }> = [
   { id: "ALL", label: "All", days: null },
 ];
 
-export function RegionalCompare({ regional, selectedNodes }: { regional: RegionalV1; selectedNodes: RegionalNode[] }) {
-  const [range, setRange] = useState<RangeId>("30D");
+export function RegionalCompare({
+  regional,
+  selectedNodes,
+  range: controlledRange,
+  onRangeChange,
+  showRangeControls = true,
+}: {
+  regional: RegionalV1;
+  selectedNodes: RegionalNode[];
+  range?: RangeId;
+  onRangeChange?: (range: RangeId) => void;
+  showRangeControls?: boolean;
+}) {
+  const [internalRange, setInternalRange] = useState<RangeId>("30D");
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  const range = controlledRange ?? internalRange;
   const visibleNodes = selectedNodes.slice(0, MAX_LINES);
 
   const indices = useMemo(() => {
@@ -78,21 +92,24 @@ export function RegionalCompare({ regional, selectedNodes }: { regional: Regiona
   return (
     <section className="regional-compare" aria-label="Selected node price comparison">
       <div className="regional-compare__toolbar">
-        <div className="regional-compare__ranges" role="group" aria-label="Comparison range">
-          {RANGES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              aria-pressed={range === item.id}
-              onClick={() => {
-                setRange(item.id);
-                setHoverIndex(null);
-              }}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        {showRangeControls ? (
+          <div className="regional-compare__ranges" role="group" aria-label="Comparison range">
+            {RANGES.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={range === item.id}
+                onClick={() => {
+                  setInternalRange(item.id);
+                  onRangeChange?.(item.id);
+                  setHoverIndex(null);
+                }}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+        ) : <span className="regional-compare__scope">Controlled by analysis toolbar</span>}
         <span>
           {visibleNodes.length} shown
           {selectedNodes.length > MAX_LINES ? ` of ${selectedNodes.length} selected` : ""}

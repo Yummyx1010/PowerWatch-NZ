@@ -5,11 +5,12 @@ export const ROUTES = [
   { id: "regions", path: "#/regions", label: "Regional Intelligence", short: "Regions" },
   { id: "anomalies", path: "#/anomalies", label: "Price Anomalies", short: "Anomalies" },
   { id: "history", path: "#/history", label: "Historical Analytics", short: "History" },
-  { id: "forecast", path: "#/forecast", label: "Forecast Intelligence", short: "Forecast" },
+  { id: "ml", path: "#/ml", label: "ML Overview", short: "ML" },
+  { id: "forecast", path: "#/forecast", label: "Price Forecast", short: "Forecast" },
   { id: "risk", path: "#/risk", label: "Elevated Price Risk", short: "Risk" },
-  { id: "clusters", path: "#/clusters", label: "Node Clusters", short: "Clusters" },
+  { id: "clusters", path: "#/clusters", label: "Node Clustering", short: "Clusters" },
   { id: "lstm", path: "#/lstm", label: "LSTM Benchmark", short: "LSTM" },
-  { id: "method", path: "#/method", label: "Data & Methodology", short: "Method" },
+  { id: "method", path: "#/method", label: "Methodology", short: "Method" },
 ] as const;
 
 export type RouteId = (typeof ROUTES)[number]["id"];
