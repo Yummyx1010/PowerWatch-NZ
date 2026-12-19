@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel, StatusBadge } from "../components/ui";
+import { RadialGauge } from "../components/DataViz";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
 import { loadForecastData, type ForecastPayload } from "../lib/forecast";
@@ -37,6 +38,7 @@ function ModelCard({
   route,
   navigate,
   accent,
+  progress,
 }: {
   index: string;
   title: string;
@@ -48,6 +50,7 @@ function ModelCard({
   route: RouteId;
   navigate: (route: RouteId) => void;
   accent: string;
+  progress?: { value: number; target?: number; label: string; color?: string };
 }) {
   const state = STATUS[status];
   return (
@@ -67,6 +70,7 @@ function ModelCard({
         <div><strong>What it establishes</strong><p>{evidence}</p></div>
         <div><strong>What it does not</strong><p>{limitation}</p></div>
       </div>
+      {progress ? <div className="ml-card__progress"><RadialGauge value={progress.value} target={progress.target} label={progress.label} color={progress.color ?? accent} size={86} /></div> : null}
       <button className="ml-card__action" type="button" onClick={() => navigate(route)}>
         Open workspace <span aria-hidden="true">→</span>
       </button>
@@ -80,6 +84,7 @@ function RegistryRow({ label, value, note }: { label: string; value: ReactNode; 
 
 export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
   const [registry, setRegistry] = useState<Registry | null>(null);
+  const [statusFilter, setStatusFilter] = useState<"all" | "operational" | "research" | "descriptive" | "benchmark">("all");
 
   useEffect(() => {
     let active = true;
@@ -106,33 +111,54 @@ export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
   const { forecast, risk, clusters, lstm } = registry;
   const riskAcceptance = risk?.modelSelection.acceptance;
   const apMultiple = riskAcceptance?.apMultipleOfBaseRate;
+  const acceptanceValues = Object.values(riskAcceptance ?? {}).filter((value): value is boolean => typeof value === "boolean");
+  const acceptancePass = acceptanceValues.length ? acceptanceValues.filter(Boolean).length / acceptanceValues.length : 0;
   const clusterIsStable = (clusters?.selectionStability.projectedVsRefitAri ?? 0) >= 0.8;
   const lstmFormal = lstm?.status === "formal_model";
+  const lstmFoldCount = typeof lstm?.acceptance.foldCount === "number" ? lstm.acceptance.foldCount : 0;
+  const lstmFoldWins = typeof lstm?.acceptance.foldsBeatingPersistence === "number" ? lstm.acceptance.foldsBeatingPersistence : 0;
 
   return (
     <div className="page page--ml-home">
-      <header className="ml-hero">
-        <div className="ml-hero__glow" aria-hidden="true" />
-        <div className="ml-hero__inner">
-          <p className="eyebrow">Machine Learning</p>
-          <h1>Model Registry</h1>
-          <p>Model status, evidence and use boundaries across the machine learning workspace.</p>
-          <div className="ml-hero__stats">
-            <div><span>{available}/4</span><small>artifact sets loaded</small></div>
-            <div><span>1</span><small>validated forecast</small></div>
-            <div><span>3</span><small>research or benchmark studies</small></div>
-            <div><span>{formatShortDate(forecast?.asOf ?? lstm?.generatedAt.slice(0, 10) ?? "")}</span><small>latest evidence</small></div>
+      <div className="shell page__body ml-workspace">
+        <header className="ml-workspace-header">
+          <div>
+            <p className="eyebrow">Machine Learning</p>
+            <h1>Model Registry</h1>
+            <p><span>What is in production, and what is not</span> — four frozen models, one validated forecast.</p>
           </div>
-        </div>
-      </header>
+          <div className="ml-workspace-actions">
+            <StatusBadge tone="validated">{available}/4 artifacts loaded</StatusBadge>
+            <button className="button button--primary" type="button" onClick={() => navigate("lab")}>Open Forecast Lab</button>
+          </div>
+        </header>
 
-      <div className="shell page__body">
-        <section className="ml-section-head">
-          <div><p className="eyebrow">Model registry</p><h2>What is in production, and what is not</h2></div>
-          <p>Status is set by pre-registered evidence, not by model novelty.</p>
+        <section className="ml-primary">
+          <div className="ml-primary__copy">
+            <StatusBadge tone="validated">PRIMARY MODEL</StatusBadge>
+            <h2>Price Forecast</h2>
+            <p>Next-day nodal price with calibrated 80% intervals. Use the frozen model for analysis; run the Lab for validated what-if inputs.</p>
+            <div className="ml-primary__actions">
+              <button type="button" onClick={() => navigate("forecast")}>Explore forecast →</button>
+              <button type="button" onClick={() => navigate("lab")}>Run inference →</button>
+            </div>
+          </div>
+          <div className="ml-primary__metrics">
+            <div><span>MAE</span><strong>{formatNzd(forecast?.model.evaluation.test?.models.lightgbm_p50.mae)}</strong></div>
+            <div><span>Backtests</span><strong>{formatCount(forecast?.model.evaluation.test?.models.lightgbm_p50.count)}</strong></div>
+            <div><span>As of</span><strong>{formatShortDate(forecast?.asOf ?? "")}</strong></div>
+          </div>
         </section>
 
-        <div className="ml-card-grid">
+        <div className="ml-filter">
+          {(["all", "operational", "research", "descriptive", "benchmark"] as const).map((status) => (
+            <button key={status} type="button" className={statusFilter === status ? "is-active" : ""} onClick={() => setStatusFilter(status)}>
+              {status === "all" ? "All models" : STATUS[status].label}
+            </button>
+          ))}
+        </div>
+
+        <div className={`ml-card-grid ml-card-grid--${statusFilter}`}>
           <ModelCard
             index="01"
             title="Price Forecast"
@@ -148,6 +174,7 @@ export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
             route="forecast"
             navigate={navigate}
             accent="#6b4cf1"
+            progress={{ value: forecast?.predictionInterval.empiricalCoverage ?? 0, target: forecast?.predictionInterval.nominalCoverage ?? undefined, label: "Interval coverage", color: "#6b4cf1" }}
           />
           <ModelCard
             index="02"
@@ -164,6 +191,7 @@ export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
             route="risk"
             navigate={navigate}
             accent="#e26d5a"
+            progress={{ value: acceptancePass, label: "Checks passed", color: "#f97316" }}
           />
           <ModelCard
             index="03"
@@ -180,6 +208,7 @@ export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
             route="clusters"
             navigate={navigate}
             accent="#15989e"
+            progress={{ value: clusters?.pcaExplainedVarianceTotal ?? 0, label: "PCA variance", color: "#16a34a" }}
           />
           <ModelCard
             index="04"
@@ -196,6 +225,7 @@ export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
             route="lstm"
             navigate={navigate}
             accent="#d4941b"
+            progress={{ value: lstmFoldCount > 0 ? lstmFoldWins / lstmFoldCount : 0, label: "Folds beat persistence", color: "#f59e0b" }}
           />
         </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel } from "../components/ui";
+import { DonutChart, MiniHeatmap, Sparkline } from "../components/DataViz";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
 import { loadLstmData, resetLstmData, type LstmPayload } from "../lib/lstm";
@@ -122,9 +123,12 @@ export function LstmPage() {
   const extreme = payload.evaluation.extremeHigh;
   const formal = payload.status === "formal_model";
   const acceptanceEntries = Object.entries(payload.acceptance).filter(([key]) => key.endsWith("Pass"));
+  const foldCount = typeof payload.acceptance.foldCount === "number" ? payload.acceptance.foldCount : 0;
+  const foldsBeating = typeof payload.acceptance.foldsBeatingPersistence === "number" ? payload.acceptance.foldsBeatingPersistence : 0;
+  const maeRatio = typeof payload.acceptance.maeVsLightGbm === "number" ? payload.acceptance.maeVsLightGbm : null;
 
   return (
-    <div className="page page--mi">
+    <div className="page page--mi page--lstm">
       <header className="module-header mi-header">
         <div className="shell module-header__inner">
           <div>
@@ -153,6 +157,31 @@ export function LstmPage() {
           <div><span>LSTM RMSE</span><strong>{formatNzd(overall.lstm?.rmse)}</strong><small>development holdout</small></div>
           <div><span>Training cost</span><strong>{payload.trainingSeconds.toFixed(1)}s</strong><small>CPU · {formatCount(payload.modelParameters)} parameters</small></div>
           <div><span>Status</span><strong>{formal ? "FORMAL" : "BENCHMARK"}</strong><small>{payload.modelVersion}</small></div>
+        </section>
+
+        <section className="lstm-visual-strip">
+          <div className="viz-tile viz-tile--green">
+            <div><span>Fold wins</span><strong>{foldsBeating} / {foldCount}</strong><small>beating persistence</small></div>
+            <DonutChart centerLabel="Folds" size={116} thickness={13} segments={[
+              { label: "Beat persistence", value: foldsBeating, color: "#16a34a" },
+              { label: "Did not beat", value: Math.max(0, foldCount - foldsBeating), color: "#f97316" },
+            ]} />
+          </div>
+          <div className="viz-tile viz-tile--purple">
+            <div><span>Fold stability</span><strong>MAE by model</strong><small>same windows, same units</small></div>
+            <MiniHeatmap label="Walk-forward MAE by model" columns={["LSTM", "LightGBM", "Persistence"]} rows={payload.walkForward.map((fold) => ({
+              label: fold.name.replace("wf-", ""),
+              cells: [
+                { value: fold.metrics.lstm?.mae ?? null, label: `${fold.name} · LSTM · ${formatNzd(fold.metrics.lstm?.mae)}` },
+                { value: fold.lightgbm?.mae ?? null, label: `${fold.name} · LightGBM · ${formatNzd(fold.lightgbm?.mae)}` },
+                { value: fold.metrics.persistence?.mae ?? null, label: `${fold.name} · Persistence · ${formatNzd(fold.metrics.persistence?.mae)}` },
+              ],
+            }))} />
+          </div>
+          <div className="viz-tile viz-tile--blue">
+            <div><span>Model gap</span><strong>{formatPercent(maeRatio, 2)}</strong><small>LSTM / LightGBM MAE</small></div>
+            <Sparkline values={payload.walkForward.map((fold) => typeof fold.metrics.lstm?.mae === "number" ? fold.metrics.lstm.mae : null)} color="#3b82f6" width={220} height={48} label="LSTM MAE across folds" />
+          </div>
         </section>
 
         <section className="mi-focus">

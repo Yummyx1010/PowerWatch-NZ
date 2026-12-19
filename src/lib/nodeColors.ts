@@ -1,12 +1,12 @@
 const PALETTE = [
   "#6b4cf1",
-  "#ff7a63",
-  "#179c8a",
-  "#d4941b",
+  "#16a34a",
   "#3b82f6",
-  "#d946ef",
-  "#0ea5a4",
-  "#ef6c2f",
+  "#f97316",
+  "#8b5cf6",
+  "#0ea5e9",
+  "#22c55e",
+  "#f59e0b",
 ];
 
 export function colorForNode(code: string): string {
@@ -39,13 +39,13 @@ export function colorForSeverity(tier: string): string {
 }
 
 export function colorForPrice(value: number | null, min: number, max: number): string {
-  if (value === null) return "#dfe2d6";
+  if (value === null) return "#dfe3e8";
   if (value < 0) return "#6b4cf1";
   const span = max - min || 1;
   const ratio = (value - min) / span;
-  if (ratio < 0.2) return "#8ed8f8";
-  if (ratio < 0.4) return "#a9df7a";
-  if (ratio < 0.6) return "#c9f05a";
-  if (ratio < 0.8) return "#ffbd6b";
-  return "#ff7a63";
+  if (ratio < 0.2) return "#bfdbfe";
+  if (ratio < 0.4) return "#60a5fa";
+  if (ratio < 0.6) return "#22c55e";
+  if (ratio < 0.8) return "#f59e0b";
+  return "#f97316";
 }

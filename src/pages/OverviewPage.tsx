@@ -2,6 +2,8 @@ import { useMemo, useState } from "react";
 import { NZNodeMap, type NodeMapMetric } from "../components/NZNodeMap";
 import { NodeTable, sortNodes, type NodeSortKey } from "../components/NodeTable";
 import { PriceDistribution } from "../components/PriceDistribution";
+import { NodeRanking } from "../components/NodeRanking";
+import { DonutChart } from "../components/DataViz";
 import { RegionalCompare, type ComparisonRange } from "../components/RegionalCompare";
 import { usePowerWatchData } from "../components/DataProvider";
 import { AnalysisToolbar, MetricStrip, WorkspacePanel } from "../components/Workspace";
@@ -91,6 +93,17 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
   );
   const northMean = islandMean("NI");
   const southMean = islandMean("SI");
+  const recentDates = regional.dates.slice(-30);
+  const seriesFor = (nodes: RegionalNode[]) => recentDates.map((_, offset) => {
+    const index = regional.dates.length - recentDates.length + offset;
+    return mean(nodes.map((node) => node.means[index] ?? null).filter((value): value is number => value !== null));
+  });
+  const marketSeries = seriesFor(filteredNodes);
+  const selectedSeries = seriesFor(selectedNodes);
+  const negativeSeries = recentDates.map((_, offset) => {
+    const index = regional.dates.length - recentDates.length + offset;
+    return filteredNodes.filter((node) => (node.means[index] ?? 0) < 0).length;
+  });
 
   const toggleNode = (code: string) => {
     setSelectedCodes((current) => current.includes(code) ? current.filter((item) => item !== code) : [...current, code]);
@@ -136,12 +149,12 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
       </AnalysisToolbar>
 
       <MetricStrip items={[
-        { label: "Market mean", value: formatNzd(marketMean), note: `${formatCount(pricedNodes.length)} priced nodes` },
-        { label: "Market median", value: formatNzd(marketMedian), note: "NZ$/MWh" },
-        { label: "Market spread", value: formatNzd(marketSpread), note: `${marketHigh?.label ?? "—"} to ${marketLow?.label ?? "—"}`, tone: marketSpread > 100 ? "warning" : "neutral" },
-        { label: "Negative nodes", value: formatCount(negativeNodes), note: "latest observation", tone: negativeNodes ? "critical" : "positive" },
-        { label: "Selected mean", value: formatNzd(selectedMean), note: `${formatCount(selectedNodes.length)} nodes` },
-        { label: "Selected 7d σ", value: formatNzd(selectedVolatility), note: "average volatility" },
+        { label: "Market mean", value: formatNzd(marketMean), note: `${formatCount(pricedNodes.length)} priced nodes`, spark: marketSeries, color: "#6b4cf1" },
+        { label: "Market median", value: formatNzd(marketMedian), note: "NZ$/MWh", spark: marketSeries, color: "#3b82f6" },
+        { label: "Market spread", value: formatNzd(marketSpread), note: `${marketHigh?.label ?? "—"} to ${marketLow?.label ?? "—"}`, tone: marketSpread > 100 ? "warning" : "neutral", spark: marketSeries, color: "#f97316" },
+        { label: "Negative nodes", value: formatCount(negativeNodes), note: "latest observation", tone: negativeNodes ? "critical" : "positive", spark: negativeSeries, color: "#16a34a" },
+        { label: "Selected mean", value: formatNzd(selectedMean), note: `${formatCount(selectedNodes.length)} nodes`, spark: selectedSeries, color: "#6b4cf1" },
+        { label: "Selected 7d σ", value: formatNzd(selectedVolatility), note: "average volatility", spark: selectedSeries, color: "#3b82f6" },
       ]} />
 
       <div className="overview-v3__grid">
@@ -167,15 +180,12 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
           <NZNodeMap regional={regional} coastline={data.coastline} nodes={mappedNodes} selectedCodes={selectedCodes} onToggleNode={toggleNode} metric={metric} compact />
         </div>
 
-        <WorkspacePanel title="Regional context" subtitle="Island means are filtered node averages, not official island prices." className="ov3-context">
-          <div className="ov3-context__art" aria-hidden="true">
-            <img src={`${import.meta.env.BASE_URL}illustrations/energy-scene.png`} alt="" />
-          </div>
-          <div className="ov3-context__body">
-            <div><span>North Island</span><strong>{formatNzd(northMean)}</strong></div>
-            <div><span>South Island</span><strong>{formatNzd(southMean)}</strong></div>
-            <div><span>Latest spread</span><strong>{formatNzd(marketSpread)}</strong></div>
-            <div><span>Mapped nodes</span><strong>{formatCount(regional.mappedNodeCount)}</strong></div>
+        <WorkspacePanel title="Top priced nodes" subtitle="Highest latest prices in the active context. Click a row to select." className="ov3-ranking">
+          <NodeRanking nodes={filteredNodes} selectedCodes={selectedCodes} onToggleNode={toggleNode} />
+          <div className="ov3-ranking__context">
+            <span>North <b>{formatNzd(northMean)}</b></span>
+            <span>South <b>{formatNzd(southMean)}</b></span>
+            <span>Spread <b>{formatNzd(marketSpread)}</b></span>
           </div>
         </WorkspacePanel>
 
@@ -190,7 +200,7 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
         </WorkspacePanel>
 
         <aside className="ov3-side">
-          <WorkspacePanel title="Selection detail" subtitle="Latest values for the active selection.">
+          <WorkspacePanel title="Selection detail" subtitle="Latest values for the active selection." className="ov3-selection">
             <div className="selection-detail">
               {selectedNodes.slice(0, 5).map((node) => (
                 <div key={node.code}>
@@ -208,15 +218,25 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
             </dl>
           </WorkspacePanel>
 
-          <WorkspacePanel title="Market signals" subtitle="Observed facts only. No cause is inferred.">
-            <dl className="detail-grid">
-              <div><dt>Highest node</dt><dd>{marketHigh?.label ?? "—"} · {formatNzd(marketHigh?.latest)}</dd></div>
-              <div><dt>Lowest node</dt><dd>{marketLow?.label ?? "—"} · {formatNzd(marketLow?.latest)}</dd></div>
-              <div><dt>Statistical flags</dt><dd>{formatCount(data.anomalies?.summary.statisticalCount)}</dd></div>
-              <div><dt>Simultaneous clusters</dt><dd>{formatCount(data.anomalies?.summary.simultaneousClusters)}</dd></div>
-              <div><dt>Source files</dt><dd>{formatCount(data.manifest?.sourceCount)}</dd></div>
-              <div><dt>Known gaps</dt><dd>{formatCount(data.manifest?.coverage.gapDays)} days</dd></div>
-            </dl>
+          <WorkspacePanel title="Market signals" subtitle="Observed facts only. No cause is inferred." className="ov3-signals">
+            <div className="signal-visuals">
+              <DonutChart
+                centerLabel="Events"
+                segments={Object.entries(data.anomalies?.summary.byType ?? {}).map(([label, value], index) => ({
+                  label: label.replaceAll("_", " "),
+                  value,
+                  color: ["#6b4cf1", "#16a34a", "#3b82f6", "#f97316", "#ec4899"][index % 5],
+                }))}
+              />
+              <dl className="detail-grid">
+                <div><dt>Highest node</dt><dd>{marketHigh?.label ?? "—"} · {formatNzd(marketHigh?.latest)}</dd></div>
+                <div><dt>Lowest node</dt><dd>{marketLow?.label ?? "—"} · {formatNzd(marketLow?.latest)}</dd></div>
+                <div><dt>Statistical flags</dt><dd>{formatCount(data.anomalies?.summary.statisticalCount)}</dd></div>
+                <div><dt>Simultaneous clusters</dt><dd>{formatCount(data.anomalies?.summary.simultaneousClusters)}</dd></div>
+                <div><dt>Source files</dt><dd>{formatCount(data.manifest?.sourceCount)}</dd></div>
+                <div><dt>Known gaps</dt><dd>{formatCount(data.manifest?.coverage.gapDays)} days</dd></div>
+              </dl>
+            </div>
           </WorkspacePanel>
         </aside>
       </div>

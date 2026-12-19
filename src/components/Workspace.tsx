@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Sparkline } from "./DataViz";
 
 export function EnterprisePageHeader({
   title,
@@ -63,7 +64,7 @@ export function WorkspacePanel({
   );
 }
 
-export function MetricStrip({ items }: { items: Array<{ label: string; value: ReactNode; note?: string; tone?: "positive" | "warning" | "critical" | "neutral" }> }) {
+export function MetricStrip({ items }: { items: Array<{ label: string; value: ReactNode; note?: string; tone?: "positive" | "warning" | "critical" | "neutral"; spark?: Array<number | null>; color?: string }> }) {
   return (
     <section className="metric-strip" aria-label="Key metrics">
       {items.map((item) => (
@@ -71,6 +72,7 @@ export function MetricStrip({ items }: { items: Array<{ label: string; value: Re
           <span>{item.label}</span>
           <strong>{item.value}</strong>
           {item.note ? <small>{item.note}</small> : null}
+          {item.spark ? <div className="metric-strip__spark"><Sparkline values={item.spark} color={item.color} label={`${item.label} recent trend`} /></div> : null}
         </div>
       ))}
     </section>

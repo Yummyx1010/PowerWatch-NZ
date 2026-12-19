@@ -1,0 +1,95 @@
+/* Page identity layer: each workspace has its own visual signature. */
+
+@keyframes pw-header-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.enterprise-app .page > .shell:first-child,
+.enterprise-app .enterprise-page > .enterprise-page-header,
+.enterprise-app .lab-page > .lab-hero { animation: pw-header-rise 260ms ease-out both; }
+
+/* Market Overview: live market control room */
+.enterprise-page--overview .overview-v3__header { position: relative; padding-bottom: 12px; }
+.enterprise-page--overview .overview-v3__header::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 180px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #6b4cf1, #3b82f6, #16a34a, #f97316);
+}
+
+/* Regional Intelligence: geographic blue-green */
+.enterprise-page--regions .enterprise-page-header {
+  padding: 22px 24px;
+  border: 1px solid #cfe3e8;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #eaf7f7, #f1f7ff 62%, #fff);
+}
+.enterprise-page--regions .enterprise-page-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  border-radius: 20px 0 0 20px;
+  background: linear-gradient(180deg, #16a34a, #3b82f6);
+}
+.enterprise-page--regions .regions-viz-strip { grid-template-columns: 3fr 6fr 3fr; }
+
+/* Anomalies: alert purple / pink */
+.page--anomalies-full .module-header,
+.page--forecast .module-header,
+.page--history-dashboard .module-header,
+.page--risk .module-header,
+.page--clusters .module-header,
+.page--lstm .module-header { border-radius: 0 0 22px 22px; color: #fff; }
+.page--anomalies-full .module-header { background: linear-gradient(120deg, #4c1d95, #7c3aed 55%, #db2777); }
+.page--forecast .module-header { background: linear-gradient(120deg, #0c4a6e, #0369a1 54%, #0ea5e9); }
+.page--history-dashboard .module-header { background: linear-gradient(120deg, #064e3b, #0f766e 52%, #2563eb); }
+.page--risk .module-header { background: linear-gradient(120deg, #7f1d1d, #b91c1c 48%, #ea580c); }
+.page--clusters .module-header { background: linear-gradient(120deg, #312e81, #6b4cf1 52%, #16a34a); }
+.page--lstm .module-header { background: linear-gradient(120deg, #78350f, #b45309 48%, #2563eb); }
+.enterprise-app .module-header .eyebrow { opacity: 0.72; color: inherit !important; }
+.enterprise-app .module-header h1 { color: #fff !important; }
+.enterprise-app .module-header p,
+.enterprise-app .module-header__inner p { color: rgb(255 255 255 / 82%) !important; }
+.enterprise-app .module-header__badge { border-color: rgb(255 255 255 / 34%); background: rgb(255 255 255 / 14%); color: #fff; }
+.enterprise-app .module-header__badge--warning { border-color: rgb(253 224 71 / 60%); background: rgb(253 224 71 / 18%); color: #fef3c7; }
+
+/* Forecast: interval ribbon under the header */
+.page--forecast .data-freshness-banner { border-left: 4px solid #0ea5e9; }
+.page--forecast .forecast-visual-strip { grid-template-columns: 3fr 4fr 5fr; }
+
+/* History: timeline ribbon with warm/cool contrast */
+.page--history-dashboard .history-ribbon { border-top: 3px solid #0f766e; }
+.page--history-dashboard .history-visual-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Risk: caution stripe */
+.page--risk .mi-notice--danger { border-left: 4px solid #ef4444; }
+.page--risk .risk-visual-strip { grid-template-columns: 3fr 4fr 5fr; }
+
+/* Clustering: constellation header accent */
+.page--clusters .cluster-visual-strip { grid-template-columns: 3fr 6fr 3fr; }
+.page--clusters .scientific-validation { border-top: 3px solid #f97316; }
+
+/* LSTM: benchmark header accent */
+.page--lstm .lstm-visual-strip { grid-template-columns: 3fr 6fr 3fr; }
+
+/* ML Overview: deep lab entry */
+.page--ml-home .ml-workspace-header { padding: 18px 20px; border: 1px solid #ddd6fe; border-radius: 18px; background: linear-gradient(120deg, #f5f3ff, #eef6ff 60%, #fff); }
+
+/* Methodology: calm archival layout */
+.page--method .page-intro { border-left: 4px solid #64748b; }
+
+@media (max-width: 980px) {
+  .enterprise-page--regions .regions-viz-strip,
+  .page--anomalies-full .anomaly-visual-grid,
+  .page--forecast .forecast-visual-strip,
+  .page--history-dashboard .history-visual-strip,
+  .page--risk .risk-visual-strip,
+  .page--clusters .cluster-visual-strip,
+  .page--lstm .lstm-visual-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { RegionalNode } from "../lib/data";
-import { colorForPrice } from "../lib/nodeColors";
 import { formatCount, formatNzd } from "../lib/format";
+import { FloatingTooltip } from "./FloatingTooltip";
 
 const VIEW_W = 600;
 const VIEW_H = 240;
@@ -10,14 +10,24 @@ const RIGHT = 12;
 const TOP = 18;
 const BOTTOM = 34;
 const BINS = 12;
+const DISTRIBUTION_SCALE = [
+  "#dbeafe", "#bfdbfe", "#93c5fd", "#60a5fa", "#bbf7d0", "#86efac",
+  "#4ade80", "#c4b5fd", "#a78bfa", "#fde68a", "#fbbf24", "#f97316",
+];
 
 interface PriceDistributionProps {
   nodes: RegionalNode[];
   onSelectBin: (codes: string[]) => void;
 }
 
+interface HoverState {
+  index: number;
+  x: number;
+  y: number;
+}
+
 export function PriceDistribution({ nodes, onSelectBin }: PriceDistributionProps) {
-  const [hovered, setHovered] = useState<number | null>(null);
+  const [hovered, setHovered] = useState<HoverState | null>(null);
 
   const distribution = useMemo(() => {
     const priced = nodes.filter((node) => node.latest !== null);
@@ -36,7 +46,7 @@ export function PriceDistribution({ nodes, onSelectBin }: PriceDistributionProps
       const index = Math.min(BINS - 1, Math.max(0, Math.floor(((value - min) / span) * BINS)));
       bins[index].nodes.push(node);
     });
-    return { bins, min, max, span };
+    return { bins, min, max, span, total: priced.length };
   }, [nodes]);
 
   const maxCount = Math.max(1, ...distribution.bins.map((bin) => bin.nodes.length));
@@ -44,7 +54,7 @@ export function PriceDistribution({ nodes, onSelectBin }: PriceDistributionProps
   const plotH = VIEW_H - TOP - BOTTOM;
   const barW = plotW / BINS - 5;
   const yFor = (count: number) => TOP + plotH - (count / maxCount) * (plotH - 8);
-  const active = hovered === null ? null : distribution.bins[hovered];
+  const active = hovered ? distribution.bins[hovered.index] : null;
 
   const selectBin = (index: number) => {
     onSelectBin(distribution.bins[index].nodes.map((node) => node.code));
@@ -66,7 +76,7 @@ export function PriceDistribution({ nodes, onSelectBin }: PriceDistributionProps
           {distribution.bins.map((bin) => {
             const height = Math.max(2, TOP + plotH - yFor(bin.nodes.length));
             const x = LEFT + bin.index * (plotW / BINS) + 2.5;
-            const color = colorForPrice((bin.min + bin.max) / 2, distribution.min, distribution.max);
+            const color = DISTRIBUTION_SCALE[bin.index];
             return (
               <g key={bin.index}>
                 <rect
@@ -76,14 +86,18 @@ export function PriceDistribution({ nodes, onSelectBin }: PriceDistributionProps
                   height={height}
                   rx={5}
                   fill={color}
-                  opacity={hovered === null || hovered === bin.index ? 0.95 : 0.42}
+                  opacity={!hovered || hovered.index === bin.index ? 0.95 : 0.42}
                   className="price-distribution__bar"
                   role="button"
                   tabIndex={0}
                   aria-label={`${formatNzd(bin.min)} to ${formatNzd(bin.max)}, ${bin.nodes.length} nodes`}
-                  onMouseEnter={() => setHovered(bin.index)}
+                  onMouseEnter={(event) => setHovered({ index: bin.index, x: event.clientX, y: event.clientY })}
+                  onMouseMove={(event) => setHovered({ index: bin.index, x: event.clientX, y: event.clientY })}
                   onMouseLeave={() => setHovered(null)}
-                  onFocus={() => setHovered(bin.index)}
+                  onFocus={(event) => {
+                    const box = event.currentTarget.getBoundingClientRect();
+                    setHovered({ index: bin.index, x: box.left + box.width / 2, y: box.top });
+                  }}
                   onBlur={() => setHovered(null)}
                   onClick={() => selectBin(bin.index)}
                   onKeyDown={(event) => {
@@ -113,6 +127,20 @@ export function PriceDistribution({ nodes, onSelectBin }: PriceDistributionProps
           <span>Hover a bar for its price range; click to select all nodes in the bin.</span>
         )}
       </div>
+
+      {active && hovered ? (
+        <FloatingTooltip
+          x={hovered.x}
+          y={hovered.y}
+          title={`${formatNzd(active.min)} – ${formatNzd(active.max)}`}
+          subtitle="Latest price range"
+          rows={[
+            { label: "Nodes", value: formatCount(active.nodes.length), accent: true },
+            { label: "Share", value: `${distribution.total ? ((active.nodes.length / distribution.total) * 100).toFixed(1) : "0.0"}%` },
+            { label: "Action", value: "Click to select" },
+          ]}
+        />
+      ) : null}
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel } from "../components/ui";
+import { DonutChart, RadialGauge, Sparkline } from "../components/DataViz";
 import {
   BaselineComparisonChart,
   ErrorDistribution,
@@ -192,6 +193,30 @@ export function ForecastPage() {
             <span>Forecast scope</span>
             <strong>{selectedLabel}</strong>
             <small>{formatCount(sortedRecords.length)} records · target dates {sortedRecords.length ? `${formatShortDate(sortedRecords[0].targetDate)} → ${formatShortDate(latest?.targetDate ?? "")}` : "—"}</small>
+          </div>
+        </section>
+
+        <section className="forecast-visual-strip">
+          <div className="viz-tile viz-tile--purple">
+            <div><span>Interval coverage</span><strong>{formatPercent(interval.empiricalCoverage)}</strong><small>nominal {formatPercent(interval.nominalCoverage)}</small></div>
+            <RadialGauge value={interval.empiricalCoverage ?? 0} target={interval.nominalCoverage ?? 0.9} label="Coverage" color="#6b4cf1" />
+          </div>
+          <div className="viz-tile viz-tile--blue">
+            <div><span>Record provenance</span><strong>{formatCount(payload.recordComposition.total)}</strong><small>forecast and backtest rows</small></div>
+            <DonutChart centerLabel="Rows" size={116} thickness={13} segments={[
+              { label: "Backtests", value: payload.recordComposition.historicalBacktest, color: "#3b82f6" },
+              { label: "Operational", value: payload.recordComposition.operationalForecast, color: "#6b4cf1" },
+              { label: "Unpublished", value: payload.recordComposition.unpublishedTarget, color: "#f97316" },
+            ]} />
+          </div>
+          <div className="viz-tile viz-tile--green">
+            <div><span>Walk-forward MAE</span><strong>{formatNzd(modelMae)}</strong><small>five fixed windows</small></div>
+            <div className="dual-spark">
+              <Sparkline values={(payload.model.walkForward ?? []).map((fold) => fold.evaluation.models.lightgbm_p50.mae)} color="#16a34a" width={180} height={40} label="Model MAE across folds" />
+              <span>Model</span>
+              <Sparkline values={(payload.model.walkForward ?? []).map((fold) => fold.evaluation.baselines.persistence.mae)} color="#f97316" width={180} height={32} label="Persistence MAE across folds" />
+              <span>Persistence</span>
+            </div>
           </div>
         </section>
 

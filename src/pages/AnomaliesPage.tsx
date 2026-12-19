@@ -3,6 +3,7 @@ import { AnomalyPriceContext } from "../components/AnomalyPriceContext";
 import { AnomalyTimeline } from "../components/AnomalyTimeline";
 import { usePowerWatchData } from "../components/DataProvider";
 import { Panel, StatePanel } from "../components/ui";
+import { DonutChart, MiniHeatmap, RadialGauge } from "../components/DataViz";
 import { formatCount, formatNzdPerMwh, formatShortDate } from "../lib/format";
 import { colorForAnomalyType, colorForSeverity } from "../lib/nodeColors";
 import type { AnomalyCluster, AnomalyEvent } from "../lib/data";
@@ -188,6 +189,20 @@ export function AnomaliesPage() {
         b.date.localeCompare(a.date),
     )
     .slice(0, 8);
+  const heatTypes = Object.keys(anomalies.summary.byType);
+  const heatMonths = Object.keys(anomalies.summary.byMonth).sort().slice(-12);
+  const heatRows = heatMonths.map((month) => ({
+    label: month.slice(2),
+    cells: heatTypes.map((type) => {
+      const count = anomalies.events.filter((event) => event.peakDate.startsWith(month) && event.type === type).length;
+      return { value: count, label: `${month} · ${typeLabel(type)} · ${formatCount(count)} events` };
+    }),
+  }));
+  const tierSegments = tierEntries.map(([tier, count], index) => ({
+    label: tier,
+    value: count,
+    color: ["#ef4444", "#f97316", "#6b4cf1", "#3b82f6"][index % 4],
+  }));
 
   return (
     <div className="page page--anomalies-full">
@@ -219,6 +234,21 @@ export function AnomaliesPage() {
           <div><span>High / critical</span><strong>{formatCount(highCount)}</strong><small>Severity 65 and above</small></div>
           <div><span>Simultaneous clusters</span><strong>{formatCount(anomalies.summary.simultaneousClusters)}</strong><small>Across multiple nodes or types</small></div>
         </div>
+
+        <section className="anomaly-visual-grid">
+          <div className="viz-tile viz-tile--pink">
+            <div><span>Severity mix</span><strong>{formatCount(anomalies.summary.eventCount)}</strong><small>full-history event tiers</small></div>
+            <DonutChart segments={tierSegments} centerLabel="Events" size={118} thickness={13} />
+          </div>
+          <div className="viz-tile viz-tile--purple">
+            <div><span>Event cadence</span><strong>Month × type</strong><small>Darker cells indicate more events</small></div>
+            <MiniHeatmap rows={heatRows} columns={heatTypes.map(typeLabel)} label="Monthly anomaly events by type" />
+          </div>
+          <div className="viz-tile viz-tile--orange">
+            <div><span>Escalation share</span><strong>{formatCount(highCount)}</strong><small>high or critical events</small></div>
+            <RadialGauge value={anomalies.summary.eventCount ? highCount / anomalies.summary.eventCount : 0} label="Severity ≥ 65" color="#f97316" />
+          </div>
+        </section>
 
         <section className="anomaly-highlights" aria-label="Most significant historical anomalies">
           <div className="anomaly-highlights__head">

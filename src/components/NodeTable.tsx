@@ -14,6 +14,7 @@ interface NodeTableProps {
 }
 
 export function NodeTable({ nodes, selectedCodes, onToggleNode, sort, onSortChange, compact = false }: NodeTableProps) {
+  const maxVolatility = Math.max(1, ...nodes.map((node) => node.volatility7d ?? 0));
   return (
     <div className={`node-table-wrap${compact ? " node-table-wrap--compact" : ""}`}>
       <table className="node-table">
@@ -32,7 +33,11 @@ export function NodeTable({ nodes, selectedCodes, onToggleNode, sort, onSortChan
           {nodes.map((node) => {
             const selected = selectedCodes.includes(node.code);
             return (
-              <tr key={node.code} className={selected ? "is-selected" : ""}>
+              <tr
+                key={node.code}
+                className={selected ? "is-selected" : ""}
+                title={`${node.label} · ${formatNzd(node.latest)} · 7d mean ${formatNzd(node.mean7d)} · 7d σ ${formatNzd(node.volatility7d)}`}
+              >
                 <td>
                   <button className="node-table__select" type="button" aria-pressed={selected} onClick={() => onToggleNode(node.code)}>
                     <i style={{ background: colorForNode(node.code) }} aria-hidden="true" />
@@ -42,7 +47,10 @@ export function NodeTable({ nodes, selectedCodes, onToggleNode, sort, onSortChan
                 <td>{node.region}<small>{node.island}</small></td>
                 <td className="is-numeric">{formatNzd(node.latest)}</td>
                 <td className="is-numeric">{formatNzd(node.mean7d)}</td>
-                <td className="is-numeric">{formatNzd(node.volatility7d)}</td>
+                <td className="is-numeric">
+                  <span className="cell-value">{formatNzd(node.volatility7d)}</span>
+                  <span className="mini-bar" aria-hidden="true"><i style={{ width: `${((node.volatility7d ?? 0) / maxVolatility) * 100}%` }} /></span>
+                </td>
                 <td className="is-numeric">{formatCount(node.negativeDays30d)}</td>
                 <td><span className={`node-table__map${node.hasMapPosition ? " is-mapped" : ""}`}>{node.hasMapPosition ? "Mapped" : "Unmapped"}</span></td>
               </tr>

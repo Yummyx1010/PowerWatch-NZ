@@ -7,6 +7,7 @@ export const ROUTES = [
   { id: "history", path: "#/history", label: "Historical Analytics", short: "History" },
   { id: "ml", path: "#/ml", label: "ML Overview", short: "ML" },
   { id: "forecast", path: "#/forecast", label: "Price Forecast", short: "Forecast" },
+  { id: "lab", path: "#/lab", label: "Forecast Lab", short: "Lab" },
   { id: "risk", path: "#/risk", label: "Elevated Price Risk", short: "Risk" },
   { id: "clusters", path: "#/clusters", label: "Node Clustering", short: "Clusters" },
   { id: "lstm", path: "#/lstm", label: "LSTM Benchmark", short: "LSTM" },

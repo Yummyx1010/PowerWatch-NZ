@@ -15,7 +15,7 @@ interface AppSidebarProps {
   onCloseMobile: () => void;
 }
 
-const ML_ROUTES: RouteId[] = ["ml", "forecast", "risk", "clusters", "lstm"];
+const ML_ROUTES: RouteId[] = ["ml", "forecast", "lab", "risk", "clusters", "lstm"];
 const GROUPS: Array<{ label: string; routes: RouteId[] }> = [
   { label: "Market Intelligence", routes: ["overview", "regions", "anomalies", "history"] },
   { label: "Machine Learning", routes: ML_ROUTES },
@@ -28,6 +28,7 @@ const ROUTE_ICONS: Record<RouteId, IconName> = {
   history: "history",
   ml: "ml",
   forecast: "forecast",
+  lab: "forecast",
   risk: "risk",
   clusters: "clusters",
   lstm: "lstm",

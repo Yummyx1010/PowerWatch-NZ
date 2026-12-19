@@ -677,6 +677,9 @@ describe("PowerWatch frontend foundation", () => {
     expect(screen.getByText(/stale model snapshot/i)).toBeTruthy();
     expect(screen.getByRole("img", { name: /Actual and predicted nodal daily mean prices/i })).toBeTruthy();
 
+    clickNav("Forecast Lab");
+    expect(await screen.findByRole("heading", { name: /Forecast Lab/i })).toBeTruthy();
+
     clickNav("Risk");
     expect(await screen.findByRole("heading", { name: /Elevated Price Risk/i })).toBeTruthy();
     expect(screen.getByText(/failed pre-registered acceptance criteria/i)).toBeTruthy();
@@ -685,7 +688,7 @@ describe("PowerWatch frontend foundation", () => {
     clickNav("Clusters");
     expect(await screen.findByRole("heading", { name: /Node Clustering/i })).toBeTruthy();
     expect(screen.getByRole("img", { name: /Node clusters in PCA space/i })).toBeTruthy();
-    expect(screen.getByText("Node assignments")).toBeTruthy();
+    expect(screen.getByText("Cluster explorer")).toBeTruthy();
 
     clickNav("LSTM");
     expect(await screen.findByRole("heading", { name: /LSTM benchmark/i })).toBeTruthy();

@@ -6,6 +6,7 @@ import { SpreadExplorer, type SpreadRange } from "../components/SpreadExplorer";
 import { usePowerWatchData } from "../components/DataProvider";
 import { AnalysisToolbar, EnterprisePageHeader, MetricStrip, WorkspacePanel } from "../components/Workspace";
 import { StatePanel } from "../components/ui";
+import { BubbleChart, DonutChart, RadialGauge } from "../components/DataViz";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 
 const RANGES: Array<{ id: ComparisonRange; label: string }> = [
@@ -81,6 +82,21 @@ export function RegionsPage() {
   const north = islandStats("NI");
   const south = islandStats("SI");
   const spreadRange: SpreadRange = range === "7D" || range === "30D" || range === "90D" ? range : "ALL";
+  const islandMix = ["NI", "SI", "Unknown"].map((code, index) => ({
+    label: code === "NI" ? "North Island" : code === "SI" ? "South Island" : "Unknown",
+    value: filteredNodes.filter((node) => node.island === code).length,
+    color: ["#6b4cf1", "#16a34a", "#f97316"][index],
+  }));
+  const bubblePoints = filteredNodes
+    .filter((node) => node.mean7d !== null && node.volatility7d !== null)
+    .map((node) => ({
+      x: node.mean7d as number,
+      y: node.volatility7d as number,
+      size: Math.max(1, node.observedPeriods),
+      label: node.label,
+      color: node.island === "NI" ? "#6b4cf1" : node.island === "SI" ? "#16a34a" : "#f97316",
+      detail: `${node.code} · ${formatNzd(node.mean7d)} mean · ${formatNzd(node.volatility7d)} σ · ${formatCount(node.observedPeriods)} observations`,
+    }));
 
   const toggleNode = (code: string) => {
     setSelectedCodes((current) => current.includes(code) ? current.filter((item) => item !== code) : [...current, code]);
@@ -129,6 +145,21 @@ export function RegionsPage() {
         { label: "South Island mean", value: formatNzd(south.mean), note: `${formatCount(south.count)} nodes` },
         { label: "Selected events", value: formatCount(selectedAnomalies.length), note: "rule-based flags" },
       ]} />
+
+      <section className="regions-viz-strip">
+        <div className="viz-tile viz-tile--purple">
+          <div><span>Island mix</span><strong>{formatCount(filteredNodes.length)}</strong><small>nodes in active context</small></div>
+          <DonutChart segments={islandMix} centerLabel="Nodes" size={118} thickness={13} />
+        </div>
+        <div className="viz-tile viz-tile--blue">
+          <div><span>Price behaviour</span><strong>Mean vs volatility</strong><small>Bubble size = half-hour observations</small></div>
+          <BubbleChart points={bubblePoints} xLabel="7d mean NZ$/MWh" yLabel="7d σ NZ$/MWh" colorLabel="North · South · Unknown" width={560} height={240} />
+        </div>
+        <div className="viz-tile viz-tile--green">
+          <div><span>Map coverage</span><strong>{formatCount(regional.mappedNodeCount)} / {formatCount(regional.nodeCount)}</strong><small>verified or proxy coordinates</small></div>
+          <RadialGauge value={regional.mappedNodeCount / regional.nodeCount} label="Mapped nodes" color="#16a34a" />
+        </div>
+      </section>
 
       <div className="regions-workspace">
         <div className="regions-workspace__map">

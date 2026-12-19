@@ -9,6 +9,7 @@ import { AnomaliesPage } from "./pages/AnomaliesPage";
 import { ClustersPage } from "./pages/ClustersPage";
 import { ForecastPage } from "./pages/ForecastPage";
 import { HistoryPage } from "./pages/HistoryPage";
+import { LabPage } from "./pages/LabPage";
 import { LstmPage } from "./pages/LstmPage";
 import { MethodPage } from "./pages/MethodPage";
 import { MlOverviewPage } from "./pages/MlOverviewPage";
@@ -41,6 +42,7 @@ function Shell() {
     history: <HistoryPage navigate={navigate} />,
     ml: <MlOverviewPage navigate={navigate} />,
     forecast: <ForecastPage />,
+    lab: <LabPage />,
     risk: <RiskPage />,
     clusters: <ClustersPage />,
     lstm: <LstmPage />,

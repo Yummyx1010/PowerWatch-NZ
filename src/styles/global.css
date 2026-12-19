@@ -10,6 +10,10 @@
 @import "./enterprise.css";
 @import "./unified.css";
 @import "./redesign.css";
+@import "/src/styles/sales.css";
+@import "./m84.css";
+@import "./vivid.css";
+@import "./identity.css";
 
 *,
 *::before,

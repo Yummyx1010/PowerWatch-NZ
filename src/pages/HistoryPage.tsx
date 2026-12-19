@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePowerWatchData } from "../components/DataProvider";
 import { StatePanel } from "../components/ui";
+import { DonutChart, Sparkline } from "../components/DataViz";
 import { formatCount, formatMonth, formatNzd, formatNzdPerMwh, formatShortDate } from "../lib/format";
 import {
   decodeBits,
@@ -876,6 +877,30 @@ export function HistoryPage({ navigate }: { navigate: (route: RouteId) => void }
           <div><span>30-day volatility</span><strong>{formatNzdPerMwh(summary.volatility)}</strong><small>Sample std dev of daily means</small></div>
           <div><span>Negative node-days</span><strong>{formatCount(summary.negativeNodeDays)}</strong><small>Daily minimum below NZ$0</small></div>
         </div>
+
+        <section className="history-visual-strip">
+          <div className="viz-tile viz-tile--blue">
+            <div><span>Market mean</span><strong>{formatNzdPerMwh(summary.mean)}</strong><small>last 90 published days</small></div>
+            <Sparkline values={series.slice(-90).map((point) => point.value)} color="#3b82f6" width={210} height={46} label="Market mean recent trend" />
+          </div>
+          <div className="viz-tile viz-tile--purple">
+            <div><span>Cross-node dispersion</span><strong>{formatNzdPerMwh(history?.marketByDate.at(-1)?.[7] ?? null)}</strong><small>market-wide daily σ</small></div>
+            <Sparkline values={(history?.marketByDate ?? []).slice(-90).map((row) => row[7] ?? null)} color="#6b4cf1" width={210} height={46} label="Cross-node standard deviation recent trend" />
+          </div>
+          <div className="viz-tile viz-tile--green">
+            <div><span>Data coverage</span><strong>{formatCount(coverage.finalDays + coverage.interimDays + coverage.gapDays)}</strong><small>days in requested window</small></div>
+            <DonutChart
+              centerLabel="Days"
+              size={116}
+              thickness={13}
+              segments={[
+                { label: "Final", value: coverage.finalDays, color: "#16a34a" },
+                { label: "Interim", value: coverage.interimDays, color: "#3b82f6" },
+                { label: "Gap", value: coverage.gapDays, color: "#f97316" },
+              ]}
+            />
+          </div>
+        </section>
 
         <div className="history-grid history-grid--trend">
           <HistoryCard

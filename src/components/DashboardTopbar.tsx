@@ -12,7 +12,7 @@ interface DashboardTopbarProps {
   onReload: () => void;
 }
 
-const ML_ROUTES = new Set<RouteId>(["ml", "forecast", "risk", "clusters", "lstm"]);
+const ML_ROUTES = new Set<RouteId>(["ml", "forecast", "lab", "risk", "clusters", "lstm"]);
 const RESOURCE_ROUTES = new Set<RouteId>(["method"]);
 
 function sectionFor(route: RouteId): string {

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel } from "../components/ui";
+import { DonutChart, RadialGauge, Sparkline } from "../components/DataViz";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
 import { loadRiskData, resetRiskData, type RiskAcceptance, type RiskPayload, type RiskRecord } from "../lib/risk";
@@ -146,7 +147,7 @@ export function RiskPage() {
   const comparisons = Object.entries(payload.developmentEvaluation ?? {});
 
   return (
-    <div className="page page--mi">
+    <div className="page page--mi page--risk">
       <header className="module-header mi-header">
         <div className="shell module-header__inner">
           <div>
@@ -173,6 +174,24 @@ export function RiskPage() {
           <label><span>Pricing node</span><select value={selectedNode} aria-label="Risk node" onChange={(event) => setSelectedNode(event.target.value)}>{nodes.map((node) => <option key={node.code} value={node.code}>{node.label} · {node.code}</option>)}</select></label>
           <div><span>Record type</span><div className="mi-segmented" role="group" aria-label="Risk record type">{SCOPES.map((item) => <button key={item.id} type="button" aria-pressed={scope === item.id} onClick={() => setScope(item.id)}>{item.label}</button>)}</div></div>
           <div className="mi-controlbar__meta"><span>Scope</span><strong>{nodes.find((node) => node.code === selectedNode)?.label}</strong><small>{formatCount(sorted.length)} records · alert budget {formatPercent(payload.alertRate)}</small></div>
+        </section>
+
+        <section className="risk-visual-strip">
+          <div className="viz-tile viz-tile--orange">
+            <div><span>Selected risk</span><strong>{formatPercent(latest?.riskScore ?? 0, 2)}</strong><small>threshold {formatPercent(payload.decisionThreshold, 2)}</small></div>
+            <RadialGauge value={latest?.riskScore ?? 0} target={payload.decisionThreshold} label="Risk score" color="#f97316" />
+          </div>
+          <div className="viz-tile viz-tile--pink">
+            <div><span>Acceptance</span><strong>{checks.filter(([, value]) => value).length} / {checks.length}</strong><small>pre-registered checks passed</small></div>
+            <DonutChart centerLabel="Checks" size={116} thickness={13} segments={[
+              { label: "Passed", value: checks.filter(([, value]) => value).length, color: "#16a34a" },
+              { label: "Failed", value: checks.filter(([, value]) => !value).length, color: "#ef4444" },
+            ]} />
+          </div>
+          <div className="viz-tile viz-tile--blue">
+            <div><span>Risk history</span><strong>{formatCount(sorted.length)}</strong><small>records in selected scope</small></div>
+            <Sparkline values={sorted.map((record) => record.riskScore)} color="#3b82f6" width={220} height={48} label="Selected node risk score trend" />
+          </div>
         </section>
 
         <section className="mi-focus">
