@@ -68,10 +68,19 @@ Triggered runs:
 - CI: `50765412873`
 - Deploy to GitHub Pages: `50765412559`
 
-GitHub Pages was not enabled at audit time (`/pages` API returned 404 and the Pages URL returned 404). Formal publication requires one repository setting:
+GitHub Pages was not enabled at audit time (`/pages` API returned 404 and the Pages URL returned 404).
+
+The first deploy run completed its build job successfully and produced a 4.61 MB `github-pages` artifact. The deploy job failed with:
+
+```text
+Error: Failed to create deployment (status: 404).
+Ensure GitHub Pages has been enabled.
+```
+
+Formal publication requires one repository setting:
 
 ```text
 Settings → Pages → Build and deployment → Source → GitHub Actions
 ```
 
-After that, rerun `Deploy to GitHub Pages` from the Actions tab if the initial run fails with a Pages-disabled error.
+After enabling it, rerun `Deploy to GitHub Pages` from the Actions tab. No code change is needed.
