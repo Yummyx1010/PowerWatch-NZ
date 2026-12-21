@@ -61,6 +61,17 @@ Fixed contract validators for real `sample-summary.json` and `overview.json` sha
 
 ## 5. Release status
 
-Deployment is ready in the repository. Formal publication requires GitHub Pages to be enabled with **Source = GitHub Actions**.
+Committed and pushed to `main` as `89670ae feat: add M9 refactoring, SaaS UI and M10 deployment workflows`.
 
-Status at report creation: pending repository settings confirmation.
+Triggered runs:
+
+- CI: `50765412873`
+- Deploy to GitHub Pages: `50765412559`
+
+GitHub Pages was not enabled at audit time (`/pages` API returned 404 and the Pages URL returned 404). Formal publication requires one repository setting:
+
+```text
+Settings → Pages → Build and deployment → Source → GitHub Actions
+```
+
+After that, rerun `Deploy to GitHub Pages` from the Actions tab if the initial run fails with a Pages-disabled error.
