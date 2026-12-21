@@ -1,5 +1,7 @@
 # Deployment Guide
 
+Live site: <https://yummyx1010.github.io/PowerWatch-NZ/>
+
 ## Architecture
 
 NZ PowerWatch is a static client. No backend service runs in production.

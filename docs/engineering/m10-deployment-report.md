@@ -61,26 +61,29 @@ Fixed contract validators for real `sample-summary.json` and `overview.json` sha
 
 ## 5. Release status
 
-Committed and pushed to `main` as `89670ae feat: add M9 refactoring, SaaS UI and M10 deployment workflows`.
-
-Triggered runs:
-
-- CI: `50765412873`
-- Deploy to GitHub Pages: `50765412559`
-
-GitHub Pages was not enabled at audit time (`/pages` API returned 404 and the Pages URL returned 404).
-
-The first deploy run completed its build job successfully and produced a 4.61 MB `github-pages` artifact. The deploy job failed with:
+Live site:
 
 ```text
-Error: Failed to create deployment (status: 404).
-Ensure GitHub Pages has been enabled.
+https://yummyx1010.github.io/PowerWatch-NZ/
 ```
 
-Formal publication requires one repository setting:
+Successful deploy run after Pages was enabled:
 
 ```text
-Settings → Pages → Build and deployment → Source → GitHub Actions
+50767820086 — Deploy to GitHub Pages — Success
 ```
 
-After enabling it, rerun `Deploy to GitHub Pages` from the Actions tab. No code change is needed.
+Verified live paths:
+
+- `/` → 200, title `NZ PowerWatch — Energy Intelligence`
+- `/assets/index-CRnX6nWI.js` → 200, 452,015 bytes
+- `/assets/index-D75ye9Fg.css` → 200
+- `/data/v1/manifest.json` → 200
+- `/data/v1/forecast-model.json` → 200
+- `/favicon.svg` → 200
+
+Hash routing means deep routes such as `#/forecast` and `#/clusters` do not require server rewrites.
+
+The initial CI run `50765412873` failed during Python tests. The most likely cause is an unpinned NumPy 2.x resolution on GitHub Actions while the project was developed against NumPy 1.26.4. `requirements.txt` now pins `numpy==1.26.4`; a fresh CI run is required to confirm.
+
+The first deploy run `50765412559` failed only because Pages was not enabled. After enabling Pages, run `50767820086` succeeded without code changes.
