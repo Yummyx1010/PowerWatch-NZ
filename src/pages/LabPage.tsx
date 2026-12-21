@@ -9,6 +9,8 @@ import {
   type BrowserForecastBundle,
 } from "../lib/browserForecast";
 import { formatNzd } from "../lib/format";
+import { shiftDays } from "../domain/dates";
+import { mean, median, stdDev } from "../domain/stats";
 
 const PRIMARY_FIELDS: Array<{ key: ForecastFeatureName; label: string; hint: string }> = [
   { key: "lag_1", label: "Yesterday mean", hint: "Primary anchor price" },
@@ -18,23 +20,16 @@ const PRIMARY_FIELDS: Array<{ key: ForecastFeatureName; label: string; hint: str
   { key: "cross_median", label: "Market median", hint: "Same-day cross-node level" },
 ];
 
-function shiftDate(value: string, days: number): string {
-  const date = new Date(`${value}T00:00:00Z`);
-  date.setUTCDate(date.getUTCDate() + days);
-  return date.toISOString().slice(0, 10);
-}
-
 function statistics(values: number[]) {
   const finite = values.filter((value) => Number.isFinite(value));
-  if (!finite.length) return { mean: null, median: null, std: null, min: null, max: null };
-  const mean = finite.reduce((total, value) => total + value, 0) / finite.length;
   const sorted = [...finite].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-  const variance = finite.length > 1
-    ? finite.reduce((total, value) => total + (value - mean) ** 2, 0) / (finite.length - 1)
-    : 0;
-  return { mean, median, std: Math.sqrt(variance), min: sorted[0], max: sorted[sorted.length - 1] };
+  return {
+    mean: mean(finite),
+    median: median(finite),
+    std: stdDev(finite),
+    min: sorted[0] ?? null,
+    max: sorted[sorted.length - 1] ?? null,
+  };
 }
 
 function buildDefaults(records: ForecastRecord[], node: string, featureDate: string): Record<string, string> {
@@ -48,11 +43,11 @@ function buildDefaults(records: ForecastRecord[], node: string, featureDate: str
     cross.set(record.targetDate, list);
   });
 
-  const lag = (days: number) => actuals.get(shiftDate(featureDate, -days)) ?? null;
+  const lag = (days: number) => actuals.get(shiftDays(featureDate, -days)) ?? null;
   const previous = (days: number) => {
     const values: number[] = [];
     for (let offset = 1; offset <= days; offset += 1) {
-      const value = actuals.get(shiftDate(featureDate, -offset));
+      const value = actuals.get(shiftDays(featureDate, -offset));
       if (value !== undefined) values.push(value);
     }
     return values;
@@ -105,7 +100,7 @@ export function LabPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
-  const nodes = data.regional?.nodes ?? [];
+  const nodes = useMemo(() => data.regional?.nodes ?? [], [data.regional]);
   const availableNodes = useMemo(() => {
     const codes = new Set((forecast?.nodes ?? []).map((item) => item.node));
     return nodes.filter((item) => codes.has(item.code));
@@ -294,7 +289,7 @@ export function LabPage() {
           {prediction ? (
             <>
               <div className="lab-output__head">
-                <div><span>Predicted daily mean</span><strong>{formatNzd(prediction.p50)}</strong><small>target {shiftDate(featureDate, 1)}</small></div>
+                <div><span>Predicted daily mean</span><strong>{formatNzd(prediction.p50)}</strong><small>target {shiftDays(featureDate, 1)}</small></div>
                 <div className="lab-output__interval"><span>Calibrated 80% interval</span><strong>{formatNzd(prediction.p10)} – {formatNzd(prediction.p90)}</strong></div>
               </div>
 
@@ -314,7 +309,7 @@ export function LabPage() {
                     </>
                   ) : null}
                   <text className="axis" x={fan.left} y={fan.height - 8}>{history[0]?.targetDate ?? ""}</text>
-                  <text className="axis" x={fan.lastX} y={fan.height - 8} textAnchor="end">{shiftDate(featureDate, 1)}</text>
+                  <text className="axis" x={fan.lastX} y={fan.height - 8} textAnchor="end">{shiftDays(featureDate, 1)}</text>
                 </svg>
               ) : null}
 

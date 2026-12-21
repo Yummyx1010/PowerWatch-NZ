@@ -1,3 +1,6 @@
+import { DataFetchError, fetchJson, type JsonResult } from "../data/client";
+import { DATA_PATHS } from "../data/paths";
+import { validatorFor } from "../data/contracts";
 import { loadSampleSummary, type SampleSummary } from "./sample";
 
 export interface CoverageSummary {
@@ -264,32 +267,23 @@ export interface PowerWatchData {
   errors: string[];
 }
 
-type JsonResult<T> = { value: T | null; error: string | null };
-
-async function fetchJson<T>(path: string): Promise<JsonResult<T>> {
-  try {
-    const response = await fetch(`${import.meta.env.BASE_URL}${path}`);
-    if (!response.ok) return { value: null, error: `${path}: HTTP ${response.status}` };
-    return { value: (await response.json()) as T, error: null };
-  } catch (error) {
-    return { value: null, error: `${path}: ${String(error)}` };
-  }
-}
-
 export async function loadPowerWatchData(): Promise<PowerWatchData> {
   const [sample, manifest, coverage, quality, priceSummary, overview, regional, coastline, anomalies] = await Promise.all([
     loadSampleSummary().then(
       (value): JsonResult<SampleSummary> => ({ value, error: null }),
-      (error): JsonResult<SampleSummary> => ({ value: null, error: `sample-summary.json: ${String(error)}` }),
+      (error): JsonResult<SampleSummary> => ({
+        value: null,
+        error: new DataFetchError(DATA_PATHS.sample, String(error), undefined, error),
+      }),
     ),
-    fetchJson<ManifestV1>("data/v1/manifest.json"),
-    fetchJson<CoverageV1>("data/v1/coverage.json"),
-    fetchJson<QualityV1>("data/v1/quality.json"),
-    fetchJson<PriceSummaryV1>("data/v1/price-summary.json"),
-    fetchJson<OverviewV1>("data/v1/overview.json"),
-    fetchJson<RegionalV1>("data/v1/regional.json"),
-    fetchJson<CoastlineV1>("data/geo/nz-coastline.json"),
-    fetchJson<AnomaliesV1>("data/v1/anomalies.json"),
+    fetchJson<ManifestV1>(DATA_PATHS.manifest, fetch, validatorFor("manifest")),
+    fetchJson<CoverageV1>(DATA_PATHS.coverage, fetch, validatorFor("coverage")),
+    fetchJson<QualityV1>(DATA_PATHS.quality, fetch, validatorFor("quality")),
+    fetchJson<PriceSummaryV1>(DATA_PATHS.priceSummary, fetch, validatorFor("priceSummary")),
+    fetchJson<OverviewV1>(DATA_PATHS.overview, fetch, validatorFor("overview")),
+    fetchJson<RegionalV1>(DATA_PATHS.regional, fetch, validatorFor("regional")),
+    fetchJson<CoastlineV1>(DATA_PATHS.coastline, fetch, validatorFor("coastline")),
+    fetchJson<AnomaliesV1>(DATA_PATHS.anomalies, fetch, validatorFor("anomalies")),
   ]);
 
   return {
@@ -304,7 +298,8 @@ export async function loadPowerWatchData(): Promise<PowerWatchData> {
     anomalies: anomalies.value,
     errors: [sample, manifest, coverage, quality, priceSummary, overview, regional, coastline, anomalies]
       .map((result) => result.error)
-      .filter((error): error is string => error !== null),
+      .filter((error): error is NonNullable<typeof error> => error !== null)
+      .map((error) => (typeof error === "string" ? error : error.message)),
   };
 }
 

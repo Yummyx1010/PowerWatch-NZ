@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel } from "../components/ui";
+import { useAsyncResource } from "../app/useAsyncResource";
 import { DonutChart, RadialGauge, Sparkline } from "../components/DataViz";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
-import { loadRiskData, resetRiskData, type RiskAcceptance, type RiskPayload, type RiskRecord } from "../lib/risk";
+import { loadRiskData, resetRiskData, type RiskAcceptance, type RiskRecord } from "../lib/risk";
 
 type Scope = "all" | RiskRecord["recordKind"];
 
@@ -108,16 +109,9 @@ function RiskChart({ records, threshold }: { records: RiskRecord[]; threshold: n
 }
 
 export function RiskPage() {
-  const [payload, setPayload] = useState<RiskPayload | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { data: payload, error, retry } = useAsyncResource(loadRiskData, [], resetRiskData);
   const [selectedNode, setSelectedNode] = useState("");
   const [scope, setScope] = useState<Scope>("historical_backtest");
-
-  useEffect(() => {
-    let active = true;
-    loadRiskData().then((result) => { if (!active) return; setPayload(result); setFailed(!result); });
-    return () => { active = false; };
-  }, []);
 
   const nodes = useMemo(() => {
     const byCode = new Map<string, string>();
@@ -136,8 +130,8 @@ export function RiskPage() {
   const apMultiple = acceptance.apMultipleOfBaseRate ?? 0;
   const apPercent = acceptance.apRelativeGainPercent ?? 0;
 
-  if (failed) {
-    return <StatePanel tone="error" title="Risk data unavailable" message="spike-risk.json could not be loaded. No values are substituted." action={<button className="button button--ghost" type="button" onClick={() => { resetRiskData(); window.location.reload(); }}>Retry</button>} />;
+  if (error) {
+    return <StatePanel tone="error" title="Risk data unavailable" message="spike-risk.json could not be loaded. No values are substituted." action={<button className="button button--ghost" type="button" onClick={retry}>Retry</button>} />;
   }
   if (!payload || !selectedNode) {
     return <StatePanel tone="loading" title="Reading research risk artifacts" message="Loading frozen M7-C model outputs…" />;

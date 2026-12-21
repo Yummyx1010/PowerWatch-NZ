@@ -85,7 +85,7 @@ export function RegionsPage() {
   const islandMix = ["NI", "SI", "Unknown"].map((code, index) => ({
     label: code === "NI" ? "North Island" : code === "SI" ? "South Island" : "Unknown",
     value: filteredNodes.filter((node) => node.island === code).length,
-    color: ["#6b4cf1", "#16a34a", "#f97316"][index],
+    color: ["#1f6b45", "#65a30d", "#f59e0b"][index],
   }));
   const bubblePoints = filteredNodes
     .filter((node) => node.mean7d !== null && node.volatility7d !== null)
@@ -94,7 +94,7 @@ export function RegionsPage() {
       y: node.volatility7d as number,
       size: Math.max(1, node.observedPeriods),
       label: node.label,
-      color: node.island === "NI" ? "#6b4cf1" : node.island === "SI" ? "#16a34a" : "#f97316",
+      color: node.island === "NI" ? "#1f6b45" : node.island === "SI" ? "#65a30d" : "#f59e0b",
       detail: `${node.code} · ${formatNzd(node.mean7d)} mean · ${formatNzd(node.volatility7d)} σ · ${formatCount(node.observedPeriods)} observations`,
     }));
 

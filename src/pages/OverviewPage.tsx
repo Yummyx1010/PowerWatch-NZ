@@ -9,6 +9,7 @@ import { usePowerWatchData } from "../components/DataProvider";
 import { AnalysisToolbar, MetricStrip, WorkspacePanel } from "../components/Workspace";
 import { StatePanel } from "../components/ui";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
+import { mean, median } from "../domain/stats";
 import { colorForNode } from "../lib/nodeColors";
 import type { RegionalNode } from "../lib/data";
 import type { RouteId } from "../lib/router";
@@ -19,18 +20,6 @@ const RANGES: Array<{ id: ComparisonRange; label: string }> = [
   { id: "90D", label: "90D" },
   { id: "ALL", label: "All" },
 ];
-
-function mean(values: number[]): number | null {
-  if (!values.length) return null;
-  return values.reduce((total, value) => total + value, 0) / values.length;
-}
-
-function median(values: number[]): number | null {
-  if (!values.length) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
-}
 
 export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void }) {
   const { data, loading, reload } = usePowerWatchData();
@@ -149,12 +138,12 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
       </AnalysisToolbar>
 
       <MetricStrip items={[
-        { label: "Market mean", value: formatNzd(marketMean), note: `${formatCount(pricedNodes.length)} priced nodes`, spark: marketSeries, color: "#6b4cf1" },
-        { label: "Market median", value: formatNzd(marketMedian), note: "NZ$/MWh", spark: marketSeries, color: "#3b82f6" },
-        { label: "Market spread", value: formatNzd(marketSpread), note: `${marketHigh?.label ?? "—"} to ${marketLow?.label ?? "—"}`, tone: marketSpread > 100 ? "warning" : "neutral", spark: marketSeries, color: "#f97316" },
-        { label: "Negative nodes", value: formatCount(negativeNodes), note: "latest observation", tone: negativeNodes ? "critical" : "positive", spark: negativeSeries, color: "#16a34a" },
-        { label: "Selected mean", value: formatNzd(selectedMean), note: `${formatCount(selectedNodes.length)} nodes`, spark: selectedSeries, color: "#6b4cf1" },
-        { label: "Selected 7d σ", value: formatNzd(selectedVolatility), note: "average volatility", spark: selectedSeries, color: "#3b82f6" },
+        { label: "Market mean", value: formatNzd(marketMean), note: `${formatCount(pricedNodes.length)} priced nodes`, spark: marketSeries, color: "#c9f27c" },
+        { label: "Market median", value: formatNzd(marketMedian), note: "NZ$/MWh", spark: marketSeries, color: "#65a30d" },
+        { label: "Market spread", value: formatNzd(marketSpread), note: `${marketHigh?.label ?? "—"} to ${marketLow?.label ?? "—"}`, tone: marketSpread > 100 ? "warning" : "neutral", spark: marketSeries, color: "#f59e0b" },
+        { label: "Negative nodes", value: formatCount(negativeNodes), note: "latest observation", tone: negativeNodes ? "critical" : "positive", spark: negativeSeries, color: "#e15b48" },
+        { label: "Selected mean", value: formatNzd(selectedMean), note: `${formatCount(selectedNodes.length)} nodes`, spark: selectedSeries, color: "#0d9488" },
+        { label: "Selected 7d σ", value: formatNzd(selectedVolatility), note: "average volatility", spark: selectedSeries, color: "#d97706" },
       ]} />
 
       <div className="overview-v3__grid">
@@ -225,7 +214,7 @@ export function OverviewPage({ navigate }: { navigate: (route: RouteId) => void 
                 segments={Object.entries(data.anomalies?.summary.byType ?? {}).map(([label, value], index) => ({
                   label: label.replaceAll("_", " "),
                   value,
-                  color: ["#6b4cf1", "#16a34a", "#3b82f6", "#f97316", "#ec4899"][index % 5],
+                  color: ["#2563eb", "#0d9488", "#16a34a", "#f97316", "#ec4899"][index % 5],
                 }))}
               />
               <dl className="detail-grid">

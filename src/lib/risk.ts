@@ -1,3 +1,5 @@
+import { riskRepository } from "../data/repositories";
+
 export interface RiskRecord {
   node: string;
   label: string;
@@ -92,17 +94,10 @@ export interface RiskPayload {
   notes: Record<string, string>;
 }
 
-let riskPromise: Promise<RiskPayload | null> | null = null;
-
 export function loadRiskData(): Promise<RiskPayload | null> {
-  if (!riskPromise) {
-    riskPromise = fetch(`${import.meta.env.BASE_URL}data/v1/spike-risk.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<RiskPayload>) : null))
-      .catch(() => null);
-  }
-  return riskPromise;
+  return riskRepository.load();
 }
 
 export function resetRiskData(): void {
-  riskPromise = null;
+  riskRepository.reset();
 }

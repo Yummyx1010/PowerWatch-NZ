@@ -8,10 +8,9 @@ history and could leak future information if used naively.
 from __future__ import annotations
 
 import hashlib
-import json
 import platform
 import time
-from datetime import date, datetime, timedelta, timezone
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -19,13 +18,38 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
+from .common.features import (
+    CATEGORICAL_FEATURES,
+    CATEGORICAL_SOURCES,
+    FEATURE_COLUMNS,
+    NUMERIC_FEATURES,
+)
+from .common.io import read_json, sha256_file, write_json
+from .common.metrics import round_value
+from .common.versioning import (
+    STALE_AFTER_DAYS,
+    data_version,
+    iso_now,
+    shift_days,
+    stale_status,
+)
+
+# Backwards-compatible names for callers importing historical private helpers.
+_write_json = write_json
+_read_json = read_json
+_sha256_file = sha256_file
+_iso_now = iso_now
+_round = round_value
+_shift_days = shift_days
+_data_version = data_version
+_stale_status = stale_status
+
 MODEL_VERSION = "m7-lightgbm-residual-v2"
 FEATURE_VERSION = "m7-daymean-features-v1"
 SCHEMA_VERSION = "1.0"
 QUANTILES = [0.1, 0.5, 0.9]
 TARGET_QUANTILE = 0.5
 LOWER_ALPHA = 0.1
-STALE_AFTER_DAYS = 7
 DEFAULT_SEED = 42
 
 COLUMNS = [
@@ -41,54 +65,8 @@ COLUMNS = [
     "price_type",
 ]
 
-CATEGORICAL_SOURCES = ["node", "island", "region"]
-CATEGORICAL_FEATURES = ["node_code", "island_code", "region_code"]
-
-NUMERIC_FEATURES = [
-    "lag_1",
-    "lag_2",
-    "lag_3",
-    "lag_7",
-    "lag_14",
-    "lag_28",
-    "lag_1_min",
-    "lag_1_max",
-    "lag_1_change",
-    "lag_1_negative",
-    "rolling_mean_7",
-    "rolling_mean_14",
-    "rolling_mean_30",
-    "rolling_median_30",
-    "rolling_std_7",
-    "rolling_std_14",
-    "rolling_std_30",
-    "rolling_min_7",
-    "rolling_max_7",
-    "rolling_count_30",
-    "cross_median",
-    "cross_mean",
-    "cross_std",
-    "cross_min",
-    "cross_max",
-    "cross_spread",
-    "node_relative_to_market",
-    "baseline_persistence",
-    "baseline_lag7",
-    "baseline_rolling7",
-    "baseline_seasonal",
-    "residual_anchor",
-    "baseline_anchor",
-    "weekday",
-    "month",
-    "day_of_month",
-    "season_code",
-    "expected_periods",
-    "is_weekend",
-    "is_dst_period_day",
-    "feature_is_interim",
-]
-
-FEATURE_COLUMNS = NUMERIC_FEATURES + CATEGORICAL_FEATURES
+# Feature lists are imported from pipeline.common.features and re-exported here
+# for backwards compatibility.
 
 DEFAULT_SPLITS = {
     "train_end": "2025-03-31",
@@ -166,35 +144,8 @@ TRAIN_CONFIG = {
 }
 
 
-def _shift_days(value: str, days: int) -> str:
-    current = date.fromisoformat(value)
-    return (current + timedelta(days=days)).isoformat()
-
-
-def _iso_now() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
-
-
 def _season_code(month: int) -> int:
     return 0 if month in (12, 1, 2) else 1 if month in (3, 4, 5) else 2 if month in (6, 7, 8) else 3
-
-
-def _write_json(path: Path, payload: dict[str, Any], *, compact: bool = False) -> None:
-    path = Path(path)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    text = json.dumps(
-        payload,
-        separators=(",", ":") if compact else None,
-        indent=None if compact else 2,
-        ensure_ascii=False,
-        sort_keys=True,
-        allow_nan=False,
-    )
-    path.write_text(text, encoding="utf-8")
-
-
-def _read_json(path: Path) -> dict[str, Any]:
-    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 def load_daily_frame(processed_dir: Path) -> pd.DataFrame:
@@ -439,10 +390,6 @@ def _medae(actual: np.ndarray, predicted: np.ndarray) -> float | None:
     return float(np.median(np.abs(y - p))) if len(y) else None
 
 
-def _round(value: float | None, digits: int = 3) -> float | None:
-    return None if value is None or not np.isfinite(value) else round(float(value), digits)
-
-
 def calibrate_interval(
     actual: np.ndarray,
     raw_lower: np.ndarray,
@@ -647,14 +594,6 @@ def _frame_fingerprint(frame: pd.DataFrame) -> str:
     return digest.hexdigest()
 
 
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def point_in_time_audit(prepared: pd.DataFrame) -> dict[str, Any]:
     """Record structural checks for publication timing and leakage controls."""
     target_after_feature = bool((prepared["target_date"] > prepared["date"]).all())
@@ -771,32 +710,6 @@ def run_walk_forward_backtest(
             }
         )
     return results
-
-
-def _data_version(manifest_path: Path | None) -> str | None:
-    if manifest_path is None or not Path(manifest_path).exists():
-        return None
-    try:
-        payload = _read_json(Path(manifest_path))
-        return str(payload.get("dataVersion")) if payload.get("dataVersion") else None
-    except (OSError, ValueError):
-        return None
-
-
-def _stale_status(data_version: str | None, generated_at: str) -> dict[str, Any]:
-    if not data_version:
-        return {"isStale": True, "staleReason": "data version unavailable", "ageDays": None}
-    try:
-        version_date = date.fromisoformat(data_version[:10])
-        generated_date = date.fromisoformat(generated_at[:10])
-        age = (generated_date - version_date).days
-    except ValueError:
-        return {"isStale": True, "staleReason": "invalid data version", "ageDays": None}
-    return {
-        "isStale": age > STALE_AFTER_DAYS,
-        "staleReason": None if age <= STALE_AFTER_DAYS else f"data version is {age} days old",
-        "ageDays": age,
-    }
 
 
 def build_forecast_payload(

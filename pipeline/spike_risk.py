@@ -25,19 +25,13 @@ from sklearn.metrics import average_precision_score, brier_score_loss, log_loss,
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
+from .common.features import CATEGORICAL_FEATURES, FEATURE_COLUMNS
+from .common.io import read_json, sha256_file, write_json
+from .common.metrics import round_value
+from .common.versioning import data_version, iso_now, shift_days, stale_status
 from .forecast import (
-    CATEGORICAL_FEATURES,
     DEFAULT_SPLITS,
-    FEATURE_COLUMNS,
     WALK_FORWARD_FOLDS,
-    _data_version,
-    _iso_now,
-    _read_json,
-    _round,
-    _sha256_file,
-    _shift_days,
-    _stale_status,
-    _write_json,
     apply_category_maps,
     build_feature_rows,
     fit_category_maps,
@@ -121,13 +115,13 @@ def _logit(values: np.ndarray) -> np.ndarray:
 def _safe_metric(fn, *args, **kwargs) -> float | None:
     try:
         value = float(fn(*args, **kwargs))
-        return _round(value, 4) if math.isfinite(value) else None
+        return round_value(value, 4) if math.isfinite(value) else None
     except ValueError:
         return None
 
 
 def _write_json_safe(path: Path, payload: dict[str, Any], compact: bool = False) -> None:
-    _write_json(path, payload, compact=compact)
+    write_json(path, payload, compact=compact)
 
 
 def _build_node_index(daily: pd.DataFrame) -> dict[str, dict[str, dict[str, Any]]]:
@@ -179,7 +173,7 @@ def build_spike_dataset(
         mean = float(current["mean"])
         exceed_today = int(mean > threshold)
         exceed_map[(node, day)] = exceed_today
-        target_date = _shift_days(day, 1)
+        target_date = shift_days(day, 1)
         target = nodes.get(node, {}).get(target_date)
         target_value = None
         label = None
@@ -195,7 +189,7 @@ def build_spike_dataset(
         recent_exceeds: list[int] = []
         recent_means: list[float] = []
         for offset in range(7):
-            prior = _shift_days(day, -offset)
+            prior = shift_days(day, -offset)
             node_row = nodes.get(node, {}).get(prior)
             if node_row is None:
                 continue
@@ -205,7 +199,7 @@ def build_spike_dataset(
             recent_means.append(float(node_row["mean"]))
         streak = 0
         for offset in range(60):
-            prior = _shift_days(day, -offset)
+            prior = shift_days(day, -offset)
             node_row = nodes.get(node, {}).get(prior)
             if node_row is None:
                 break
@@ -359,7 +353,7 @@ def _calibration_slope(y: np.ndarray, probability: np.ndarray) -> dict[str, floa
     if len(np.unique(y)) < 2:
         return {"slope": None, "intercept": None}
     calibrator = _fit_platt(y, probability)
-    return {"slope": _round(calibrator["b"]), "intercept": _round(calibrator["a"])}
+    return {"slope": round_value(calibrator["b"]), "intercept": round_value(calibrator["a"])}
 
 
 def _event_metrics(data: pd.DataFrame, probability: np.ndarray, threshold: float) -> dict[str, Any]:
@@ -379,8 +373,8 @@ def _event_metrics(data: pd.DataFrame, probability: np.ndarray, threshold: float
     return {
         "marketDays": int(len(grouped)),
         "events": int(grouped.event_label.sum()),
-        "eventPrecision": _round(tp / (tp + fp) if tp + fp else None),
-        "eventRecall": _round(tp / (tp + fn) if tp + fn else None),
+        "eventPrecision": round_value(tp / (tp + fp) if tp + fp else None),
+        "eventRecall": round_value(tp / (tp + fn) if tp + fn else None),
         "eventFalseAlarms": fp,
     }
 
@@ -401,10 +395,10 @@ def _group_metrics(data: pd.DataFrame, probability: np.ndarray, threshold: float
             groups[str(key)] = {
                 "count": int(len(subset)),
                 "positives": int(y.sum()),
-                "baseRate": _round(float(y.mean()), 6),
-                "averagePrediction": _round(float(p.mean())),
+                "baseRate": round_value(float(y.mean()), 6),
+                "averagePrediction": round_value(float(p.mean())),
                 "ap": _safe_metric(average_precision_score, y, p) if y.sum() else None,
-                "precision": _round(float(subset.loc[subset.alert, "riskLabel"].mean())) if subset.alert.any() else None,
+                "precision": round_value(float(subset.loc[subset.alert, "riskLabel"].mean())) if subset.alert.any() else None,
             }
         result[name] = groups
     return result
@@ -429,17 +423,17 @@ def evaluate_predictions(
         "name": label,
         "samples": int(len(y)),
         "positives": int(y.sum()),
-        "baseRate": _round(float(y.mean()), 6),
-        "averagePrediction": _round(float(p.mean())),
+        "baseRate": round_value(float(y.mean()), 6),
+        "averagePrediction": round_value(float(p.mean())),
         "averagePrecision": None if single_class else _safe_metric(average_precision_score, y, p),
         "rocAuc": None if single_class else _safe_metric(roc_auc_score, y, p),
         "brier": _safe_metric(brier_score_loss, y, p),
         "logLoss": _safe_metric(log_loss, y, p, labels=[0, 1]),
-        "precision": _round(tp / (tp + fp) if tp + fp else None),
-        "recall": _round(tp / (tp + fn) if tp + fn else None),
-        "alertRate": _round(float(predictions.mean())),
-        "threshold": _round(threshold, 6),
-        "falseAlarmsPerMonth": _round(fp / months),
+        "precision": round_value(tp / (tp + fp) if tp + fp else None),
+        "recall": round_value(tp / (tp + fn) if tp + fn else None),
+        "alertRate": round_value(float(predictions.mean())),
+        "threshold": round_value(threshold, 6),
+        "falseAlarmsPerMonth": round_value(fp / months),
         "calibration": _calibration_slope(y, p),
         "events": _event_metrics(data, p, threshold),
         "groups": _group_metrics(data, p, threshold),
@@ -454,7 +448,7 @@ def _regression_scores(
     data: pd.DataFrame,
     model_dir: Path,
 ) -> tuple[np.ndarray, dict[str, float]]:
-    metadata = _read_json(Path(model_dir) / "metadata.json")
+    metadata = read_json(Path(model_dir) / "metadata.json")
     models = {
         quantile: lgb.Booster(model_file=str(Path(model_dir) / f"model_{int(quantile * 100):02d}.txt"))
         for quantile in (0.1, 0.5, 0.9)
@@ -541,14 +535,14 @@ def _acceptance_checks(
     checks = {
         "pointInTimeAudit": bool(audit.get("passed")),
         "developmentEventsSufficient": development_events >= ACCEPTANCE_CRITERIA["minimumDevelopmentEvents"],
-        "apRelativeGain": _round(ap_gain),
-        "apRelativeGainPercent": _round(ap_gain * 100, 1),
-        "apMultipleOfBaseRate": _round(ap_multiple, 2),
+        "apRelativeGain": round_value(ap_gain),
+        "apRelativeGainPercent": round_value(ap_gain * 100, 1),
+        "apMultipleOfBaseRate": round_value(ap_multiple, 2),
         "apGainPass": ap_gain >= ACCEPTANCE_CRITERIA["apRelativeGainVsBaseRate"],
         "foldApPass": passing_folds >= ACCEPTANCE_CRITERIA["minimumFoldsPassingAp"],
         "rocAucPass": (metrics["rocAuc"] or 0) >= ACCEPTANCE_CRITERIA["minimumRocAuc"],
         "foldRocPass": all((roc or 0) >= ACCEPTANCE_CRITERIA["minimumFoldRocAuc"] for roc in fold_rocs),
-        "brierGain": _round(brier_gain),
+        "brierGain": round_value(brier_gain),
         "brierPass": brier_gain >= ACCEPTANCE_CRITERIA["brierImprovementVsBaseRate"],
         "calibrationPass": ACCEPTANCE_CRITERIA["calibrationSlopeLow"] <= slope <= ACCEPTANCE_CRITERIA["calibrationSlopeHigh"],
         "precisionPass": (metrics["precision"] or 0) >= (metrics["baseRate"] or 0) * ACCEPTANCE_CRITERIA["precisionMultipleOfBaseRate"],
@@ -739,7 +733,7 @@ def train_risk(
         selected_bundle["model"].save_model(str(model_dir / "model_lightgbm.txt"))
 
     model_hashes = {
-        path.name: _sha256_file(path)
+        path.name: sha256_file(path)
         for path in sorted(model_dir.iterdir())
         if path.name.startswith("model_")
     }
@@ -755,7 +749,7 @@ def train_risk(
         "schemaVersion": SCHEMA_VERSION,
         "modelVersion": MODEL_VERSION,
         "featureVersion": FEATURE_VERSION,
-        "createdAt": _iso_now(),
+        "createdAt": iso_now(),
         "targetDefinition": TARGET_DEFINITION,
         "prediction": "probabilistic elevated-price risk, not extreme spike detection",
         "seed": SEED,
@@ -766,7 +760,7 @@ def train_risk(
             "pandas": pd.__version__,
             "numpy": np.__version__,
         },
-        "trainingTimeSeconds": _round(time.perf_counter() - started),
+        "trainingTimeSeconds": round_value(time.perf_counter() - started),
         "splitCounts": {name: int(len(part)) for name, part in parts.items()},
         "splits": split_config,
         "modelHashes": model_hashes,
@@ -808,7 +802,7 @@ def train_risk(
             "featureCutoff": "End of feature date D; target D+1",
             "excludedSources": ["M5 events", "M6 aggregates", "external data"],
         },
-        "dataVersion": _data_version(manifest_path),
+        "dataVersion": data_version(manifest_path),
         "limitations": [
             "Elevated price risk is not extreme spike prediction.",
             "Node-day observations are highly correlated within market events.",
@@ -828,7 +822,7 @@ def train_risk(
         probability=calibrated_probability,
         threshold=threshold,
         metadata=metadata,
-        generated_at=_iso_now(),
+        generated_at=iso_now(),
         forecast_generation_seconds=time.perf_counter() - forecast_started,
     )
     _write_json_safe(output_path, payload, compact=True)
@@ -862,11 +856,11 @@ def build_risk_payload(
                 "label": str(row.label),
                 "featureDate": str(row.date),
                 "targetDate": target_date,
-                "riskScore": _round(float(probability[position]), 4),
+                "riskScore": round_value(float(probability[position]), 4),
                 "alert": bool(probability[position] >= threshold),
-                "threshold": _round(threshold, 6),
-                "p95Threshold": _round(float(row.p95_threshold)),
-                "observedPrice": _round(observed),
+                "threshold": round_value(threshold, 6),
+                "p95Threshold": round_value(float(row.p95_threshold)),
+                "observedPrice": round_value(observed),
                 "observedOutcome": None if observed is None else bool(observed > float(row.p95_threshold)),
                 "recordKind": record_kind,
                 "targetStatus": str(row.target_status) if row.target_status is not None and pd.notna(row.target_status) else "unpublished",
@@ -874,7 +868,7 @@ def build_risk_payload(
                 "illustrative": False,
             }
         )
-    stale = _stale_status(metadata.get("dataVersion"), generated_at)
+    stale = stale_status(metadata.get("dataVersion"), generated_at)
     return {
         "schemaVersion": SCHEMA_VERSION,
         "modelVersion": MODEL_VERSION,
@@ -888,7 +882,7 @@ def build_risk_payload(
         "dataAgeDays": stale["ageDays"],
         "targetDefinition": TARGET_DEFINITION,
         "alertRate": ALERT_RATE,
-        "decisionThreshold": _round(threshold, 6),
+        "decisionThreshold": round_value(threshold, 6),
         "calibrationMethod": metadata["calibrationMethod"],
         "modelSelection": {
             "selectedModel": metadata["selection"]["name"],
@@ -910,7 +904,7 @@ def build_risk_payload(
         "walkForward": metadata.get("walkForward", []),
         "valueKind": "model_output",
         "illustrative": False,
-        "forecastGenerationSeconds": _round(forecast_generation_seconds),
+        "forecastGenerationSeconds": round_value(forecast_generation_seconds),
         "records": records,
         "notes": {
             "riskScore": "Calibrated probability that next-day node daily mean exceeds its prior-only P95 threshold.",
@@ -929,7 +923,7 @@ def infer_risk(
     history_days: int = 30,
     manifest_path: Path | None = None,
 ) -> dict[str, Any]:
-    metadata = _read_json(Path(model_dir) / "metadata.json")
+    metadata = read_json(Path(model_dir) / "metadata.json")
     name = metadata["selection"]["name"]
     calibration = metadata["selection"]["calibration"]
     threshold = metadata["selection"]["threshold"]
@@ -948,12 +942,12 @@ def infer_risk(
         probability=probability,
         threshold=float(threshold),
         metadata=metadata,
-        generated_at=_iso_now(),
+        generated_at=iso_now(),
         forecast_generation_seconds=time.perf_counter() - started,
     )
     if manifest_path is not None and Path(manifest_path).exists():
-        payload["dataVersion"] = _data_version(manifest_path)
-        stale = _stale_status(payload["dataVersion"], payload["generatedAt"])
+        payload["dataVersion"] = data_version(manifest_path)
+        stale = stale_status(payload["dataVersion"], payload["generatedAt"])
         payload["isStale"] = stale["isStale"]
         payload["staleReason"] = stale["staleReason"]
         payload["dataAgeDays"] = stale["ageDays"]

@@ -16,6 +16,14 @@ export const ROUTES = [
 
 export type RouteId = (typeof ROUTES)[number]["id"];
 
+export const ROUTE_GROUPS: ReadonlyArray<{ label: string; routes: readonly RouteId[] }> = [
+  { label: "Market Intelligence", routes: ["overview", "regions", "anomalies", "history"] },
+  { label: "Machine Learning", routes: ["ml", "forecast", "lab", "risk", "clusters", "lstm"] },
+  { label: "Resources", routes: ["method"] },
+];
+
+export const ML_ROUTE_IDS: readonly RouteId[] = ROUTE_GROUPS[1].routes;
+
 const VALID_ROUTES = new Set<string>(ROUTES.map((route) => route.id));
 
 export function currentRouteId(): RouteId {

@@ -5,6 +5,7 @@ import { usePowerWatchData } from "../components/DataProvider";
 import { Panel, StatePanel } from "../components/ui";
 import { DonutChart, MiniHeatmap, RadialGauge } from "../components/DataViz";
 import { formatCount, formatNzdPerMwh, formatShortDate } from "../lib/format";
+import { shiftDays } from "../domain/dates";
 import { colorForAnomalyType, colorForSeverity } from "../lib/nodeColors";
 import type { AnomalyCluster, AnomalyEvent } from "../lib/data";
 
@@ -16,12 +17,6 @@ const RANGES: Array<{ id: RangeId; label: string; days: number | null }> = [
   { id: "ALL", label: "All", days: null },
 ];
 const TIERS = ["critical", "high", "medium", "low"];
-
-function shiftDays(value: string, days: number): string {
-  const date = new Date(`${value}T12:00:00Z`);
-  date.setUTCDate(date.getUTCDate() - days);
-  return date.toISOString().slice(0, 10);
-}
 
 function typeLabel(type: string): string {
   return type.replace(/_/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
@@ -62,7 +57,7 @@ export function AnomaliesPage() {
     if (!anomalies) return [];
     const latest = anomalies.coverage.end ?? "";
     const config = RANGES.find((item) => item.id === range)!;
-    const cutoff = config.days ? shiftDays(latest, config.days - 1) : "0000-00-00";
+    const cutoff = config.days ? shiftDays(latest, -(config.days - 1)) : "0000-00-00";
     const needle = query.trim().toLowerCase();
     return anomalies.events
       .filter((event) => event.peakDate >= cutoff)
@@ -201,7 +196,7 @@ export function AnomaliesPage() {
   const tierSegments = tierEntries.map(([tier, count], index) => ({
     label: tier,
     value: count,
-    color: ["#ef4444", "#f97316", "#6b4cf1", "#3b82f6"][index % 4],
+    color: ["#e15b48", "#f97316", "#d97706", "#65a30d"][index % 4],
   }));
 
   return (

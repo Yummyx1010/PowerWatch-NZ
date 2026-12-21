@@ -1,0 +1,46 @@
+[
+  {
+    "route": "anomalies",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "clusters",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "forecast",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "history",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "lab",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "lstm",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "method",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "ml",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "overview",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "regions",
+    "mean_abs_rgb": 0.0
+  },
+  {
+    "route": "risk",
+    "mean_abs_rgb": 0.0
+  }
+]

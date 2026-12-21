@@ -31,7 +31,7 @@ export function AnomalyTimeline({ events, selectedId, onSelect }: AnomalyTimelin
   const dates = events.map((event) => event.peakDate);
   const firstDate = dates.reduce((min, value) => (value < min ? value : min), dates[0]);
   const lastDate = dates.reduce((max, value) => (value > max ? value : max), dates[0]);
-  let start = timeOf(firstDate);
+  const start = timeOf(firstDate);
   let end = timeOf(lastDate);
   if (end === start) end = start + 86_400_000;
   const span = end - start;

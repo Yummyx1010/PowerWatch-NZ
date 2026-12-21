@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel } from "../components/ui";
+import { useAsyncResource } from "../app/useAsyncResource";
 import { DonutChart, RadialGauge, Sparkline } from "../components/DataViz";
 import {
   BaselineComparisonChart,
@@ -89,21 +90,10 @@ function DataFreshnessBanner({ payload }: { payload: ForecastPayload }) {
 }
 
 export function ForecastPage() {
-  const [payload, setPayload] = useState<ForecastPayload | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { data: payload, error, retry } = useAsyncResource(loadForecastData, [], resetForecastData);
   const [selectedNode, setSelectedNode] = useState("");
   const [scope, setScope] = useState<ScopeFilter>("historical_backtest");
   const [group, setGroup] = useState<"season" | "month">("season");
-
-  useEffect(() => {
-    let active = true;
-    loadForecastData().then((result) => {
-      if (!active) return;
-      setPayload(result);
-      setFailed(!result);
-    });
-    return () => { active = false; };
-  }, []);
 
   const nodeOptions = useMemo(() => {
     const byCode = new Map<string, string>();
@@ -135,13 +125,13 @@ export function ForecastPage() {
   const grouped = (evaluation?.groups?.[group] ?? {}) as Record<string, ForecastGroupMetrics>;
   const extreme = evaluation?.groups?.extremeHigh as ForecastGroupMetrics | undefined;
 
-  if (failed) {
+  if (error) {
     return (
       <StatePanel
         tone="error"
         title="Forecast data unavailable"
         message="forecasts.json could not be loaded. No values are substituted."
-        action={<button className="button button--ghost" type="button" onClick={() => { resetForecastData(); window.location.reload(); }}>Retry</button>}
+        action={<button className="button button--ghost" type="button" onClick={retry}>Retry</button>}
       />
     );
   }
@@ -199,13 +189,13 @@ export function ForecastPage() {
         <section className="forecast-visual-strip">
           <div className="viz-tile viz-tile--purple">
             <div><span>Interval coverage</span><strong>{formatPercent(interval.empiricalCoverage)}</strong><small>nominal {formatPercent(interval.nominalCoverage)}</small></div>
-            <RadialGauge value={interval.empiricalCoverage ?? 0} target={interval.nominalCoverage ?? 0.9} label="Coverage" color="#6b4cf1" />
+            <RadialGauge value={interval.empiricalCoverage ?? 0} target={interval.nominalCoverage ?? 0.9} label="Coverage" color="#1f6b45" />
           </div>
           <div className="viz-tile viz-tile--blue">
             <div><span>Record provenance</span><strong>{formatCount(payload.recordComposition.total)}</strong><small>forecast and backtest rows</small></div>
             <DonutChart centerLabel="Rows" size={116} thickness={13} segments={[
               { label: "Backtests", value: payload.recordComposition.historicalBacktest, color: "#3b82f6" },
-              { label: "Operational", value: payload.recordComposition.operationalForecast, color: "#6b4cf1" },
+              { label: "Operational", value: payload.recordComposition.operationalForecast, color: "#0d9488" },
               { label: "Unpublished", value: payload.recordComposition.unpublishedTarget, color: "#f97316" },
             ]} />
           </div>

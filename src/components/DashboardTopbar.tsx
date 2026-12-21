@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import type { DataFreshness } from "../lib/data";
-import { ROUTES, type RouteId } from "../lib/router";
+import { ROUTE_GROUPS, ROUTES, type RouteId } from "../lib/router";
 import { Icon } from "./Icon";
 
 interface DashboardTopbarProps {
@@ -12,13 +12,8 @@ interface DashboardTopbarProps {
   onReload: () => void;
 }
 
-const ML_ROUTES = new Set<RouteId>(["ml", "forecast", "lab", "risk", "clusters", "lstm"]);
-const RESOURCE_ROUTES = new Set<RouteId>(["method"]);
-
 function sectionFor(route: RouteId): string {
-  if (ML_ROUTES.has(route)) return "Machine Learning";
-  if (RESOURCE_ROUTES.has(route)) return "Resources";
-  return "Market Intelligence";
+  return ROUTE_GROUPS.find((group) => group.routes.includes(route))?.label ?? "Market Intelligence";
 }
 
 export function DashboardTopbar({ route, navigate, freshness, statusLabel, onOpenMobileNav, onReload }: DashboardTopbarProps) {

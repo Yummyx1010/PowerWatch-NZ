@@ -1,6 +1,6 @@
 import { useState } from "react";
 import type { DataFreshness } from "../lib/data";
-import { ROUTES, type RouteId } from "../lib/router";
+import { ROUTE_GROUPS, ROUTES, type RouteId } from "../lib/router";
 import { Icon, type IconName } from "./Icon";
 import { LogoMark } from "./LogoMark";
 
@@ -15,12 +15,7 @@ interface AppSidebarProps {
   onCloseMobile: () => void;
 }
 
-const ML_ROUTES: RouteId[] = ["ml", "forecast", "lab", "risk", "clusters", "lstm"];
-const GROUPS: Array<{ label: string; routes: RouteId[] }> = [
-  { label: "Market Intelligence", routes: ["overview", "regions", "anomalies", "history"] },
-  { label: "Machine Learning", routes: ML_ROUTES },
-  { label: "Resources", routes: ["method"] },
-];
+const GROUPS = ROUTE_GROUPS;
 const ROUTE_ICONS: Record<RouteId, IconName> = {
   overview: "overview",
   regions: "regions",

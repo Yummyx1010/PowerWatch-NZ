@@ -1,0 +1,343 @@
+/* SaaS product theme — Energy Intelligence, mint canvas and deep green control plane. */
+.enterprise-app {
+  --saas-bg: #eef4e8;
+  --saas-surface: #ffffff;
+  --saas-ink: #17352a;
+  --saas-muted: #708078;
+  --saas-line: #dfe9dd;
+  --saas-green: #1f6b45;
+  --saas-green-deep: #123c2b;
+  --saas-lime: #c9f27c;
+  --saas-lime-soft: #eef9d9;
+  --saas-orange: #f59e0b;
+  --saas-red: #e15b48;
+  --saas-shadow: 0 8px 24px rgb(31 63 45 / 6%);
+  --saas-shadow-lift: 0 16px 34px rgb(31 63 45 / 10%);
+  color: var(--saas-ink);
+  background:
+    radial-gradient(circle at 92% -6%, rgb(201 242 124 / 45%), transparent 32rem),
+    radial-gradient(circle at 2% 8%, rgb(255 247 214 / 55%), transparent 28rem),
+    var(--saas-bg);
+}
+
+/* Dark green navigation */
+.enterprise-app .app-sidebar {
+  border-color: rgb(255 255 255 / 6%);
+  background:
+    radial-gradient(circle at 20% 0%, rgb(104 158 83 / 24%), transparent 28%),
+    linear-gradient(180deg, #143827, #102e22 70%, #0c251b);
+  box-shadow: 0 18px 44px rgb(15 46 34 / 24%);
+}
+.enterprise-app .app-sidebar::before {
+  left: 20px;
+  right: 20px;
+  background: linear-gradient(90deg, #c9f27c, #5aa469 58%, #f5b942);
+}
+.enterprise-app .app-sidebar__mark,
+.enterprise-app .app-sidebar__wordmark,
+.enterprise-app .app-sidebar__wordmark strong { color: #ffffff; }
+.enterprise-app .app-sidebar__wordmark small { color: #8fae9b; }
+.enterprise-app .app-sidebar__workspace {
+  border-color: rgb(255 255 255 / 9%);
+  background: rgb(255 255 255 / 6%);
+}
+.enterprise-app .app-sidebar__workspace span { color: #8fae9b; }
+.enterprise-app .app-sidebar__workspace strong { color: #e6f2e9; }
+.enterprise-app .sidebar-group__label,
+.enterprise-app .sidebar-group__toggle { color: #83a18f; }
+.enterprise-app .sidebar-link { color: #bfd2c5; }
+.enterprise-app .sidebar-link svg { color: #8fae9b; }
+.enterprise-app .sidebar-link:hover { background: rgb(255 255 255 / 8%); color: #ffffff; }
+.enterprise-app .sidebar-link:hover svg { color: #dcf7b8; }
+.enterprise-app .sidebar-link.is-active {
+  background: var(--saas-lime);
+  color: #173b2a;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 12%);
+}
+.enterprise-app .sidebar-link.is-active svg { color: #173b2a; }
+.enterprise-app .sidebar-link__count { background: rgb(23 59 42 / 12%); color: #173b2a; }
+.enterprise-app .app-sidebar__footer { border-top-color: rgb(255 255 255 / 9%); }
+.enterprise-app .sidebar-status,
+.enterprise-app .sidebar-collapse {
+  border-color: rgb(255 255 255 / 9%);
+  background: rgb(255 255 255 / 6%);
+  color: #bfd2c5;
+}
+.enterprise-app .sidebar-collapse:hover { background: rgb(255 255 255 / 10%); color: #ffffff; }
+
+/* Airy SaaS top bar */
+.enterprise-app .dashboard-topbar {
+  min-height: 44px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 0;
+  background: rgb(238 244 232 / 88%);
+  box-shadow: none;
+  backdrop-filter: blur(10px);
+}
+.enterprise-app .dashboard-breadcrumb { color: #7c8d82; }
+.enterprise-app .dashboard-breadcrumb strong { color: var(--saas-ink); }
+.enterprise-app .topbar-search {
+  border-color: var(--saas-line);
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgb(31 63 45 / 5%);
+}
+.enterprise-app .topbar-status {
+  border-color: var(--saas-line);
+  background: #ffffff;
+  color: #62766a;
+}
+.enterprise-app .topbar-status--fresh { border-color: #c9e7a5; background: #ecf9d8; color: #4b702e; }
+.enterprise-app .topbar-status--stale { border-color: #f6d994; background: #fff7e4; color: #946316; }
+.enterprise-app .topbar-status--error { border-color: #f2c0b6; background: #fff0ec; color: #a64637; }
+.enterprise-app .topbar-refresh {
+  border-color: var(--saas-green);
+  background: var(--saas-green);
+  color: #ffffff;
+}
+.enterprise-app .topbar-refresh:hover { border-color: var(--saas-green-deep); background: var(--saas-green-deep); }
+
+/* White SaaS cards and consistent spacing */
+.enterprise-app .panel,
+.enterprise-app .workspace-panel,
+.enterprise-app .forecast-panel,
+.enterprise-app .mi-panel,
+.enterprise-app .history-card,
+.enterprise-app .chart-frame,
+.enterprise-app .enterprise-card,
+.enterprise-app .viz-tile,
+.enterprise-app .analysis-toolbar {
+  border-color: var(--saas-line);
+  background: var(--saas-surface);
+  box-shadow: var(--saas-shadow);
+}
+.enterprise-app .workspace-panel,
+.enterprise-app .forecast-panel,
+.enterprise-app .mi-panel,
+.enterprise-app .history-card,
+.enterprise-app .chart-frame,
+.enterprise-app .viz-tile { border-radius: 18px; }
+.enterprise-app .workspace-panel__head h2,
+.enterprise-app .forecast-panel__head h2,
+.enterprise-app .mi-panel__head h2,
+.enterprise-app .history-card__head h2 { color: var(--saas-ink); }
+.enterprise-app .workspace-panel__head p,
+.enterprise-app .forecast-panel__head p,
+.enterprise-app .mi-panel__head p,
+.enterprise-app .history-card__head p { color: var(--saas-muted); }
+
+/* Overview header becomes a clean SaaS surface */
+.enterprise-app .enterprise-page--overview .overview-v3__header {
+  border-color: var(--saas-line);
+  background: #ffffff;
+  box-shadow: var(--saas-shadow);
+}
+.enterprise-app .overview-v3__eyebrow { color: #5f7d68; }
+.enterprise-app .overview-v3__eyebrow::before {
+  background: #65a30d;
+  box-shadow: 0 0 0 4px rgb(101 163 13 / 14%);
+}
+.enterprise-app .overview-v3__meta span {
+  border-color: #e4ece0;
+  background: #f5f9f1;
+  color: #65766b;
+}
+.enterprise-app .overview-v3__meta .enterprise-link-button {
+  border-color: var(--saas-green);
+  background: var(--saas-green);
+  color: #ffffff;
+}
+.enterprise-app .overview-v3__meta .enterprise-link-button:hover { background: var(--saas-green-deep); }
+
+/* KPI cards: one dark primary metric, five white supporting metrics */
+.enterprise-app .overview-v3 .metric-strip { gap: 14px; }
+.enterprise-app .overview-v3 .metric-strip__item {
+  position: relative;
+  min-height: 128px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid var(--saas-line);
+  border-top: 3px solid var(--saas-green);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: var(--saas-shadow);
+}
+.enterprise-app .overview-v3 .metric-strip__item::after {
+  content: "";
+  position: absolute;
+  top: -32px;
+  right: -24px;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(101 163 13 / 10%), transparent 70%);
+  pointer-events: none;
+}
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(1) {
+  border-color: var(--saas-green-deep);
+  background: var(--saas-green-deep);
+}
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(1)::after {
+  background: radial-gradient(circle, rgb(201 242 124 / 20%), transparent 70%);
+}
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(1) span,
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(1) small { color: #b9d5c4; }
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(1) strong { color: #ffffff; }
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(2) { border-top-color: #65a30d; }
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(3) { border-top-color: var(--saas-orange); }
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(4) { border-top-color: var(--saas-red); }
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(5) { border-top-color: #0d9488; }
+.enterprise-app .overview-v3 .metric-strip__item:nth-child(6) { border-top-color: #d97706; }
+.enterprise-app .overview-v3 .metric-strip__item span { color: var(--saas-muted); }
+.enterprise-app .overview-v3 .metric-strip__item small { color: #8b9a91; }
+.enterprise-app .overview-v3 .metric-strip__item strong {
+  color: var(--saas-ink);
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.enterprise-app .overview-v3 .metric-strip__item:hover { box-shadow: var(--saas-shadow-lift); }
+
+/* Controls */
+.enterprise-app .analysis-toolbar { border-radius: 16px; }
+.enterprise-app .analysis-toolbar__summary button {
+  border-color: #d5eab3;
+  background: var(--saas-lime-soft);
+  color: #4b702e;
+}
+.enterprise-app .overview-v3 .toolbar-group button {
+  border-color: #e1e9dd;
+  background: #ffffff;
+  color: #64766b;
+}
+.enterprise-app .overview-v3 .toolbar-group button[aria-pressed="true"] {
+  border-color: #b9df73;
+  background: var(--saas-lime);
+  color: #24412e;
+}
+.enterprise-app .overview-v3 .toolbar-group button:not([aria-pressed="true"]):hover {
+  border-color: #c9dcb8;
+  background: #f4f9ef;
+  color: var(--saas-green);
+}
+.enterprise-app .selection-chips button {
+  border-color: #dfe9dd;
+  background: #f6faf2;
+  color: #4f6557;
+}
+.enterprise-app .selection-chips button:hover { border-color: #a8cb80; color: var(--saas-green); }
+.enterprise-app .toolbar-field select,
+.enterprise-app .toolbar-field input,
+.enterprise-app .toolbar-search input,
+.enterprise-app .lab-inputs input,
+.enterprise-app .lab-inputs select {
+  border-color: #dce7d8;
+  background: #ffffff;
+  color: var(--saas-ink);
+}
+.enterprise-app .button,
+.enterprise-app .enterprise-link-button,
+.enterprise-app .lab-inputs__actions button,
+.enterprise-app .ml-primary__actions button {
+  border-color: var(--saas-green);
+  background: var(--saas-green);
+  color: #ffffff;
+}
+.enterprise-app .button:hover,
+.enterprise-app .enterprise-link-button:hover,
+.enterprise-app .lab-inputs__actions button:hover,
+.enterprise-app .ml-primary__actions button:hover { background: var(--saas-green-deep); }
+.enterprise-app .button--ghost,
+.enterprise-app .button--secondary { border-color: #dce7d8; background: #ffffff; color: var(--saas-green); }
+
+/* Module headers: white cards with a slim page-specific signal line */
+.enterprise-app .page--anomalies-full { --page-accent: var(--saas-red); }
+.enterprise-app .page--history-dashboard { --page-accent: #0d9488; }
+.enterprise-app .page--forecast { --page-accent: var(--saas-green); }
+.enterprise-app .page--risk { --page-accent: var(--saas-red); }
+.enterprise-app .page--clusters { --page-accent: #65a30d; }
+.enterprise-app .page--lstm { --page-accent: #d97706; }
+.enterprise-app .page-stage .module-header {
+  border: 1px solid var(--saas-line);
+  border-top: 3px solid var(--page-accent, var(--saas-green));
+  background: #ffffff;
+  box-shadow: var(--saas-shadow);
+  color: var(--saas-ink);
+}
+.enterprise-app .page-stage .module-header h1,
+.enterprise-app .page-stage .module-header p,
+.enterprise-app .page-stage .module-header .eyebrow { color: var(--saas-ink) !important; }
+.enterprise-app .page-stage .module-header p { color: var(--saas-muted) !important; }
+.enterprise-app .page-stage .module-header__badge {
+  border-color: #dce9d1;
+  background: #f1f7ea;
+  color: #4f6d3b;
+}
+.enterprise-app .page-stage .module-header::after {
+  border-color: rgb(31 107 69 / 9%);
+  box-shadow:
+    0 0 0 26px rgb(31 107 69 / 2%),
+    0 0 0 28px rgb(31 107 69 / 6%),
+    0 0 0 54px rgb(31 107 69 / 2%);
+}
+.enterprise-app .enterprise-page--regions .enterprise-page-header,
+.enterprise-app .page--ml-home .ml-workspace-header,
+.enterprise-app .page--method .page-intro {
+  border-color: var(--saas-line);
+  background: #ffffff;
+  box-shadow: var(--saas-shadow);
+}
+
+/* Soft analytics surfaces */
+.enterprise-app .nz-map__canvas { background: #f3f7ed; }
+.enterprise-app .nz-map__land { fill: #ffffff; stroke: #a9baa4; }
+.enterprise-app .ov3-context { background: #f7fbf1; }
+.enterprise-app .lab-page--browser .lab-hero {
+  border-color: var(--saas-green);
+  background:
+    radial-gradient(circle at 12% 18%, rgb(201 242 124 / 22%), transparent 32%),
+    radial-gradient(circle at 84% 8%, rgb(31 107 69 / 28%), transparent 28%),
+    linear-gradient(135deg, #173f2d, #1f6b45 58%, #356f42);
+}
+.enterprise-app .lab-hero .overview-v3__eyebrow,
+.enterprise-app .lab-hero__stats small { color: #dcf7b8; }
+.enterprise-app .lab-output {
+  border-color: var(--saas-line);
+  background:
+    radial-gradient(circle at 90% 0%, rgb(201 242 124 / 30%), transparent 30%),
+    linear-gradient(145deg, #f7fbf1, #f1f7e8 58%, #ffffff);
+  box-shadow: var(--saas-shadow);
+}
+.enterprise-app .ml-primary {
+  border-color: #d7e8c3;
+  background: linear-gradient(120deg, #f6fbef, #eef7e3 60%, #ffffff);
+}
+.enterprise-app .ml-primary__metrics > div { border-color: #dce9d1; }
+
+/* Tables */
+.enterprise-app .node-table,
+.enterprise-app .mi-table,
+.enterprise-app .forecast-table,
+.enterprise-app .history-table { border-color: var(--saas-line); }
+.enterprise-app .node-table th,
+.enterprise-app .mi-table th,
+.enterprise-app .forecast-table th,
+.enterprise-app .history-table th {
+  background: #f7faf4;
+  color: #718276;
+}
+.enterprise-app .node-table tbody tr:hover,
+.enterprise-app .mi-table tbody tr:hover,
+.enterprise-app .forecast-table tbody tr:hover,
+.enterprise-app .history-table tbody tr:hover { background: #f5faef; }
+
+/* Subtle motion */
+.enterprise-app .page-stage > * { animation: saas-rise 360ms ease both; }
+@keyframes saas-rise {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .enterprise-app .page-stage > * { animation: none; }
+}

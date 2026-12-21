@@ -1,3 +1,5 @@
+import { forecastRepository } from "../data/repositories";
+
 export type ForecastRecordKind = "historical_backtest" | "operational_forecast" | "unpublished_target";
 
 export interface ForecastRecord {
@@ -126,19 +128,12 @@ export interface ForecastPayload {
   notes: Record<string, string>;
 }
 
-let forecastPromise: Promise<ForecastPayload | null> | null = null;
-
 export function loadForecastData(): Promise<ForecastPayload | null> {
-  if (!forecastPromise) {
-    forecastPromise = fetch(`${import.meta.env.BASE_URL}data/v1/forecasts.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<ForecastPayload>) : null))
-      .catch(() => null);
-  }
-  return forecastPromise;
+  return forecastRepository.load();
 }
 
 export function resetForecastData(): void {
-  forecastPromise = null;
+  forecastRepository.reset();
 }
 
 export function formatPercent(value: number | null | undefined, digits = 0): string {

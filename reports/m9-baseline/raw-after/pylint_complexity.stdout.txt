@@ -1,0 +1,56 @@
+************* Module pipeline.anomalies
+pipeline\anomalies.py:131:0: R0914: Too many local variables (77/15) (too-many-locals)
+pipeline\anomalies.py:131:0: R0912: Too many branches (19/12) (too-many-branches)
+pipeline\anomalies.py:131:0: R0915: Too many statements (96/50) (too-many-statements)
+************* Module pipeline.build
+pipeline\build.py:41:0: R0914: Too many local variables (44/15) (too-many-locals)
+pipeline\build.py:41:0: R0915: Too many statements (64/50) (too-many-statements)
+************* Module pipeline.clean
+pipeline\clean.py:38:0: R0914: Too many local variables (19/15) (too-many-locals)
+************* Module pipeline.cli
+pipeline\cli.py:301:0: R0914: Too many local variables (25/15) (too-many-locals)
+pipeline\cli.py:301:0: R0915: Too many statements (93/50) (too-many-statements)
+************* Module pipeline.forecast
+pipeline\forecast.py:256:0: R0914: Too many local variables (24/15) (too-many-locals)
+pipeline\forecast.py:491:0: R0914: Too many local variables (19/15) (too-many-locals)
+pipeline\forecast.py:624:0: R0914: Too many local variables (22/15) (too-many-locals)
+pipeline\forecast.py:715:0: R0914: Too many local variables (25/15) (too-many-locals)
+pipeline\forecast.py:839:0: R0914: Too many local variables (52/15) (too-many-locals)
+pipeline\forecast.py:839:0: R0915: Too many statements (59/50) (too-many-statements)
+pipeline\forecast.py:1057:0: R0914: Too many local variables (27/15) (too-many-locals)
+pipeline\forecast.py:1117:0: R0914: Too many local variables (19/15) (too-many-locals)
+************* Module pipeline.history_analytics
+pipeline\history_analytics.py:49:0: R0914: Too many local variables (26/15) (too-many-locals)
+************* Module pipeline.inference_api
+pipeline\inference_api.py:52:0: R0902: Too many instance attributes (9/7) (too-many-instance-attributes)
+pipeline\inference_api.py:101:4: R0914: Too many local variables (24/15) (too-many-locals)
+pipeline\inference_api.py:101:4: R0912: Too many branches (14/12) (too-many-branches)
+************* Module pipeline.lstm_benchmark
+pipeline\lstm_benchmark.py:188:0: R0913: Too many arguments (7/5) (too-many-arguments)
+pipeline\lstm_benchmark.py:188:0: R0914: Too many local variables (29/15) (too-many-locals)
+pipeline\lstm_benchmark.py:350:0: R0914: Too many local variables (63/15) (too-many-locals)
+pipeline\lstm_benchmark.py:350:0: R0915: Too many statements (60/50) (too-many-statements)
+pipeline\lstm_benchmark.py:573:0: R0914: Too many local variables (26/15) (too-many-locals)
+************* Module pipeline.node_clusters
+pipeline\node_clusters.py:117:0: R0914: Too many local variables (28/15) (too-many-locals)
+pipeline\node_clusters.py:359:0: R0914: Too many local variables (37/15) (too-many-locals)
+************* Module pipeline.overview
+pipeline\overview.py:98:0: R0914: Too many local variables (30/15) (too-many-locals)
+************* Module pipeline.regional
+pipeline\regional.py:85:0: R0914: Too many local variables (27/15) (too-many-locals)
+************* Module pipeline.sources
+pipeline\sources.py:29:0: R0902: Too many instance attributes (9/7) (too-many-instance-attributes)
+************* Module pipeline.spike_risk
+pipeline\spike_risk.py:138:0: R0914: Too many local variables (40/15) (too-many-locals)
+pipeline\spike_risk.py:138:0: R0912: Too many branches (16/12) (too-many-branches)
+pipeline\spike_risk.py:138:0: R0915: Too many statements (71/50) (too-many-statements)
+pipeline\spike_risk.py:511:0: R0913: Too many arguments (6/5) (too-many-arguments)
+pipeline\spike_risk.py:511:0: R0914: Too many local variables (20/15) (too-many-locals)
+pipeline\spike_risk.py:626:0: R0914: Too many local variables (48/15) (too-many-locals)
+pipeline\spike_risk.py:626:0: R0915: Too many statements (63/50) (too-many-statements)
+pipeline\spike_risk.py:834:0: R0913: Too many arguments (6/5) (too-many-arguments)
+pipeline\spike_risk.py:918:0: R0914: Too many local variables (17/15) (too-many-locals)
+
+------------------------------------------------------------------
+Your code has been rated at 9.87/10 (previous run: 0.00/10, +9.87)
+

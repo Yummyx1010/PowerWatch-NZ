@@ -1,0 +1,108 @@
+{
+  "capturedAt": "2026-12-19T03:19:48.966366+00:00",
+  "browser": "Microsoft Edge headless new",
+  "urlTemplate": "http://127.0.0.1:4173/?m9=<viewport>-<route>#/<route>",
+  "virtualTimeBudgetMs": 12000,
+  "interactionState": "default route state; no hover or manual filtering",
+  "dataSnapshot": "committed public/data/v1 JSON",
+  "files": [
+    {
+      "file": "1280x900-lab.png",
+      "viewport": "1280x900",
+      "route": "lab",
+      "bytes": 377298,
+      "sha256": "b88e8d31e381bfd680603c006b881467438e55f5f4a65b52710b414adabfe924"
+    },
+    {
+      "file": "1280x900-overview.png",
+      "viewport": "1280x900",
+      "route": "overview",
+      "bytes": 197669,
+      "sha256": "dfcc011a2118b739a53b92c672f84c49394b1dcbc01fe305e027b509ec66f19a"
+    },
+    {
+      "file": "1280x900-regions.png",
+      "viewport": "1280x900",
+      "route": "regions",
+      "bytes": 264110,
+      "sha256": "5e06a4386f96067134d4045fab305f4c8d0ec97f822d456c462a4e33ffa51f28"
+    },
+    {
+      "file": "1600x1200-anomalies.png",
+      "viewport": "1600x1200",
+      "route": "anomalies",
+      "bytes": 422132,
+      "sha256": "43cb880164353d369e7d90840d38973d5e4700a522a7b1775019541d4776b87e"
+    },
+    {
+      "file": "1600x1200-clusters.png",
+      "viewport": "1600x1200",
+      "route": "clusters",
+      "bytes": 349913,
+      "sha256": "f82866ce904cc0a1eb852d8a5387a7e9f26d97d0512cbe33b075fbd7aede4513"
+    },
+    {
+      "file": "1600x1200-forecast.png",
+      "viewport": "1600x1200",
+      "route": "forecast",
+      "bytes": 425264,
+      "sha256": "8527681c8cfe6b93ea2d37dacce2db1e40e307f872a0aa4800583e6df4be9451"
+    },
+    {
+      "file": "1600x1200-history.png",
+      "viewport": "1600x1200",
+      "route": "history",
+      "bytes": 374477,
+      "sha256": "d3e0200351391f341b94ee12db515d25a7f23dfc43424684ce349902bf5d2d02"
+    },
+    {
+      "file": "1600x1200-lab.png",
+      "viewport": "1600x1200",
+      "route": "lab",
+      "bytes": 575609,
+      "sha256": "2592833bb7efe23f5b9f51cb880feea588a6ef5e7509523cc98a76e099732d31"
+    },
+    {
+      "file": "1600x1200-lstm.png",
+      "viewport": "1600x1200",
+      "route": "lstm",
+      "bytes": 381108,
+      "sha256": "3dd781260641d7a248a744eec5bbb518a07f993970748bfef20623d0ac3e9a97"
+    },
+    {
+      "file": "1600x1200-method.png",
+      "viewport": "1600x1200",
+      "route": "method",
+      "bytes": 170332,
+      "sha256": "c987c5e1f82a549d569dded00c9b765cc7402c73f93efe34d6e8da093bef412f"
+    },
+    {
+      "file": "1600x1200-ml.png",
+      "viewport": "1600x1200",
+      "route": "ml",
+      "bytes": 222557,
+      "sha256": "3f231587efca57a0100f5f6e2208327cba2d172beb7b8863272b1ba22dfbebb4"
+    },
+    {
+      "file": "1600x1200-overview.png",
+      "viewport": "1600x1200",
+      "route": "overview",
+      "bytes": 236525,
+      "sha256": "42e2f220c9a4275d32f191e6bd29f5901d0bf2df0bc6ac744396b29433ca5feb"
+    },
+    {
+      "file": "1600x1200-regions.png",
+      "viewport": "1600x1200",
+      "route": "regions",
+      "bytes": 421302,
+      "sha256": "94627ef370baedb14961f9b7333d698059ca3ee6b0869d367824192e25ca15f1"
+    },
+    {
+      "file": "1600x1200-risk.png",
+      "viewport": "1600x1200",
+      "route": "risk",
+      "bytes": 336790,
+      "sha256": "fa2ce45b05729a43da8c9916868f89a3c49a49ced5f6ca96b0716ac83ac9ad6a"
+    }
+  ]
+}

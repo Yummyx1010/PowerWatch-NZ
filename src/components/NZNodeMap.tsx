@@ -26,7 +26,7 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
   const [view, setView] = useState<ViewBox>({ x: 0, y: 0, w: VIEW_W, h: VIEW_H });
   const [hovered, setHovered] = useState<string | null>(null);
 
-  const polygons = coastline?.polygons ?? [];
+  const polygons = useMemo(() => coastline?.polygons ?? [], [coastline]);
   const position = useMemo(() => {
     const points: Array<[number, number]> = [];
     polygons.forEach((polygon) => polygon.forEach(([lon, lat]) => points.push([lon, lat])));
@@ -280,7 +280,7 @@ export function NZNodeMap({ regional, coastline, nodes, selectedCodes, onToggleN
       </div>
 
       <div className="nz-map__legend" aria-label="Price colour scale">
-        <span><i style={{ background: "#6b4cf1" }} /> negative</span>
+        <span><i style={{ background: "#e15b48" }} /> negative</span>
         <span><i style={{ background: "#8ed8f8" }} /> low</span>
         <span><i style={{ background: "#c9f05a" }} /> lower mid</span>
         <span><i style={{ background: "#ffbd6b" }} /> upper mid</span>

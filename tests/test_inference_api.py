@@ -49,6 +49,26 @@ def test_predict_returns_calibrated_interval(service: ForecastInference) -> None
     assert result["artifactsVerified"] is True
 
 
+def test_predict_falls_back_to_lag_1(service: ForecastInference) -> None:
+    body = sample_body(service)
+    body["features"]["residual_anchor"] = None
+    body["features"]["lag_1"] = 50.0
+
+    result = service.predict(body)
+
+    assert result["anchor"] == 50.0
+
+
+def test_predict_does_not_fall_back_to_cross_median(service: ForecastInference) -> None:
+    body = sample_body(service)
+    body["features"]["residual_anchor"] = None
+    body["features"]["lag_1"] = None
+    body["features"]["cross_median"] = 52.0
+
+    with pytest.raises(InferenceError, match="residual_anchor or lag_1"):
+        service.predict(body)
+
+
 def test_predict_rejects_non_future_target(service: ForecastInference) -> None:
     body = sample_body(service)
     body["targetDate"] = body["featureDate"]

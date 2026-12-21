@@ -16,17 +16,13 @@ import torch
 import torch.nn as nn
 from numpy.lib.stride_tricks import sliding_window_view
 
+from .common.features import FEATURE_COLUMNS
+from .common.io import read_json, sha256_file, write_json
+from .common.metrics import round_value
+from .common.versioning import data_version, iso_now, stale_status
 from .forecast import (
     DEFAULT_SPLITS,
-    FEATURE_COLUMNS,
     WALK_FORWARD_FOLDS,
-    _data_version,
-    _iso_now,
-    _read_json,
-    _round,
-    _sha256_file,
-    _stale_status,
-    _write_json,
     apply_category_maps,
     build_feature_rows,
     load_daily_frame,
@@ -117,10 +113,10 @@ def _point_metrics(actual: np.ndarray, predicted: np.ndarray) -> dict[str, Any]:
     nonzero = np.abs(a) > 1e-6
     return {
         "count": int(mask.sum()),
-        "mae": _round(float(np.mean(errors))),
-        "rmse": _round(float(np.sqrt(np.mean((a - p) ** 2)))),
-        "mape": _round(float(np.mean(errors[nonzero] / np.abs(a[nonzero]))) if nonzero.any() else None),
-        "medianAbsoluteError": _round(float(np.median(errors))),
+        "mae": round_value(float(np.mean(errors))),
+        "rmse": round_value(float(np.sqrt(np.mean((a - p) ** 2)))),
+        "mape": round_value(float(np.mean(errors[nonzero] / np.abs(a[nonzero]))) if nonzero.any() else None),
+        "medianAbsoluteError": round_value(float(np.median(errors))),
     }
 
 
@@ -233,7 +229,7 @@ def _fit_lstm(
             scaled = model(Xva).cpu().numpy().astype(float)
         price = val_anchor + scaled * stats["targetStd"] + stats["targetMean"]
         mae = float(np.mean(np.abs(price - val_actual))) if len(price) else float("inf")
-        history.append({"epoch": epoch + 1, "loss": _round(total_loss / max(1, len(order))), "valMae": _round(mae)})
+        history.append({"epoch": epoch + 1, "loss": round_value(total_loss / max(1, len(order))), "valMae": round_value(mae)})
         if mae < best_mae - 1e-6:
             best_mae = mae
             best_state = copy.deepcopy(model.state_dict())
@@ -261,7 +257,7 @@ def _predict_lstm(
 
 
 def _predict_lightgbm(features: pd.DataFrame, model_dir: Path, anchor: np.ndarray) -> np.ndarray:
-    metadata = _read_json(Path(model_dir) / "metadata.json")
+    metadata = read_json(Path(model_dir) / "metadata.json")
     prepared = apply_category_maps(features, metadata["featureDefinitions"]["categoricalMaps"])
     booster = lgb.Booster(model_file=str(Path(model_dir) / "model_50.txt"))
     return booster.predict(prepared[FEATURE_COLUMNS]) + np.asarray(anchor, dtype=float)
@@ -272,7 +268,7 @@ def _model_parameter_count(model: nn.Module) -> int:
 
 
 def _m7a_fold_metrics(model_dir: Path) -> dict[str, dict[str, Any]]:
-    metadata = _read_json(Path(model_dir) / "metadata.json")
+    metadata = read_json(Path(model_dir) / "metadata.json")
     result: dict[str, dict[str, Any]] = {}
     for fold in metadata.get("walkForward", []):
         protocol = fold["protocol"]
@@ -335,15 +331,15 @@ def _acceptance_checks(evaluation: dict[str, Any], folds: list[dict[str, Any]]) 
         and fold["metrics"]["lstm"]["mae"] < fold["metrics"]["persistence"]["mae"]
     )
     checks = {
-        "persistenceImprovement": _round(mae_gain),
+        "persistenceImprovement": round_value(mae_gain),
         "persistenceImprovementPass": mae_gain >= ACCEPTANCE["minimumPersistenceMaeImprovement"],
-        "maeVsLightGbm": _round(mae_ratio),
+        "maeVsLightGbm": round_value(mae_ratio),
         "maeVsLightGbmPass": mae_ratio <= ACCEPTANCE["maximumMaeVsLightGbm"],
-        "rmseVsLightGbm": _round(rmse_ratio),
+        "rmseVsLightGbm": round_value(rmse_ratio),
         "rmseVsLightGbmPass": rmse_ratio <= ACCEPTANCE["maximumRmseVsLightGbm"],
         "foldsBeatingPersistence": fold_wins,
         "foldsPass": fold_wins >= ACCEPTANCE["minimumFoldsBeatingPersistence"],
-        "extremeVsLightGbm": _round(extreme_ratio),
+        "extremeVsLightGbm": round_value(extreme_ratio),
         "extremePass": values["extremeLstm"] <= values["extremePersistence"] and extreme_ratio <= ACCEPTANCE["maximumExtremeMaeVsLightGbm"],
         "foldCount": len(folds),
     }
@@ -439,21 +435,21 @@ def train_lstm_benchmark(
     checks = _acceptance_checks(evaluation, fold_results)
     retained = bool(checks["passed"])
     torch.save(model.state_dict(), model_dir / "model.pt")
-    model_hashes = {"model.pt": _sha256_file(model_dir / "model.pt")}
-    m7a_meta = _read_json(regression_dir / "metadata.json")
+    model_hashes = {"model.pt": sha256_file(model_dir / "model.pt")}
+    m7a_meta = read_json(regression_dir / "metadata.json")
     metadata: dict[str, Any] = {
         "schemaVersion": SCHEMA_VERSION,
         "modelVersion": MODEL_VERSION,
         "featureVersion": FEATURE_VERSION,
-        "createdAt": _iso_now(),
+        "createdAt": iso_now(),
         "targetMode": TARGET_MODE,
         "status": "formal_model" if retained else "deep_learning_benchmark_only",
         "seed": SEED,
         "config": cfg,
         "versions": {"python": platform.python_version(), "torch": torch.__version__, "lightgbm": lgb.__version__, "pandas": pd.__version__, "numpy": np.__version__},
         "sequenceFeatures": SEQUENCE_FEATURES,
-        "trainingSeconds": _round(time.perf_counter() - started),
-        "inferenceSeconds": _round(inference_seconds),
+        "trainingSeconds": round_value(time.perf_counter() - started),
+        "inferenceSeconds": round_value(inference_seconds),
         "parameters": _model_parameter_count(model),
         "history": history,
         "scaler": {"featureMedians": [float(value) for value in stats["featureMedians"]], "targetMean": stats["targetMean"], "targetStd": stats["targetStd"]},
@@ -469,17 +465,17 @@ def train_lstm_benchmark(
             "lightgbmModelSizeBytes": m7a_meta.get("modelSizeBytes"),
             "lightgbmBestIterations": m7a_meta.get("bestIterations"),
         },
-        "dataVersion": _data_version(manifest_path),
+        "dataVersion": data_version(manifest_path),
         "limitations": [
             "Price-only sequence model; no external demand, weather or outage data.",
             "LSTM is a residual forecaster, not an interval model.",
             "Development evaluation is used once after model selection by early stopping on validation only.",
         ],
     }
-    _write_json(model_dir / "metadata.json", metadata)
-    _write_json(model_dir / "metrics.json", {"evaluation": evaluation, "walkForward": fold_results, "acceptance": checks})
+    write_json(model_dir / "metadata.json", metadata)
+    write_json(model_dir / "metrics.json", {"evaluation": evaluation, "walkForward": fold_results, "acceptance": checks})
 
-    generated_at = _iso_now()
+    generated_at = iso_now()
     recent_dates = sorted(meta["date"].unique().tolist())[-30:]
     recent_mask = meta["date"].isin(recent_dates).to_numpy()
     recent_meta = meta.iloc[recent_mask].reset_index(drop=True)
@@ -490,7 +486,7 @@ def train_lstm_benchmark(
         "lightgbm": _predict_lightgbm(recent_features, regression_dir, recent_meta["residual_anchor"].to_numpy(dtype=float)),
         "persistence": recent_meta["baseline_persistence"].to_numpy(dtype=float),
     }
-    stale = _stale_status(metadata["dataVersion"], generated_at)
+    stale = stale_status(metadata["dataVersion"], generated_at)
     records = []
     for index, row in recent_meta.iterrows():
         observed = row["target"] if pd.notna(row["target"]) else None
@@ -499,11 +495,11 @@ def train_lstm_benchmark(
             "label": row["label"],
             "featureDate": row["date"],
             "targetDate": row["target_date"],
-            "actual": _round(float(observed)) if observed is not None else None,
-            "lstm": _round(float(recent_predictions["lstm"][index])),
-            "lightgbm": _round(float(recent_predictions["lightgbm"][index])),
-            "persistence": _round(float(recent_predictions["persistence"][index])),
-            "anchor": _round(float(row["residual_anchor"])),
+            "actual": round_value(float(observed)) if observed is not None else None,
+            "lstm": round_value(float(recent_predictions["lstm"][index])),
+            "lightgbm": round_value(float(recent_predictions["lightgbm"][index])),
+            "persistence": round_value(float(recent_predictions["persistence"][index])),
+            "anchor": round_value(float(row["residual_anchor"])),
             "recordKind": "historical_backtest" if observed is not None else "unavailable_target",
             "valueKind": "model_output",
             "illustrative": False,
@@ -527,7 +523,7 @@ def train_lstm_benchmark(
         "records": records,
         "notes": {"purpose": "Deep-learning benchmark against frozen residual LightGBM and statistical baselines."},
     }
-    _write_json(output_path, payload, compact=True)
+    write_json(output_path, payload, compact=True)
     if report_path:
         _write_report(report_path, metadata, payload)
     return {"metadata": metadata, "payload": payload}
@@ -583,7 +579,7 @@ def infer_lstm_benchmark(
     regression_model_dir: Path | None = None,
 ) -> dict[str, Any]:
     model_dir = Path(model_dir)
-    metadata = _read_json(model_dir / "metadata.json")
+    metadata = read_json(model_dir / "metadata.json")
     state = torch.load(model_dir / "model.pt", map_location="cpu", weights_only=True)
     model = _model_from_config(metadata["config"])
     model.load_state_dict(state)
@@ -610,18 +606,18 @@ def infer_lstm_benchmark(
         ),
         "persistence": recent_meta["baseline_persistence"].to_numpy(dtype=float),
     }
-    generated_at = _iso_now()
-    stale = _stale_status(metadata["dataVersion"], generated_at)
+    generated_at = iso_now()
+    stale = stale_status(metadata["dataVersion"], generated_at)
     records = []
     for index, row in recent_meta.iterrows():
         observed = row["target"] if pd.notna(row["target"]) else None
         records.append({
             "node": row["node"], "label": row["label"], "featureDate": row["date"], "targetDate": row["target_date"],
-            "actual": _round(float(observed)) if observed is not None else None,
-            "lstm": _round(float(predictions["lstm"][index])),
-            "lightgbm": _round(float(predictions["lightgbm"][index])),
-            "persistence": _round(float(predictions["persistence"][index])),
-            "anchor": _round(float(row["residual_anchor"])),
+            "actual": round_value(float(observed)) if observed is not None else None,
+            "lstm": round_value(float(predictions["lstm"][index])),
+            "lightgbm": round_value(float(predictions["lightgbm"][index])),
+            "persistence": round_value(float(predictions["persistence"][index])),
+            "anchor": round_value(float(row["residual_anchor"])),
             "recordKind": "historical_backtest" if observed is not None else "unavailable_target",
             "valueKind": "model_output", "illustrative": False,
         })
@@ -644,5 +640,5 @@ def infer_lstm_benchmark(
         "records": records,
         "notes": {"purpose": "Deep-learning benchmark against frozen residual LightGBM and statistical baselines."},
     }
-    _write_json(output_path, payload, compact=True)
+    write_json(output_path, payload, compact=True)
     return payload

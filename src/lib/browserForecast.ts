@@ -1,3 +1,6 @@
+import { createRepository } from "../data/repositories";
+import { resolveAnchor } from "../domain/forecast";
+
 export interface BrowserTreeNode {
   v?: number;
   f?: number;
@@ -33,21 +36,17 @@ export interface BrowserPrediction {
   researchOnly: true;
 }
 
-let bundlePromise: Promise<BrowserForecastBundle> | null = null;
+const forecastModelRepository = createRepository<BrowserForecastBundle>("forecastModel");
 
 export function loadBrowserForecastModel(): Promise<BrowserForecastBundle> {
-  if (!bundlePromise) {
-    bundlePromise = fetch(`${import.meta.env.BASE_URL}data/v1/forecast-model.json`)
-      .then((response) => {
-        if (!response.ok) throw new Error(`Forecast model bundle: HTTP ${response.status}`);
-        return response.json() as Promise<BrowserForecastBundle>;
-      })
-      .catch((error) => {
-        bundlePromise = null;
-        throw error;
-      });
-  }
-  return bundlePromise;
+  return forecastModelRepository.load().then((bundle) => {
+    if (!bundle) throw new Error("Forecast model bundle could not be loaded");
+    return bundle;
+  });
+}
+
+export function resetBrowserForecastModel(): void {
+  forecastModelRepository.reset();
 }
 
 function evaluateNode(node: BrowserTreeNode, row: Array<number | null>): number {
@@ -86,10 +85,7 @@ export function predictWithBundle(bundle: BrowserForecastBundle, row: Array<numb
   let upper = raw90 + bundle.calibration.upperOffset;
   upper = Math.max(lower, upper);
 
-  const anchorCandidates = [row[31], row[0], row[20]].filter(
-    (value): value is number => value !== null && Number.isFinite(value),
-  );
-  const anchor = anchorCandidates.length ? anchorCandidates[0] : 0;
+  const anchor = resolveAnchor(bundle.featureNames, row);
   const p10 = lower + anchor;
   const p50 = raw50 + anchor;
   const p90 = upper + anchor;

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-21T08:52:39Z",
+  "dataAsOf": "2026-11-23",
+  "requestedRange": {
+    "start": null,
+    "end": null
+  },
+  "sourceCount": 58,
+  "modelVersions": {
+    "forecast": "m7-lightgbm-residual-v2",
+    "forecastFeature": "m7-daymean-features-v1",
+    "risk": "m7c-elevated-risk-v1",
+    "clusters": "m7d-node-clusters-v1",
+    "lstm": "m7f-lstm-benchmark-v1"
+  },
+  "modelHashes": {
+    "artifacts/forecast/model_10.txt": {
+      "sha256": "188e66efab4d6dfd1cbea3ee2fc10387d1360818e63594b8b350dd6b3665836f",
+      "bytes": 184882
+    },
+    "artifacts/forecast/model_50.txt": {
+      "sha256": "cc0239e5b047a4906adf322404d612f349a782cebcc832cb5a02dd2a9eccaeec",
+      "bytes": 860202
+    },
+    "artifacts/forecast/model_90.txt": {
+      "sha256": "f84f285ea6096bee03f6d9b6153b3f6d4034222bd7ae5ffeb556e928d51da436",
+      "bytes": 296610
+    },
+    "artifacts/spike-risk/model_lightgbm.txt": {
+      "sha256": "d273d3c51de9d7dacf2bdf26ef641412754bacf9857da77eb2555fdd8fae595a",
+      "bytes": 815134
+    },
+    "artifacts/node-clusters/model.joblib": {
+      "sha256": "d425aecdcb3fa11093d92b69367df39545a0bfc831b387b3c439236370002870",
+      "bytes": 6730
+    },
+    "artifacts/lstm-benchmark/model.pt": {
+      "sha256": "9d66994ad2c425f837bf28a2eaa919db0cc0e3591875367448950c45e939e7aa",
+      "bytes": 32433
+    }
+  },
+  "payloadHashes": {
+    "sample-summary.json": {
+      "sha256": "4fa4800eee6b6428b38ce7d5836815c3026d748aea5931a7375337facaf44ffb",
+      "bytes": 2116
+    },
+    "v1/manifest.json": {
+      "sha256": "b369acd918910a2b2d4b0a2289c4a64d4e38bdf230f521b77ff5ac5dbfbd87ed",
+      "bytes": 460
+    },
+    "v1/coverage.json": {
+      "sha256": "01e505c5b7c1bf2dc79775cbec8cd0de1a16fc2c66a551fadb900ff8e9b86dc0",
+      "bytes": 12355
+    },
+    "v1/quality.json": {
+      "sha256": "5831bca981d1c744102ffc9380260e97923b64fb83e9d7e68023c055f3e29eed",
+      "bytes": 846
+    },
+    "v1/price-summary.json": {
+      "sha256": "958bc1cc30f57273056060c5bd59ae395f63b0e0b2f7e2dd958bce9a8cfd61eb",
+      "bytes": 13793
+    },
+    "v1/overview.json": {
+      "sha256": "0fedc7997e5b96e932a7a03c2ccff1ce0a1db522e51a8d91e46ca59e4b6f2194",
+      "bytes": 1148481
+    },
+    "v1/regional.json": {
+      "sha256": "612091e846e8e865a4d27f7b5eb364748a006d1b4dbed40577fb7eda8d27e0d1",
+      "bytes": 1851604
+    },
+    "v1/anomalies.json": {
+      "sha256": "4717ea73e96213e2fa9cc96c7a2c49751dab455897b3d055702ba959b6a42cb7",
+      "bytes": 1124510
+    },
+    "v1/history.json": {
+      "sha256": "4b6ced469c9e531a901ed51f006e8fea8b69ba1fb5f82d832917ee09c6f3c686",
+      "bytes": 1442285
+    },
+    "v1/forecasts.json": {
+      "sha256": "209041c77256e485d668a690736db403eacb8923db51ca317c0b435888f04da0",
+      "bytes": 3402887
+    },
+    "v1/forecast-model.json": {
+      "sha256": "b1b01dfb80c238c2dbda608f9b1576fa74a5fde0c8167ccb4b16c7ae8d42e050",
+      "bytes": 1146908
+    },
+    "v1/spike-risk.json": {
+      "sha256": "3d8d9331b2084ee7f5f43b5ee90a3aa01472cc8d9e57489b1a81ef20a0a79397",
+      "bytes": 2788636
+    },
+    "v1/node-clusters.json": {
+      "sha256": "633615c0f7760776feb5251fbc643584d3be6aaa6aa9db2e4ce9c41cd985bca8",
+      "bytes": 38045
+    },
+    "v1/lstm-benchmark.json": {
+      "sha256": "6663064991701be209545986aacdc5e4dabac69fea26841a8769fda020bfa60b",
+      "bytes": 1911515
+    }
+  },
+  "researchOnly": {
+    "risk": true,
+    "clusters": true,
+    "lstm": true
+  }
+}

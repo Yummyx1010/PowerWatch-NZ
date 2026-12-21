@@ -1,0 +1,187 @@
+name: Data Refresh
+
+on:
+  schedule:
+    - cron: '15 2 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Force reprocessing of discovered sources
+        type: boolean
+        required: false
+        default: false
+      start:
+        description: Optional start date override (YYYY-MM-DD)
+        type: string
+        required: false
+      end:
+        description: Optional end date override (YYYY-MM-DD)
+        type: string
+        required: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: data-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          echo "::group::Install dependencies"
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          echo "::endgroup::"
+
+      - name: Stage current valid artifacts
+        id: stage
+        shell: bash
+        run: |
+          echo "::group::Stage current artifacts"
+          STAGE="${RUNNER_TEMP}/powerwatch-publish"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/public/v1" "$STAGE/raw" "$STAGE/processed" "$STAGE/data"
+          cp -a public/data/. "$STAGE/public/"
+          cp data/manifest.json "$STAGE/data/manifest.json"
+          cp data/quality-report.json "$STAGE/data/quality-report.json"
+          cp data/quality-by-source.json "$STAGE/data/quality-by-source.json"
+          echo "stage=$STAGE" >> "$GITHUB_OUTPUT"
+          echo "Staged current artifacts in $STAGE"
+          echo "::endgroup::"
+
+      - name: Sync and build market data
+        shell: bash
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+          INPUT_START: ${{ inputs.start }}
+          INPUT_END: ${{ inputs.end }}
+          INPUT_FORCE: ${{ inputs.force }}
+        run: |
+          echo "::group::Sync and build"
+          args=()
+          if [ -n "$INPUT_START" ]; then args+=(--start "$INPUT_START"); fi
+          if [ -n "$INPUT_END" ]; then args+=(--end "$INPUT_END"); fi
+          if [ "$INPUT_FORCE" = "true" ]; then args+=(--force); fi
+          python -m pipeline.cli sync \
+            --manifest "$STAGE/data/manifest.json" \
+            --raw-dir "$STAGE/raw" "${args[@]}"
+          build_args=()
+          if [ "$INPUT_FORCE" = "true" ]; then build_args+=(--force); fi
+          python -m pipeline.cli build \
+            --manifest "$STAGE/data/manifest.json" \
+            --raw-dir "$STAGE/raw" \
+            --processed-dir "$STAGE/processed" \
+            --public-dir "$STAGE/public/v1" \
+            --quality "$STAGE/data/quality-report.json" \
+            --sources-quality "$STAGE/data/quality-by-source.json" \
+            "${build_args[@]}"
+          echo "::endgroup::"
+
+      - name: Regenerate inference artifacts from frozen models
+        shell: bash
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+        run: |
+          echo "::group::Frozen-model inference"
+          python -m pipeline.cli forecast infer \
+            --processed-dir "$STAGE/processed" \
+            --output "$STAGE/public/v1/forecasts.json"
+          python -m pipeline.cli risk infer \
+            --processed-dir "$STAGE/processed" \
+            --output "$STAGE/public/v1/spike-risk.json"
+          python -m pipeline.cli cluster assign \
+            --processed-dir "$STAGE/processed" \
+            --output "$STAGE/public/v1/node-clusters.json"
+          python -m pipeline.cli lstm infer \
+            --processed-dir "$STAGE/processed" \
+            --output "$STAGE/public/v1/lstm-benchmark.json"
+          python -c "from pathlib import Path; from pipeline.browser_model import export_browser_model; export_browser_model(Path('$STAGE/public/v1/forecast-model.json'))"
+          echo "::endgroup::"
+
+      - name: Write deployment metadata
+        shell: bash
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+        run: |
+          echo "::group::Deployment metadata"
+          python tools/write_deployment_metadata.py \
+            --public-dir "$STAGE/public" \
+            --model-dir artifacts \
+            --out "$STAGE/public/v1/deployment-metadata.json"
+          echo "::endgroup::"
+
+      - name: Validate staged artifacts before publication
+        shell: bash
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+        run: |
+          echo "::group::Validate staged artifacts"
+          python tools/validate_payloads.py --public-dir "$STAGE/public"
+          python -c "import json,pathlib,sys; p=pathlib.Path('$STAGE/public/v1/deployment-metadata.json'); d=json.load(open(p,encoding='utf-8')); print(f\"generatedAt={d['generatedAt']} dataAsOf={d['dataAsOf']}\"); print(f\"modelCount={len(d['modelVersions'])} hashCount={len(d['modelHashes'])}\")"
+          echo "::endgroup::"
+
+      - name: Atomically publish validated artifacts
+        id: publish
+        shell: bash
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+        run: |
+          echo "::group::Atomic publish"
+          rm -rf public/data.next public/data.prev
+          cp -a "$STAGE/public" public/data.next
+          mv public/data public/data.prev
+          mv public/data.next public/data
+          rm -rf public/data.prev
+          cp "$STAGE/data/manifest.json" data/manifest.json
+          cp "$STAGE/data/quality-report.json" data/quality-report.json
+          cp "$STAGE/data/quality-by-source.json" data/quality-by-source.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data data/manifest.json data/quality-report.json data/quality-by-source.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No data changes to commit"
+          else
+            git commit -m "chore(data): refresh static artifacts [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "::endgroup::"
+
+      - name: Write refresh summary
+        shell: bash
+        env:
+          STAGE: ${{ steps.stage.outputs.stage }}
+        run: |
+          {
+            echo "## Data refresh summary"
+            echo
+            echo "- Data cutoff: $(python -c "import json;print(json.load(open('public/data/v1/manifest.json'))['dataVersion'])")"
+            echo "- Generated at: $(python -c "import json;print(json.load(open('public/data/v1/deployment-metadata.json'))['generatedAt'])")"
+            echo "- Committed changes: ${{ steps.publish.outputs.changed }}"
+            echo
+            echo "### Published files"
+            find public/data -type f -printf '%s %p\n' | sort -k2 | while read -r size path; do echo "- $path ($size bytes)"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Trigger deployment after successful refresh
+        if: steps.publish.outputs.changed == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml --ref main

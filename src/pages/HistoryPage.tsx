@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { usePowerWatchData } from "../components/DataProvider";
 import { StatePanel } from "../components/ui";
+import { useAsyncResource } from "../app/useAsyncResource";
 import { DonutChart, Sparkline } from "../components/DataViz";
 import { formatCount, formatMonth, formatNzd, formatNzdPerMwh, formatShortDate } from "../lib/format";
 import {
@@ -15,7 +16,6 @@ import {
   seasonKey,
   stdDev,
   weekKey,
-  type HistoryV1,
 } from "../lib/history";
 import type { RouteId } from "../lib/router";
 
@@ -443,8 +443,7 @@ function PeriodHeatmap({
 export function HistoryPage({ navigate }: { navigate: (route: RouteId) => void }) {
   const { data, loading, freshness, reload } = usePowerWatchData();
   const regional = data.regional;
-  const [history, setHistory] = useState<HistoryV1 | null>(null);
-  const [historyError, setHistoryError] = useState(false);
+  const { data: history, error: historyError, retry: retryHistory } = useAsyncResource(loadHistoryData, [], resetHistoryData);
   const [start, setStart] = useState("");
   const [end, setEnd] = useState("");
   const [selectedNodes, setSelectedNodes] = useState<string[]>([]);
@@ -456,16 +455,6 @@ export function HistoryPage({ navigate }: { navigate: (route: RouteId) => void }
   const [calendarHover, setCalendarHover] = useState("");
   const [periodHover, setPeriodHover] = useState("");
   const [activeGapKey, setActiveGapKey] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    loadHistoryData().then((payload) => {
-      if (!active) return;
-      setHistory(payload);
-      setHistoryError(!payload);
-    });
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     if (!regional || start) return;
@@ -793,7 +782,7 @@ export function HistoryPage({ navigate }: { navigate: (route: RouteId) => void }
             tone="stale"
             title="Period analytics unavailable"
             message="history.json could not be loaded; daily series, heatmaps and exports still work."
-            action={<button className="button button--ghost" type="button" onClick={() => { resetHistoryData(); window.location.reload(); }}>Retry</button>}
+            action={<button className="button button--ghost" type="button" onClick={retryHistory}>Retry</button>}
           />
         ) : null}
 
@@ -885,7 +874,7 @@ export function HistoryPage({ navigate }: { navigate: (route: RouteId) => void }
           </div>
           <div className="viz-tile viz-tile--purple">
             <div><span>Cross-node dispersion</span><strong>{formatNzdPerMwh(history?.marketByDate.at(-1)?.[7] ?? null)}</strong><small>market-wide daily σ</small></div>
-            <Sparkline values={(history?.marketByDate ?? []).slice(-90).map((row) => row[7] ?? null)} color="#6b4cf1" width={210} height={46} label="Cross-node standard deviation recent trend" />
+            <Sparkline values={(history?.marketByDate ?? []).slice(-90).map((row) => row[7] ?? null)} color="#d97706" width={210} height={46} label="Cross-node standard deviation recent trend" />
           </div>
           <div className="viz-tile viz-tile--green">
             <div><span>Data coverage</span><strong>{formatCount(coverage.finalDays + coverage.interimDays + coverage.gapDays)}</strong><small>days in requested window</small></div>

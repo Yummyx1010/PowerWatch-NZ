@@ -594,7 +594,7 @@ describe("PowerWatch frontend foundation", () => {
     expect(document.querySelectorAll(".metric-strip__item").length).toBe(6);
   });
 
-  it("supports price explorer range and all-node selection", async () => {
+  it("supports overview range and all-node selection", async () => {
     render(<App />);
     await screen.findByText("Price comparison");
 

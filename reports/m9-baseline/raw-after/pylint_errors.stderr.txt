@@ -1,0 +1,224 @@
+Exception on node <Call l.100 at 0x1d276438a10> in file 'D:\prog\github-files\PowerWatch\pipeline\anomalies.py'
+Traceback (most recent call last):
+  File "D:\anaconda\Lib\site-packages\pylint\utils\ast_walker.py", line 91, in walk
+    callback(astroid)
+  File "D:\anaconda\Lib\site-packages\pylint\checkers\base\basic_error_checker.py", line 431, in visit_call
+    self._check_inferred_class_is_abstract(inferred, node)
+  File "D:\anaconda\Lib\site-packages\pylint\checkers\base\basic_error_checker.py", line 448, in _check_inferred_class_is_abstract
+    abstract_methods = _has_abstract_methods(inferred)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\pylint\checkers\base\basic_error_checker.py", line 78, in _has_abstract_methods
+    return len(utils.unimplemented_abstract_methods(node)) > 0
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\pylint\checkers\utils.py", line 963, in unimplemented_abstract_methods
+    mro = reversed(node.mro())
+                   ^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 3043, in mro
+    return self._compute_mro(context=context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 3012, in _compute_mro
+    inferred_bases = list(self._inferred_bases(context=context))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 2995, in _inferred_bases
+    baseobj = next(
+              ^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 2995, in <genexpr>
+    baseobj = next(
+                  ^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\bases.py", line 176, in _infer_stmts
+    for inf in stmt.infer(context=context):  # type: ignore[union-attr]
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 334, in infer_import_from
+    module = self.do_import_module()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\_base_nodes.py", line 146, in do_import_module
+    return mymodule.import_module(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 527, in import_module
+    return AstroidManager().ast_from_module_name(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\manager.py", line 232, in ast_from_module_name
+    return self.ast_from_file(found_spec.location, modname, fallback=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\manager.py", line 124, in ast_from_file
+    return AstroidBuilder(self).file_build(filepath, modname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 145, in file_build
+    return self._post_build(module, builder, encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 169, in _post_build
+    self.delayed_assattr(delayed)
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 240, in delayed_assattr
+    for inferred in node.expr.infer():
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 171, in infer
+    yield from self._infer(context=context, **kwargs)
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\bases.py", line 176, in _infer_stmts
+    for inf in stmt.infer(context=context):  # type: ignore[union-attr]
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 1152, in infer_assign
+    stmts = list(self.assigned_stmts(context=context))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\protocols.py", line 406, in _arguments_infer_argname
+    is_metaclass = isinstance(cls, nodes.ClassDef) and cls.type == "metaclass"
+                                                       ^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 1851, in _class_type
+    if _is_metaclass(klass):
+       ^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 1820, in _is_metaclass
+    for baseobj in base.infer():
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 171, in infer
+    yield from self._infer(context=context, **kwargs)
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 358, in infer_attribute
+    for owner in self.expr.infer(context):
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\bases.py", line 176, in _infer_stmts
+    for inf in stmt.infer(context=context):  # type: ignore[union-attr]
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 341, in infer_import_from
+    stmts = module.getattr(name, ignore_locals=module is self.root())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 412, in getattr
+    result = [self.import_module(name, relative_only=True)]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 527, in import_module
+    return AstroidManager().ast_from_module_name(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\manager.py", line 232, in ast_from_module_name
+    return self.ast_from_file(found_spec.location, modname, fallback=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\manager.py", line 124, in ast_from_file
+    return AstroidBuilder(self).file_build(filepath, modname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 145, in file_build
+    return self._post_build(module, builder, encoding)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 169, in _post_build
+    self.delayed_assattr(delayed)
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 240, in delayed_assattr
+    for inferred in node.expr.infer():
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 171, in infer
+    yield from self._infer(context=context, **kwargs)
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 358, in infer_attribute
+    for owner in self.expr.infer(context):
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\bases.py", line 176, in _infer_stmts
+    for inf in stmt.infer(context=context):  # type: ignore[union-attr]
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 1152, in infer_assign
+    stmts = list(self.assigned_stmts(context=context))
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\protocols.py", line 398, in _arguments_infer_argname
+    functype = self.parent.type
+               ^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\functools.py", line 993, in __get__
+    val = self.func(instance)
+          ^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 1510, in type
+    for inferred in node.infer():
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 171, in infer
+    yield from self._infer(context=context, **kwargs)
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+  File "D:\anaconda\Lib\site-packages\astroid\bases.py", line 176, in _infer_stmts
+    for inf in stmt.infer(context=context):  # type: ignore[union-attr]
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\node_ng.py", line 184, in infer
+    for i, result in enumerate(self._infer(context=context, **kwargs)):
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 142, in raise_if_nothing_inferred
+    yield next(generator)
+          ^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\decorators.py", line 111, in wrapped
+    for res in _func(node, context, **kwargs):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\inference.py", line 334, in infer_import_from
+    module = self.do_import_module()
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\_base_nodes.py", line 146, in do_import_module
+    return mymodule.import_module(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\nodes\scoped_nodes\scoped_nodes.py", line 527, in import_module
+    return AstroidManager().ast_from_module_name(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\manager.py", line 232, in ast_from_module_name
+    return self.ast_from_file(found_spec.location, modname, fallback=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\manager.py", line 124, in ast_from_file
+    return AstroidBuilder(self).file_build(filepath, modname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 144, in file_build
+    module, builder = self._data_build(data, modname, path)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\builder.py", line 204, in _data_build
+    module = builder.visit_module(node, modname, node_file, package)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\rebuilder.py", line 254, in visit_module
+    [self.visit(child, newnode) for child in node.body],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\anaconda\Lib\site-packages\astroid\rebuilder.py", line 603, in visit
+    visit_method = getattr(self, visit_name)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'TreeRebuilder' object has no attribute 'visit_typealias'

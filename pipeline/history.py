@@ -8,11 +8,11 @@ from pathlib import Path
 
 import requests
 
+from .common.paths import DEFAULT_MANIFEST
 from .download import DownloadResult, fetch_file
 from .sources import SourceSpec, coverage_gaps, discover_sources
 
 MANIFEST_VERSION = "1.0"
-DEFAULT_MANIFEST = Path("data/manifest.json")
 
 
 def _write_json(path: Path, payload: dict[str, object]) -> None:

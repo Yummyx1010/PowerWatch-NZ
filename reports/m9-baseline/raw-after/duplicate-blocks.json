@@ -1,0 +1,358 @@
+{
+  "method": "exact stripped 8-line blocks across .py/.ts/.tsx source files",
+  "duplicate_block_count": 59,
+  "top_duplicates": [
+    {
+      "line_count": 8,
+      "locations": [
+        "tests/test_lstm_benchmark.py:33",
+        "tests/test_node_clusters.py:38",
+        "tests/test_spike_risk.py:28"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "tests/test_lstm_benchmark.py:34",
+        "tests/test_node_clusters.py:39",
+        "tests/test_spike_risk.py:29"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/forecast/charts.tsx:158",
+        "src/pages/HistoryPage.tsx:240"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/forecast/charts.tsx:159",
+        "src/pages/HistoryPage.tsx:241"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/forecast/charts.tsx:160",
+        "src/pages/HistoryPage.tsx:242"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/forecast/charts.tsx:161",
+        "src/pages/HistoryPage.tsx:243"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/forecast/charts.tsx:162",
+        "src/pages/HistoryPage.tsx:244"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/forecast/charts.tsx:163",
+        "src/pages/HistoryPage.tsx:245"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:26",
+        "src/components/SpreadExplorer.tsx:23"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:27",
+        "src/components/SpreadExplorer.tsx:24"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:28",
+        "src/components/SpreadExplorer.tsx:25"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:29",
+        "src/components/SpreadExplorer.tsx:26"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:30",
+        "src/components/SpreadExplorer.tsx:27"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:31",
+        "src/components/SpreadExplorer.tsx:28"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:177",
+        "src/components/SpreadExplorer.tsx:117"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:178",
+        "src/components/SpreadExplorer.tsx:118"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:179",
+        "src/components/SpreadExplorer.tsx:119"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/components/RegionalCompare.tsx:180",
+        "src/components/SpreadExplorer.tsx:120"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/ForecastPage.tsx:43",
+        "src/pages/HistoryPage.tsx:107"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/ForecastPage.tsx:44",
+        "src/pages/HistoryPage.tsx:108"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/ForecastPage.tsx:45",
+        "src/pages/HistoryPage.tsx:109"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/ForecastPage.tsx:46",
+        "src/pages/HistoryPage.tsx:110"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/ForecastPage.tsx:47",
+        "src/pages/HistoryPage.tsx:111"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/ForecastPage.tsx:48",
+        "src/pages/HistoryPage.tsx:112"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:17",
+        "src/pages/RiskPage.tsx:31"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:18",
+        "src/pages/RiskPage.tsx:32"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:19",
+        "src/pages/RiskPage.tsx:33"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:20",
+        "src/pages/RiskPage.tsx:34"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:21",
+        "src/pages/RiskPage.tsx:35"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:22",
+        "src/pages/RiskPage.tsx:36"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:23",
+        "src/pages/RiskPage.tsx:37"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:24",
+        "src/pages/RiskPage.tsx:38"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:25",
+        "src/pages/RiskPage.tsx:39"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:26",
+        "src/pages/RiskPage.tsx:40"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:27",
+        "src/pages/RiskPage.tsx:41"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:28",
+        "src/pages/RiskPage.tsx:42"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:29",
+        "src/pages/RiskPage.tsx:43"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/LstmPage.tsx:100",
+        "src/pages/RiskPage.tsx:115"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:16",
+        "src/pages/RegionsPage.tsx:11"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:32",
+        "src/pages/RegionsPage.tsx:32"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:33",
+        "src/pages/RegionsPage.tsx:33"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:34",
+        "src/pages/RegionsPage.tsx:34"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:35",
+        "src/pages/RegionsPage.tsx:35"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:36",
+        "src/pages/RegionsPage.tsx:36"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:37",
+        "src/pages/RegionsPage.tsx:37"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:38",
+        "src/pages/RegionsPage.tsx:38"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "src/pages/OverviewPage.tsx:39",
+        "src/pages/RegionsPage.tsx:39"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "pipeline/anomalies.py:46",
+        "pipeline/forecast.py:153"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "tests/test_anomalies.py:59",
+        "tests/test_regional.py:26"
+      ]
+    },
+    {
+      "line_count": 8,
+      "locations": [
+        "tests/test_anomalies.py:60",
+        "tests/test_regional.py:27"
+      ]
+    }
+  ]
+}

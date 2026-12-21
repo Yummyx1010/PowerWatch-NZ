@@ -1,0 +1,56 @@
+[
+  {
+    "name": "pytest",
+    "command": "python -m pytest -q",
+    "cwd": "D:\\prog\\github-files\\PowerWatch",
+    "returncode": 0,
+    "duration_seconds": 10.13,
+    "stdout": "reports/m9-baseline/raw/pytest.stdout.txt",
+    "stderr": "reports/m9-baseline/raw/pytest.stderr.txt"
+  },
+  {
+    "name": "npm_test",
+    "command": "npm.cmd test",
+    "cwd": "D:\\prog\\github-files\\PowerWatch",
+    "returncode": 0,
+    "duration_seconds": 3.304,
+    "stdout": "reports/m9-baseline/raw/npm_test.stdout.txt",
+    "stderr": "reports/m9-baseline/raw/npm_test.stderr.txt"
+  },
+  {
+    "name": "npm_typecheck",
+    "command": "npm.cmd run typecheck",
+    "cwd": "D:\\prog\\github-files\\PowerWatch",
+    "returncode": 0,
+    "duration_seconds": 4.604,
+    "stdout": "reports/m9-baseline/raw/npm_typecheck.stdout.txt",
+    "stderr": "reports/m9-baseline/raw/npm_typecheck.stderr.txt"
+  },
+  {
+    "name": "npm_build",
+    "command": "npm.cmd run build",
+    "cwd": "D:\\prog\\github-files\\PowerWatch",
+    "returncode": 0,
+    "duration_seconds": 5.623,
+    "stdout": "reports/m9-baseline/raw/npm_build.stdout.txt",
+    "stderr": "reports/m9-baseline/raw/npm_build.stderr.txt"
+  },
+  {
+    "name": "pylint_errors",
+    "command": "python -m pylint pipeline --disable=all --enable=E,F --output-format=text",
+    "cwd": "D:\\prog\\github-files\\PowerWatch",
+    "returncode": 1,
+    "duration_seconds": 11.581,
+    "stdout": "reports/m9-baseline/raw/pylint_errors.stdout.txt",
+    "stderr": "reports/m9-baseline/raw/pylint_errors.stderr.txt"
+  },
+  {
+    "name": "pylint_complexity",
+    "command": "python -m pylint pipeline --disable=all --enable=R0902,R0913,R0914,R0915,R0912 --output-format=text",
+    "cwd": "D:\\prog\\github-files\\PowerWatch",
+    "returncode": 8,
+    "duration_seconds": 3.152,
+    "stdout": "reports/m9-baseline/raw/pylint_complexity.stdout.txt",
+    "stderr": "reports/m9-baseline/raw/pylint_complexity.stderr.txt"
+  }
+]

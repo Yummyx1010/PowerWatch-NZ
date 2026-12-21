@@ -1,23 +1,14 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { StatePanel, StatusBadge } from "../components/ui";
 import { RadialGauge } from "../components/DataViz";
+import { loadModelRegistry } from "../app/modelRegistry";
+import { useAsyncResource } from "../app/useAsyncResource";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
-import { loadForecastData, type ForecastPayload } from "../lib/forecast";
-import { loadRiskData, type RiskPayload } from "../lib/risk";
-import { loadClusterData, type ClusterPayload } from "../lib/clusters";
-import { loadLstmData, type LstmPayload } from "../lib/lstm";
 import type { RouteId } from "../lib/router";
 
 interface MlOverviewPageProps {
   navigate: (route: RouteId) => void;
-}
-
-interface Registry {
-  forecast: ForecastPayload | null;
-  risk: RiskPayload | null;
-  clusters: ClusterPayload | null;
-  lstm: LstmPayload | null;
 }
 
 const STATUS = {
@@ -83,29 +74,19 @@ function RegistryRow({ label, value, note }: { label: string; value: ReactNode; 
 }
 
 export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
-  const [registry, setRegistry] = useState<Registry | null>(null);
   const [statusFilter, setStatusFilter] = useState<"all" | "operational" | "research" | "descriptive" | "benchmark">("all");
+  const { data: registry, loading, retry } = useAsyncResource(loadModelRegistry);
+  const available = registry?.available ?? 0;
 
-  useEffect(() => {
-    let active = true;
-    Promise.all([
-      loadForecastData().catch(() => null),
-      loadRiskData().catch(() => null),
-      loadClusterData().catch(() => null),
-      loadLstmData().catch(() => null),
-    ]).then(([forecast, risk, clusters, lstm]) => {
-      if (active) setRegistry({ forecast, risk, clusters, lstm });
-    });
-    return () => { active = false; };
-  }, []);
-
-  const available = useMemo(() => {
-    if (!registry) return 0;
-    return Object.values(registry).filter(Boolean).length;
-  }, [registry]);
-
-  if (!registry) {
-    return <StatePanel tone="loading" title="Reading the model registry" message="Loading forecast, risk, clustering and benchmark artifacts…" />;
+  if (loading || !registry) {
+    return (
+      <StatePanel
+        tone="loading"
+        title="Reading the model registry"
+        message="Loading forecast, risk, clustering and benchmark artifacts…"
+        action={<button className="button button--ghost" type="button" onClick={retry}>Retry</button>}
+      />
+    );
   }
 
   const { forecast, risk, clusters, lstm } = registry;
@@ -173,8 +154,8 @@ export function MlOverviewPage({ navigate }: MlOverviewPageProps) {
             limitation="A forecast distribution, not an alert, risk score or trading instruction."
             route="forecast"
             navigate={navigate}
-            accent="#6b4cf1"
-            progress={{ value: forecast?.predictionInterval.empiricalCoverage ?? 0, target: forecast?.predictionInterval.nominalCoverage ?? undefined, label: "Interval coverage", color: "#6b4cf1" }}
+            accent="#1f6b45"
+            progress={{ value: forecast?.predictionInterval.empiricalCoverage ?? 0, target: forecast?.predictionInterval.nominalCoverage ?? undefined, label: "Interval coverage", color: "#1f6b45" }}
           />
           <ModelCard
             index="02"

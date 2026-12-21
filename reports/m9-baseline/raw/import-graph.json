@@ -1,0 +1,548 @@
+{
+  "python_edges": [
+    {
+      "from": "pipeline/browser_model.py",
+      "to": "pipeline/forecast.py"
+    },
+    {
+      "from": "pipeline/inference_api.py",
+      "to": "pipeline/forecast.py"
+    }
+  ],
+  "typescript_edges": [
+    {
+      "from": "src/App.tsx",
+      "to": "src/components/AppSidebar.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/components/DashboardTopbar.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/components/SiteFooter.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/AnomaliesPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/ClustersPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/ForecastPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/HistoryPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/LabPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/LstmPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/MethodPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/MlOverviewPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/OverviewPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/RegionsPage.tsx"
+    },
+    {
+      "from": "src/App.tsx",
+      "to": "src/pages/RiskPage.tsx"
+    },
+    {
+      "from": "src/components/AnomalyPriceContext.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/AnomalyPriceContext.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/AnomalyPriceContext.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/components/AnomalyTimeline.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/AnomalyTimeline.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/components/AnomalyTimeline.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/AppSidebar.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/AppSidebar.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/components/AppSidebar.tsx",
+      "to": "src/components/Icon.tsx"
+    },
+    {
+      "from": "src/components/AppSidebar.tsx",
+      "to": "src/components/LogoMark.tsx"
+    },
+    {
+      "from": "src/components/DashboardTopbar.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/DashboardTopbar.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/components/DashboardTopbar.tsx",
+      "to": "src/components/Icon.tsx"
+    },
+    {
+      "from": "src/components/DataProvider.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/forecast/charts.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/forecast/charts.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/components/forecast/charts.tsx",
+      "to": "src/components/forecast/featureInfo.ts"
+    },
+    {
+      "from": "src/components/NodeRanking.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/NodeRanking.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/NodeRanking.tsx",
+      "to": "src/components/FloatingTooltip.tsx"
+    },
+    {
+      "from": "src/components/NodeRanking.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/components/NodeTable.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/NodeTable.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/NodeTable.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/components/NZNodeMap.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/NZNodeMap.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/components/NZNodeMap.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/PriceDistribution.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/PriceDistribution.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/PriceDistribution.tsx",
+      "to": "src/components/FloatingTooltip.tsx"
+    },
+    {
+      "from": "src/components/PriceExplorer.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/PriceExplorer.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/RegionalCompare.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/RegionalCompare.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/components/RegionalCompare.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/SiteFooter.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/components/SiteFooter.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/SpreadExplorer.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/components/SpreadExplorer.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/components/SpreadExplorer.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/components/Workspace.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/lib/data.ts",
+      "to": "src/lib/sample.ts"
+    },
+    {
+      "from": "src/main.tsx",
+      "to": "src/App.tsx"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/components/AnomalyPriceContext.tsx"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/components/AnomalyTimeline.tsx"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/pages/AnomaliesPage.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/pages/ClustersPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/ClustersPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/ClustersPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/ClustersPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/ClustersPage.tsx",
+      "to": "src/lib/clusters.ts"
+    },
+    {
+      "from": "src/pages/ForecastPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/ForecastPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/ForecastPage.tsx",
+      "to": "src/components/forecast/charts.tsx"
+    },
+    {
+      "from": "src/pages/ForecastPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/ForecastPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/HistoryPage.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/pages/HistoryPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/HistoryPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/HistoryPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/HistoryPage.tsx",
+      "to": "src/lib/history.ts"
+    },
+    {
+      "from": "src/pages/HistoryPage.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/pages/LabPage.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/pages/LabPage.tsx",
+      "to": "src/lib/forecastFeatures.ts"
+    },
+    {
+      "from": "src/pages/LabPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/LabPage.tsx",
+      "to": "src/lib/browserForecast.ts"
+    },
+    {
+      "from": "src/pages/LabPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/LstmPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/LstmPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/LstmPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/LstmPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/LstmPage.tsx",
+      "to": "src/lib/lstm.ts"
+    },
+    {
+      "from": "src/pages/MethodPage.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/pages/MethodPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/MethodPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/risk.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/clusters.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/lstm.ts"
+    },
+    {
+      "from": "src/pages/MlOverviewPage.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/NZNodeMap.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/NodeTable.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/PriceDistribution.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/NodeRanking.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/RegionalCompare.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/Workspace.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/lib/nodeColors.ts"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/lib/data.ts"
+    },
+    {
+      "from": "src/pages/OverviewPage.tsx",
+      "to": "src/lib/router.ts"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/NZNodeMap.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/NodeTable.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/RegionalCompare.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/SpreadExplorer.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/DataProvider.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/Workspace.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/RegionsPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/RiskPage.tsx",
+      "to": "src/components/ui.tsx"
+    },
+    {
+      "from": "src/pages/RiskPage.tsx",
+      "to": "src/components/DataViz.tsx"
+    },
+    {
+      "from": "src/pages/RiskPage.tsx",
+      "to": "src/lib/format.ts"
+    },
+    {
+      "from": "src/pages/RiskPage.tsx",
+      "to": "src/lib/forecast.ts"
+    },
+    {
+      "from": "src/pages/RiskPage.tsx",
+      "to": "src/lib/risk.ts"
+    }
+  ],
+  "python_cycles": [],
+  "typescript_cycles": []
+}

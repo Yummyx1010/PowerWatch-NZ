@@ -1,3 +1,5 @@
+import { lstmRepository } from "../data/repositories";
+
 export interface LstmMetrics {
   count: number;
   mae: number | null;
@@ -56,17 +58,10 @@ export interface LstmPayload {
   notes: Record<string, string>;
 }
 
-let lstmPromise: Promise<LstmPayload | null> | null = null;
-
 export function loadLstmData(): Promise<LstmPayload | null> {
-  if (!lstmPromise) {
-    lstmPromise = fetch(`${import.meta.env.BASE_URL}data/v1/lstm-benchmark.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<LstmPayload>) : null))
-      .catch(() => null);
-  }
-  return lstmPromise;
+  return lstmRepository.load();
 }
 
 export function resetLstmData(): void {
-  lstmPromise = null;
+  lstmRepository.reset();
 }

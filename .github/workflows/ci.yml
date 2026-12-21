@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[skip ci]')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: |
+          echo "::group::Install dependencies"
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          npm ci
+          echo "::endgroup::"
+
+      - name: Python syntax and tests
+        run: |
+          echo "::group::Python validation"
+          python -m compileall -q pipeline tools
+          python -m pytest -q
+          echo "::endgroup::"
+
+      - name: Frontend tests, lint and typecheck
+        run: |
+          echo "::group::Frontend validation"
+          npm test
+          npm run lint
+          npm run typecheck
+          echo "::endgroup::"
+
+      - name: Validate data contracts and artifact metadata
+        run: |
+          echo "::group::Data contract validation"
+          python tools/validate_payloads.py --public-dir public/data
+          python -m pipeline.cli status
+          echo "::endgroup::"
+
+      - name: Production build and smoke test
+        run: |
+          echo "::group::Production build"
+          npm run build
+          python tools/smoke_test_build.py --dist-dir dist
+          echo "::endgroup::"
+
+      - name: CI complete
+        run: echo "CI passed — no data download, no retraining, no production artifact changes."

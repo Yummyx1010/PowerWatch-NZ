@@ -8,7 +8,7 @@ export interface DonutSegment {
 
 export function Sparkline({
   values,
-  color = "#6b4cf1",
+  color = "#1f6b45",
   width = 120,
   height = 34,
   label = "Trend",
@@ -134,7 +134,7 @@ export function RadialGauge({
   value,
   label,
   target,
-  color = "#6b4cf1",
+  color = "#1f6b45",
   size = 112,
 }: {
   value: number;
@@ -276,7 +276,7 @@ export function MiniHeatmap({ rows, columns, label = "Heatmap" }: { rows: HeatRo
   const colorFor = (value: number | null) => {
     if (value === null || !Number.isFinite(value)) return "#f1f3f5";
     const ratio = (value - min) / Math.max(1e-6, max - min);
-    return `rgba(107, 76, 241, ${0.14 + ratio * 0.78})`;
+    return `rgba(225, 29, 72, ${0.14 + ratio * 0.78})`;
   };
   return (
     <div className="mini-heatmap" role="img" aria-label={label}>

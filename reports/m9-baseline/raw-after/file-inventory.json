@@ -1,0 +1,2007 @@
+{
+  "totals": {
+    "src": {
+      "files": 67,
+      "lines": 16069,
+      "bytes": 611637
+    },
+    "pipeline": {
+      "files": 31,
+      "lines": 7074,
+      "bytes": 283240
+    },
+    "tests": {
+      "files": 24,
+      "lines": 2328,
+      "bytes": 94289
+    },
+    "public": {
+      "files": 13,
+      "lines": 53105,
+      "bytes": 14882325
+    },
+    "artifacts": {
+      "files": 90,
+      "lines": 561651,
+      "bytes": 23424640
+    }
+  },
+  "large_files": [
+    {
+      "path": "src/pages/AnomaliesPage.tsx",
+      "bytes": 24074,
+      "lines": 500,
+      "sha256": "763371f33140b4a521c800e11c381f705ca270d0e17eae761adcf7d530611285"
+    },
+    {
+      "path": "src/pages/HistoryPage.tsx",
+      "bytes": 47673,
+      "lines": 1046,
+      "sha256": "2a6c6149c0b623321af25ee90874e2457a655d2f9a903dcffc7038e5efab6627"
+    },
+    {
+      "path": "src/styles/anomalies.css",
+      "bytes": 15522,
+      "lines": 867,
+      "sha256": "421ca7b5cf79064ee8f4363fc295602d99cbd107767f51824b6c3dfb8c273d4e"
+    },
+    {
+      "path": "src/styles/forecast.css",
+      "bytes": 14996,
+      "lines": 538,
+      "sha256": "8ba442d215b3cc87e427047b9457f0a568dc4f240f4342c6e23921c858e4435a"
+    },
+    {
+      "path": "src/styles/global.css",
+      "bytes": 11755,
+      "lines": 649,
+      "sha256": "42c2e40f6cff82f59f5a2a525c4f2928ada9560464f28f749ccd0d5c742a9e1a"
+    },
+    {
+      "path": "src/styles/history.css",
+      "bytes": 13365,
+      "lines": 726,
+      "sha256": "691ec2444b2d8dfd425d81d2b6393503f1e1b24f7f0b98b4164856787e93108f"
+    },
+    {
+      "path": "src/styles/m9.css",
+      "bytes": 61197,
+      "lines": 1064,
+      "sha256": "711a72b3be38e3a5a16bdb041c76f6e6100d1f603297ba12df86dc3c0f144e6e"
+    },
+    {
+      "path": "src/styles/overview.css",
+      "bytes": 11964,
+      "lines": 605,
+      "sha256": "a9a0a265fb8933fb0368b713dc669e097e375e03e0ecd3cab1dc87852ee736e3"
+    },
+    {
+      "path": "src/styles/pages.css",
+      "bytes": 20437,
+      "lines": 1060,
+      "sha256": "3e48c4ae2061b43ff67e431df5f8ba1464b232f19ec894fcb6772067d6c24838"
+    },
+    {
+      "path": "src/styles/regions.css",
+      "bytes": 17712,
+      "lines": 982,
+      "sha256": "9f679e0e1cfbf4e42aaafcc4113493cb3ce726f72de5921bff96ad26c15d0ad3"
+    },
+    {
+      "path": "src/styles/unified.css",
+      "bytes": 23310,
+      "lines": 596,
+      "sha256": "c5f8ca683d46062c016a5926baf033c5182bc476560b5aa50fbc47c47261c8cd"
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "bytes": 53820,
+      "lines": 1267,
+      "sha256": "f0e6fe05e7678adf7855b1bd3064c45329139a6de899c1b96502fad363221b60"
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "bytes": 27407,
+      "lines": 644,
+      "sha256": "b406597fe1f75670c48f81344b36dce2bf6323e3ef52f5bc6722a1fb6d446059"
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "bytes": 22695,
+      "lines": 540,
+      "sha256": "94d4e774587449d5de1055f254b70e14d0d493142260dbd2b7322a5ac33fb86b"
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "bytes": 40646,
+      "lines": 955,
+      "sha256": "b51ddef9823a1a7a2615ffa1482f0b5917712d96e409977cfce7bac9c9a8aa0e"
+    },
+    {
+      "path": "tests/App.test.tsx",
+      "bytes": 35862,
+      "lines": 815,
+      "sha256": "6fc2ee7bd00321ea45070698d4ff91a9822e7012314995a6ccc0c6c6786e8256"
+    },
+    {
+      "path": "public/data/v1/coverage.json",
+      "bytes": 12355,
+      "lines": 525,
+      "sha256": "01e505c5b7c1bf2dc79775cbec8cd0de1a16fc2c66a551fadb900ff8e9b86dc0"
+    },
+    {
+      "path": "public/data/v1/overview.json",
+      "bytes": 1148481,
+      "lines": 51837,
+      "sha256": "0fedc7997e5b96e932a7a03c2ccff1ce0a1db522e51a8d91e46ca59e4b6f2194"
+    },
+    {
+      "path": "public/data/v1/price-summary.json",
+      "bytes": 13793,
+      "lines": 675,
+      "sha256": "958bc1cc30f57273056060c5bd59ae395f63b0e0b2f7e2dd958bce9a8cfd61eb"
+    },
+    {
+      "path": "artifacts/forecast/metadata.json",
+      "bytes": 1562178,
+      "lines": 47859,
+      "sha256": "089091ec12c6cbf4abaf63624257d2c774e64ad0be812c80651dd2a5d267bf4b"
+    },
+    {
+      "path": "artifacts/forecast/model_10.txt",
+      "bytes": 184882,
+      "lines": 1345,
+      "sha256": "188e66efab4d6dfd1cbea3ee2fc10387d1360818e63594b8b350dd6b3665836f"
+    },
+    {
+      "path": "artifacts/forecast/model_50.txt",
+      "bytes": 860202,
+      "lines": 5718,
+      "sha256": "cc0239e5b047a4906adf322404d612f349a782cebcc832cb5a02dd2a9eccaeec"
+    },
+    {
+      "path": "artifacts/forecast/model_90.txt",
+      "bytes": 296610,
+      "lines": 2134,
+      "sha256": "f84f285ea6096bee03f6d9b6153b3f6d4034222bd7ae5ffeb556e928d51da436"
+    },
+    {
+      "path": "artifacts/lstm-benchmark/model.pt",
+      "bytes": 32433,
+      "lines": 776,
+      "sha256": "9d66994ad2c425f837bf28a2eaa919db0cc0e3591875367448950c45e939e7aa"
+    },
+    {
+      "path": "artifacts/screenshots/browser-lab-idle.png",
+      "bytes": 575625,
+      "lines": 15383,
+      "sha256": "27a7c2e091a0437ce8e19a740775c19d907525a91e9a6d6d0b897d1a90c82dad"
+    },
+    {
+      "path": "artifacts/screenshots/browser-lab-result.png",
+      "bytes": 561332,
+      "lines": 14462,
+      "sha256": "4d995889c7dc446108d920dcaf9ed6dabbd409c955bb070acd2e215a916a8390"
+    },
+    {
+      "path": "artifacts/screenshots/clusters-desktop-full.png",
+      "bytes": 427412,
+      "lines": 10745,
+      "sha256": "2e6420d583eae416c588fb7bb6e4aad9934cb6add23141c1ce19c12598cbf57f"
+    },
+    {
+      "path": "artifacts/screenshots/clusters-desktop.png",
+      "bytes": 146906,
+      "lines": 3738,
+      "sha256": "50ef025ea7dff9af3876b4ea9c5126381f6a09fbaf6b316df7da79a42ec3f580"
+    },
+    {
+      "path": "artifacts/screenshots/clusters-mobile.png",
+      "bytes": 56009,
+      "lines": 1406,
+      "sha256": "ca6bca0693eebed42d8a8a163d683d694d1414002eae3597f0a7bf025573ddd5"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-forecast.png",
+      "bytes": 230046,
+      "lines": 6264,
+      "sha256": "d922c27f25813ca7640f9c6863febbd02c069549b8c7836a1982e353ae62d3f5"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-lstm.png",
+      "bytes": 204274,
+      "lines": 5527,
+      "sha256": "174172cd6b3c5794c687154628a71e48d1bccb2d8e30084436ce98f3b18495cd"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-ml-overview-full.png",
+      "bytes": 605685,
+      "lines": 15756,
+      "sha256": "dd2a58a705120975d73d97b8bcf37378c84e04a8b5ef194fe62c2223a2bb8bf3"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-ml-overview-mobile.png",
+      "bytes": 136029,
+      "lines": 3246,
+      "sha256": "80786e05a171987c4b368a73373c7a48a2b7a83d912ab932899fa9c4a1155866"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-ml-overview.png",
+      "bytes": 401802,
+      "lines": 10595,
+      "sha256": "5dbe0715614f0f07d6aafbf9191e5d3584d334f85e5871fab012afcae322251a"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-risk.png",
+      "bytes": 200295,
+      "lines": 5326,
+      "sha256": "74df43cd6c29dae31cf9af23af3ea6292e965ab4c176c42bff3014ef1a2bcea7"
+    },
+    {
+      "path": "artifacts/screenshots/dev-server-5173-fixed.png",
+      "bytes": 32221,
+      "lines": 964,
+      "sha256": "95aec920d9234cf6b75baf825ef8a26c4a3160a101d3ace9a1c20be493fe7487"
+    },
+    {
+      "path": "artifacts/screenshots/dev-server-fix-check.png",
+      "bytes": 107252,
+      "lines": 2593,
+      "sha256": "18192e3a613cd49530ca1fb470bf76d580455320a010cf513d1c60a4e9441dd2"
+    },
+    {
+      "path": "artifacts/screenshots/forecast-desktop-full.png",
+      "bytes": 433121,
+      "lines": 10913,
+      "sha256": "5fc6109519a93e664927770f9a0b60193880a8ea94471d291bb9592f6a4298cc"
+    },
+    {
+      "path": "artifacts/screenshots/forecast-desktop.png",
+      "bytes": 155946,
+      "lines": 3974,
+      "sha256": "4c390b8bda42cb8f4443b9380b798ad3c56e7ff676dc4ef6e2bb91c7221dc828"
+    },
+    {
+      "path": "artifacts/screenshots/forecast-mobile.png",
+      "bytes": 66159,
+      "lines": 1767,
+      "sha256": "8afeee36a7cb4a7a8c329ecace4688188609933f10d065971631c1fd8afb352e"
+    },
+    {
+      "path": "artifacts/screenshots/identity-anomalies.png",
+      "bytes": 422132,
+      "lines": 10843,
+      "sha256": "43cb880164353d369e7d90840d38973d5e4700a522a7b1775019541d4776b87e"
+    },
+    {
+      "path": "artifacts/screenshots/identity-clusters.png",
+      "bytes": 349382,
+      "lines": 9003,
+      "sha256": "ce9d46b14274131352ec9ad9e38b640d89e41d206ba5b74c0d41261431ab0e5e"
+    },
+    {
+      "path": "artifacts/screenshots/identity-forecast.png",
+      "bytes": 424359,
+      "lines": 10549,
+      "sha256": "8cdea968c4481b40884e8ae2883fb0bd89105d89e8284b09a7650564a022c848"
+    },
+    {
+      "path": "artifacts/screenshots/identity-history.png",
+      "bytes": 374035,
+      "lines": 9637,
+      "sha256": "eab079829fabf843ef84314ec95a6c054ef26cfce74b58cc40843eb03d279ee1"
+    },
+    {
+      "path": "artifacts/screenshots/identity-lstm.png",
+      "bytes": 380866,
+      "lines": 9294,
+      "sha256": "536a76e2a8b32ff55eb5a55f203fa9eed0a1f626b7620d6b7c3f43a1047942e3"
+    },
+    {
+      "path": "artifacts/screenshots/identity-regions.png",
+      "bytes": 421302,
+      "lines": 11086,
+      "sha256": "94627ef370baedb14961f9b7333d698059ca3ee6b0869d367824192e25ca15f1"
+    },
+    {
+      "path": "artifacts/screenshots/identity-risk.png",
+      "bytes": 336673,
+      "lines": 8896,
+      "sha256": "53327967ab1b8f1e265e6972d822eb9132f9ee9d2025ca312a2a887046b0638f"
+    },
+    {
+      "path": "artifacts/screenshots/lstm-desktop-full.png",
+      "bytes": 391203,
+      "lines": 9714,
+      "sha256": "f26585f977e6f8b9363eef1be0837c878e8827ec60f90dfa1be189b20302db1a"
+    },
+    {
+      "path": "artifacts/screenshots/lstm-desktop.png",
+      "bytes": 131494,
+      "lines": 3168,
+      "sha256": "08201a3f5c7a6fb386582d74074b1e4a52605b355e75c88e73baa8a823095e64"
+    },
+    {
+      "path": "artifacts/screenshots/lstm-mobile.png",
+      "bytes": 68610,
+      "lines": 1759,
+      "sha256": "e8fa374df9ecc05633bece9257a6ef2019dbcea540c77b6bb7dc88cab8058af8"
+    },
+    {
+      "path": "artifacts/screenshots/m8-market-overview-full.png",
+      "bytes": 265543,
+      "lines": 6511,
+      "sha256": "9d51a6b26c61302f2b723b5d7ef41743e62582c1ff2e0190c3f6a7a63cff5efc"
+    },
+    {
+      "path": "artifacts/screenshots/m8-market-overview-mobile.png",
+      "bytes": 51049,
+      "lines": 1257,
+      "sha256": "3868dcf4486ff0d52b307c023ed9baa4cc5c5fda97f682907bf1a08590aecd0d"
+    },
+    {
+      "path": "artifacts/screenshots/m8-market-overview.png",
+      "bytes": 165488,
+      "lines": 4171,
+      "sha256": "85bb8c1d8277001a11046934e8eae1a77c06aaa2c12f7ba03685a15f13a5de79"
+    },
+    {
+      "path": "artifacts/screenshots/m8-regional-intelligence-full.png",
+      "bytes": 288396,
+      "lines": 6986,
+      "sha256": "3689f0b1f54a7a3a7a37604dc2c484664573626d3b0ebd68646e9d678980dfdd"
+    },
+    {
+      "path": "artifacts/screenshots/m8-regional-intelligence-mobile.png",
+      "bytes": 58501,
+      "lines": 1478,
+      "sha256": "bd0d06027b52b8a0c4b558a34d5703ce306f55215c0149b2bbbca09372cbc66e"
+    },
+    {
+      "path": "artifacts/screenshots/m8-regional-intelligence.png",
+      "bytes": 171404,
+      "lines": 3983,
+      "sha256": "274ebbe53e9e7148938072ebd7d67d95f135e5923da62075d7f199fcfcd3593b"
+    },
+    {
+      "path": "artifacts/screenshots/m82-anomalies.png",
+      "bytes": 111844,
+      "lines": 2526,
+      "sha256": "70bbf2cf49986387e48ee7a1de4c11708f9630eebab958963a94f0a5113d1250"
+    },
+    {
+      "path": "artifacts/screenshots/m82-clusters.png",
+      "bytes": 139976,
+      "lines": 3133,
+      "sha256": "c8eb8c83d7066f779af4d8af228c5b0c90f00d84369197d5a2bb0f399cff0901"
+    },
+    {
+      "path": "artifacts/screenshots/m82-forecast.png",
+      "bytes": 140894,
+      "lines": 3262,
+      "sha256": "3a54b3e487dbe2d4b9231f575a3b51f7e3c952e5f560178800cfb9b0188f770b"
+    },
+    {
+      "path": "artifacts/screenshots/m82-history.png",
+      "bytes": 123388,
+      "lines": 2868,
+      "sha256": "cfcc5d4ec2e6988f2fb7626ff7b23c73072d244457daf4057a961e6250cfad86"
+    },
+    {
+      "path": "artifacts/screenshots/m82-lstm.png",
+      "bytes": 112311,
+      "lines": 2567,
+      "sha256": "66cdf0b311b9e1cca9f815b4ccf405976fa24f1985b39a70bd837cdc5de80592"
+    },
+    {
+      "path": "artifacts/screenshots/m82-method.png",
+      "bytes": 96100,
+      "lines": 2092,
+      "sha256": "1452e6b54d9f16c6241cf4736aac9ef20c2112ed60e0f2a2163963029ea8c252"
+    },
+    {
+      "path": "artifacts/screenshots/m82-ml.png",
+      "bytes": 118869,
+      "lines": 2766,
+      "sha256": "a37413f9de39458b153f16c57db35ad1fb236c793e856d9b2a750ea61e8539cf"
+    },
+    {
+      "path": "artifacts/screenshots/m82-overview-1920.png",
+      "bytes": 189049,
+      "lines": 4823,
+      "sha256": "f7b9c6803c1336cbaaa3236778a27df5aaa12f08bc2e77c867bb7ac11226ca84"
+    },
+    {
+      "path": "artifacts/screenshots/m82-overview-mobile.png",
+      "bytes": 43404,
+      "lines": 1039,
+      "sha256": "fc48214d38957c0727f9180d57e0658cda2db7c292f5d0fd31ff8493b5a06b1c"
+    },
+    {
+      "path": "artifacts/screenshots/m82-overview.png",
+      "bytes": 168903,
+      "lines": 4373,
+      "sha256": "74b4fbe77907b2f517dadfb43f2faa3489c012fd04a41683692619fe961e8667"
+    },
+    {
+      "path": "artifacts/screenshots/m82-regions.png",
+      "bytes": 143715,
+      "lines": 3349,
+      "sha256": "ba5fa10ed972788c7b65621371934c8c3c7ee00bae052393560dfc8eae8be004"
+    },
+    {
+      "path": "artifacts/screenshots/m82-risk.png",
+      "bytes": 107547,
+      "lines": 2485,
+      "sha256": "7821b83abc290b80abddd7a307afbc92adf7ed38db63df3e120115dde6c26c04"
+    },
+    {
+      "path": "artifacts/screenshots/m84-clusters.png",
+      "bytes": 141531,
+      "lines": 3262,
+      "sha256": "03cf67a4f94d471672fc82221a396e073d4ac619c6096e084648256d70716201"
+    },
+    {
+      "path": "artifacts/screenshots/m84-lab-prediction.png",
+      "bytes": 130139,
+      "lines": 3084,
+      "sha256": "6e8db7eefc2a88957e4a42f45274f8fe537084bb806b1e190ea72818e9a06fc0"
+    },
+    {
+      "path": "artifacts/screenshots/m84-lab.png",
+      "bytes": 97542,
+      "lines": 2101,
+      "sha256": "e53b99520eb03faa9e5331d334a6f4f2258620415524c4b02febb1259de6de2c"
+    },
+    {
+      "path": "artifacts/screenshots/m84-ml.png",
+      "bytes": 134422,
+      "lines": 2952,
+      "sha256": "55a1a8a6827b7bd43dfa1d36e880c6af44e295dd04267ee4c241bfec11ce01c8"
+    },
+    {
+      "path": "artifacts/screenshots/m84-overview.png",
+      "bytes": 204359,
+      "lines": 4910,
+      "sha256": "493abaaebb58414625fc4dafe499a494656a8c5e3efea220a7a43cd28e1ca38b"
+    },
+    {
+      "path": "artifacts/screenshots/m84-regions.png",
+      "bytes": 165540,
+      "lines": 3807,
+      "sha256": "7e2ada2606012c114bd33291827426612f862efa81c7b14d8e3861a0f306dbca"
+    },
+    {
+      "path": "artifacts/screenshots/modern-market-overview-1920.png",
+      "bytes": 196104,
+      "lines": 4811,
+      "sha256": "d30342e60aa06f38846b9d4fe833cb867733ad420c37e189d687c4bf0a47a0c8"
+    },
+    {
+      "path": "artifacts/screenshots/modern-market-overview-full.png",
+      "bytes": 280058,
+      "lines": 6619,
+      "sha256": "df0182e9644cbb954f7de35466f6c9e2d7aa9bffb1e61581d09244fa380052d2"
+    },
+    {
+      "path": "artifacts/screenshots/modern-market-overview.png",
+      "bytes": 190033,
+      "lines": 4557,
+      "sha256": "96b8b8dbe237fd622b819d2cca214419e050940a4175bc6b7686b8f90bdd2b63"
+    },
+    {
+      "path": "artifacts/screenshots/modern-shell-regions.png",
+      "bytes": 142465,
+      "lines": 3220,
+      "sha256": "933a5feaa39e654710d9b03657755e7e93d13b30d784e98e15cd63472f1754b5"
+    },
+    {
+      "path": "artifacts/screenshots/ref-style-hover-tooltip.png",
+      "bytes": 185331,
+      "lines": 4533,
+      "sha256": "4099c88866ad84f6e7d7d7c7e3c680d77ce8f250e4f2fee24c2cdd4970fd25a4"
+    },
+    {
+      "path": "artifacts/screenshots/ref-style-market-overview-full.png",
+      "bytes": 293870,
+      "lines": 7148,
+      "sha256": "656e0ef4a619fc7563336bec2661b1e514ceaedf7bbab713e64ced1488d21aeb"
+    },
+    {
+      "path": "artifacts/screenshots/ref-style-market-overview.png",
+      "bytes": 177553,
+      "lines": 4171,
+      "sha256": "8d3b6843554c638fcd23cb549971c65334fc5cf402499eece3396f485503be1a"
+    },
+    {
+      "path": "artifacts/screenshots/risk-desktop-full.png",
+      "bytes": 317261,
+      "lines": 7726,
+      "sha256": "232a1b3e9c6d279125081d3d2122f6a824c5485f9acb952882a1bd4e1b092d95"
+    },
+    {
+      "path": "artifacts/screenshots/risk-desktop.png",
+      "bytes": 129071,
+      "lines": 3241,
+      "sha256": "b908478db3e29dd2d4c8e3d2c0537b08f1dd1904f686b47af38ca082066f33d1"
+    },
+    {
+      "path": "artifacts/screenshots/risk-mobile.png",
+      "bytes": 62458,
+      "lines": 1616,
+      "sha256": "d4e62c15420aa638a2198e45d3bf8efd80cd60e585f837dac04070ad347f8be3"
+    },
+    {
+      "path": "artifacts/screenshots/soft-market-overview-1920.png",
+      "bytes": 710275,
+      "lines": 18480,
+      "sha256": "b4596ea4d5791534e1aee223a3b4a2963888dc86880a2c9bd5d9ccb3f8495dad"
+    },
+    {
+      "path": "artifacts/screenshots/soft-market-overview-mobile.png",
+      "bytes": 183831,
+      "lines": 4846,
+      "sha256": "c7fe518cef0d9062b43924898e005e3bb72ad9547bcf58c8ef83bbfc5cba42ae"
+    },
+    {
+      "path": "artifacts/screenshots/soft-market-overview.png",
+      "bytes": 648162,
+      "lines": 16706,
+      "sha256": "81ce407fe9a104aa71a11dda09f64150eee7b4387580ac2b19694a1cd3148f82"
+    },
+    {
+      "path": "artifacts/screenshots/soft-shell-regions.png",
+      "bytes": 255107,
+      "lines": 6158,
+      "sha256": "004f38e105ddc4f662264eaf479a1d102214161acc59d19df5c74e4feb791e51"
+    },
+    {
+      "path": "artifacts/screenshots/v3-market-overview-1920.png",
+      "bytes": 176177,
+      "lines": 4132,
+      "sha256": "7678c3fd43e3ffae6e977f295ed33ac638816eefa1299a5730e929150b62886a"
+    },
+    {
+      "path": "artifacts/screenshots/v3-market-overview-full.png",
+      "bytes": 300072,
+      "lines": 7346,
+      "sha256": "ca316957610d3be9d0984080a34cb5c84cfcab05b1f1251d0f95089399ff493f"
+    },
+    {
+      "path": "artifacts/screenshots/v3-market-overview.png",
+      "bytes": 177265,
+      "lines": 4303,
+      "sha256": "01ac5777f68f4faab488abae0cb09a88ad18138888e8a3a15701141248631d58"
+    },
+    {
+      "path": "artifacts/screenshots/v3-shell-regions.png",
+      "bytes": 140814,
+      "lines": 3280,
+      "sha256": "2d56a902f08138071b3f2cc1686757ea3c9e54531b87cb5e4ef956264ccf40c9"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-anomalies.png",
+      "bytes": 339341,
+      "lines": 8807,
+      "sha256": "08b27a4ede7724e0b98e528e95732a1610a41a4596ac36928704afba701b8a92"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-clusters.png",
+      "bytes": 288645,
+      "lines": 6947,
+      "sha256": "ddc242e68a739269d91e5d88ac6168e22902b5096416e4ca5a77f2eebcc75b02"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-forecast.png",
+      "bytes": 351088,
+      "lines": 8963,
+      "sha256": "7e50ab166df5a385bc9884e947e8ae0a58b7048a88709871efa5dd231fe31ef2"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-history.png",
+      "bytes": 304463,
+      "lines": 7436,
+      "sha256": "c2a3f70f030f9cab2b74d32b301a2b5e6fb05ac9e357b1a9abeb1aa00e667ac6"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-lab.png",
+      "bytes": 274696,
+      "lines": 7212,
+      "sha256": "a387ecdc1b241be514839087e430dc2b3550b8370eefd2afc9c28e03908136c7"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-lstm.png",
+      "bytes": 314992,
+      "lines": 7810,
+      "sha256": "1cd48e3f4327ecc285e0f9201576edc853d07266c2eb10d21d0610c92638e493"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-ml.png",
+      "bytes": 173056,
+      "lines": 3973,
+      "sha256": "8a911d215e4fdc1b36761f69df972acea7c4938be5af0bc412e2eca72a954303"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-overview.png",
+      "bytes": 236946,
+      "lines": 5767,
+      "sha256": "3aef9c8ccf53c0b7e1b98aa99635f58ef9217a08270dd4b698950786e1b8bff1"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-regions.png",
+      "bytes": 388099,
+      "lines": 9895,
+      "sha256": "5f606800f102e785fce6fc454d9cf8fd6ad51411c11576506ef5007959db3492"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-risk.png",
+      "bytes": 271266,
+      "lines": 6630,
+      "sha256": "429b73049eac50a0c905ceea8d7324a86f38218989dc2cf5b07bc81479328ea9"
+    },
+    {
+      "path": "artifacts/spike-risk/metadata.json",
+      "bytes": 1113646,
+      "lines": 34689,
+      "sha256": "bf5283ea2b22e7efd4552e6c2fd930d2944c75df9ae8a1a14f1683b008cb9ec1"
+    },
+    {
+      "path": "artifacts/spike-risk/model_lightgbm.txt",
+      "bytes": 815134,
+      "lines": 4847,
+      "sha256": "d273d3c51de9d7dacf2bdf26ef641412754bacf9857da77eb2555fdd8fae595a"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/app/modelRegistry.ts",
+      "bytes": 1076,
+      "lines": 30,
+      "sha256": "5a1e0a52f66ae8ebcc44dde21dc83edba81797310648287b54ea917094454991"
+    },
+    {
+      "path": "src/app/useAsyncResource.ts",
+      "bytes": 1330,
+      "lines": 49,
+      "sha256": "71bd64aafeaac109aef618a9b073b91fde87c68bea0d5082a2b594ff2f471631"
+    },
+    {
+      "path": "src/App.tsx",
+      "bytes": 3995,
+      "lines": 107,
+      "sha256": "41a845d2360ff1ae98114090d024c6f0c0eedd86a793dad8d166d36f467eda0e"
+    },
+    {
+      "path": "src/components/AnomalyPriceContext.tsx",
+      "bytes": 9949,
+      "lines": 260,
+      "sha256": "ab86e14bc610874945803d3649f3bb2a602ce3771eee4649b60088a31a750155"
+    },
+    {
+      "path": "src/components/AnomalyTimeline.tsx",
+      "bytes": 5121,
+      "lines": 127,
+      "sha256": "054b39105ccdda49d1feb289f8fd376ba430d54593b91820445496c6cf227168"
+    },
+    {
+      "path": "src/components/AppSidebar.tsx",
+      "bytes": 5128,
+      "lines": 139,
+      "sha256": "97ad2aa1c914c8a289efc44e26af961d3f33cf2a3675833d9b5ac8e260474189"
+    },
+    {
+      "path": "src/components/DashboardTopbar.tsx",
+      "bytes": 3320,
+      "lines": 86,
+      "sha256": "acfd37ac167857abed08b47489a26ce34a4ddec690b88c4f32ed13c4a7838cb2"
+    },
+    {
+      "path": "src/components/DataProvider.tsx",
+      "bytes": 1625,
+      "lines": 63,
+      "sha256": "f645294fc82c7d62e1887d9b093f1221ff9efeda9b7e8386dee19eb862291994"
+    },
+    {
+      "path": "src/components/DataViz.tsx",
+      "bytes": 11357,
+      "lines": 302,
+      "sha256": "4415a0fc91f12653099a6b998875c6c0739be20b434e2aab0eabb1a718d4de7f"
+    },
+    {
+      "path": "src/components/FloatingTooltip.tsx",
+      "bytes": 1007,
+      "lines": 35,
+      "sha256": "7f9af8950a981cdbde2afdfd6e829a88434e269fadccfc800d5a5ec08f4efcb1"
+    },
+    {
+      "path": "src/components/forecast/charts.tsx",
+      "bytes": 16400,
+      "lines": 353,
+      "sha256": "5527b683f5f6a8474db8f0903a760432d11a1711aef0ed93830ecf74d14d1873"
+    },
+    {
+      "path": "src/components/forecast/featureInfo.ts",
+      "bytes": 6123,
+      "lines": 60,
+      "sha256": "f6287c4600b66953d6bd6175c0158195971a90c2fccface15090b1156cb1809f"
+    },
+    {
+      "path": "src/components/Icon.tsx",
+      "bytes": 2666,
+      "lines": 72,
+      "sha256": "dabfe80a6a43802e28a887593c40d0d8f870953ea82175b3ed0bdff47d590f64"
+    },
+    {
+      "path": "src/components/LogoMark.tsx",
+      "bytes": 528,
+      "lines": 20,
+      "sha256": "4cf08fbc598a7f43386826078a9f40bbc7c002785ee68e91ae29d161f00d7e8d"
+    },
+    {
+      "path": "src/components/NodeRanking.tsx",
+      "bytes": 3070,
+      "lines": 75,
+      "sha256": "5b8f351ad9f6a91e73e4ef6c56d1f81786e7177f3bc4fecefb64352081b36395"
+    },
+    {
+      "path": "src/components/NodeTable.tsx",
+      "bytes": 3643,
+      "lines": 73,
+      "sha256": "3c8cfc762f33947b19e13b3973152851a6eb96b61b90d9293403f2e6e2313dbc"
+    },
+    {
+      "path": "src/components/NZNodeMap.tsx",
+      "bytes": 12499,
+      "lines": 292,
+      "sha256": "83e88a85bc1f9949688cb9d51f6dfb21f547362e296ea108dbf10aeed08beb76"
+    },
+    {
+      "path": "src/components/PriceDistribution.tsx",
+      "bytes": 5913,
+      "lines": 146,
+      "sha256": "15b7d3fd366c6bb635e5adef169ba66cfe036aa34ade2b1c38a3ebbeec3005a1"
+    },
+    {
+      "path": "src/components/RegionalCompare.tsx",
+      "bytes": 7085,
+      "lines": 204,
+      "sha256": "fd5531b1213c2912de005757766fdc9aeb2cc35a3195edfcbac251d0ccafe849"
+    },
+    {
+      "path": "src/components/SiteFooter.tsx",
+      "bytes": 1403,
+      "lines": 45,
+      "sha256": "18bd130ade6e8b4c700b082c7506897e495bdc5a34db53e5bce8fa24d569c69f"
+    },
+    {
+      "path": "src/components/SpreadExplorer.tsx",
+      "bytes": 6552,
+      "lines": 141,
+      "sha256": "eab470ba23b9ed421662e32230e2fc8673b1201fd4695db7d260434ab669d3c6"
+    },
+    {
+      "path": "src/components/ui.tsx",
+      "bytes": 2318,
+      "lines": 108,
+      "sha256": "d1c6b18c07b1dfb29a726d9f287d685b828dff0176d6f4cdc5ac7fd8dd5e9545"
+    },
+    {
+      "path": "src/components/Workspace.tsx",
+      "bytes": 2600,
+      "lines": 80,
+      "sha256": "12d08081c1f9ead48f2c72f53a033daf205a73986c2934c573445931ad84a257"
+    },
+    {
+      "path": "src/data/client.ts",
+      "bytes": 1546,
+      "lines": 57,
+      "sha256": "f06b3a64a6e3adf9445706c5ae5b37f43dbdff49d6014f2fae79ebdc334ed66a"
+    },
+    {
+      "path": "src/data/contracts.ts",
+      "bytes": 4111,
+      "lines": 106,
+      "sha256": "31b5602960af49dcf085a6a944b61f6dd6fedeefda80e3276ecf3bc42d6d4f0c"
+    },
+    {
+      "path": "src/data/paths.ts",
+      "bytes": 679,
+      "lines": 19,
+      "sha256": "d2e278a6a8007a755aea39206078be1a499e816dc7040bdc315d48532e8cbfe0"
+    },
+    {
+      "path": "src/data/repositories/index.ts",
+      "bytes": 1860,
+      "lines": 56,
+      "sha256": "47bf8f6d0832837539f193965ce5c23640500203abb8b2ed581413b0bfc510b7"
+    },
+    {
+      "path": "src/domain/dates.ts",
+      "bytes": 1057,
+      "lines": 28,
+      "sha256": "22e3d4bc994227aa19bd33a7d158a73b1e11c3f13d1384c2d30f8fe91f989cfd"
+    },
+    {
+      "path": "src/domain/forecast.ts",
+      "bytes": 752,
+      "lines": 16,
+      "sha256": "bd5a38a2d99c982cd54292f27443f7b870fe6da0b328528b7f8efa2be22b20b4"
+    },
+    {
+      "path": "src/domain/stats.ts",
+      "bytes": 1144,
+      "lines": 27,
+      "sha256": "24a038f18065ff9a1d4a1fa22c5b47e030c3e4859a9f942702502a3988eecc6d"
+    },
+    {
+      "path": "src/lib/browserForecast.ts",
+      "bytes": 3787,
+      "lines": 114,
+      "sha256": "dfb78340168b9d4fab0dc0b2226fd9618f71998c82ab54686c9d5a9110d824fe"
+    },
+    {
+      "path": "src/lib/clusters.ts",
+      "bytes": 1547,
+      "lines": 66,
+      "sha256": "d0b22c50efafac2af4500878e59696d42857e2de854f063d2d29262257586796"
+    },
+    {
+      "path": "src/lib/data.ts",
+      "bytes": 8165,
+      "lines": 317,
+      "sha256": "9ecdaa6695652d0c135018c088cdf7f45c8b6e286e4730cf6f3069b399a777c8"
+    },
+    {
+      "path": "src/lib/forecast.ts",
+      "bytes": 4098,
+      "lines": 142,
+      "sha256": "80280871d26255f4b35f570bfb70aef6694e1d1d0fbdeab5c653a6aa0e57907f"
+    },
+    {
+      "path": "src/lib/forecastFeatures.ts",
+      "bytes": 1747,
+      "lines": 21,
+      "sha256": "2b6f4478a9a177bd90bcdac4767044fb56a7534b9fa59d6ce797a534625d8c17"
+    },
+    {
+      "path": "src/lib/format.ts",
+      "bytes": 2233,
+      "lines": 65,
+      "sha256": "e465d2aebfa2dd858bce8544351952bd3b70b877f8c17f158c6510176ef386d5"
+    },
+    {
+      "path": "src/lib/history.ts",
+      "bytes": 1322,
+      "lines": 51,
+      "sha256": "a29149b4ab7cb50e359beb174ee6a39bae2a0f437c4737a48832201e9501ffbf"
+    },
+    {
+      "path": "src/lib/lstm.ts",
+      "bytes": 1666,
+      "lines": 67,
+      "sha256": "90d5959bf1be62a26f7ada9ea44a1aa348812d2a4ef0b7ca31b8d588df23df9f"
+    },
+    {
+      "path": "src/lib/nodeColors.ts",
+      "bytes": 1282,
+      "lines": 51,
+      "sha256": "804ef181b99f783c80ad825784966d58916d9dce4ce762cde26ab6ae89a1cfd5"
+    },
+    {
+      "path": "src/lib/risk.ts",
+      "bytes": 2717,
+      "lines": 103,
+      "sha256": "76a20563da710ee832f7a88d1e46b8382551b1e4f6ee2c80b42bff6c9d4c7a94"
+    },
+    {
+      "path": "src/lib/router.ts",
+      "bytes": 2424,
+      "lines": 51,
+      "sha256": "029e6036b41d172c23aa3184b9da3e16e118507b0d124a40fe4a38860b25f4b5"
+    },
+    {
+      "path": "src/lib/sample.ts",
+      "bytes": 885,
+      "lines": 34,
+      "sha256": "4182a3a6196837fe04cad262e23c87c4fe25718ea82bc89efb1b225e12370018"
+    },
+    {
+      "path": "src/main.tsx",
+      "bytes": 312,
+      "lines": 13,
+      "sha256": "2bb387b59ad5ace3d79b45936d5340852050f36691a4702ac32115567aaba1f7"
+    },
+    {
+      "path": "src/pages/AnomaliesPage.tsx",
+      "bytes": 24074,
+      "lines": 500,
+      "sha256": "763371f33140b4a521c800e11c381f705ca270d0e17eae761adcf7d530611285"
+    },
+    {
+      "path": "src/pages/ClustersPage.tsx",
+      "bytes": 15957,
+      "lines": 265,
+      "sha256": "bf6dca53805ec7241bae673aeff9d0f948dd640c7d44f6c42b7bd73ad6b08486"
+    },
+    {
+      "path": "src/pages/ForecastPage.tsx",
+      "bytes": 21815,
+      "lines": 425,
+      "sha256": "605da4ea319f389691a6ce4d7e4864ad0b27dfeece27f51f27e7f8f74f2fd9b0"
+    },
+    {
+      "path": "src/pages/HistoryPage.tsx",
+      "bytes": 47673,
+      "lines": 1046,
+      "sha256": "2a6c6149c0b623321af25ee90874e2457a655d2f9a903dcffc7038e5efab6627"
+    },
+    {
+      "path": "src/pages/LabPage.tsx",
+      "bytes": 16252,
+      "lines": 343,
+      "sha256": "6c4704c85d0a1748aad52f8d10a6eb6cdc4f47c95c0261cff32ed375735d51f6"
+    },
+    {
+      "path": "src/pages/LstmPage.tsx",
+      "bytes": 15799,
+      "lines": 241,
+      "sha256": "e11d0ee3435f3661d0ecba3c9093d60ad14168ec105e16d4a5c345bcfa3320b3"
+    },
+    {
+      "path": "src/pages/MethodPage.tsx",
+      "bytes": 5993,
+      "lines": 125,
+      "sha256": "3cbe65a8154bf2c198c7237b6739486d20e1c985ed20156abeeae8a3f54c3454"
+    },
+    {
+      "path": "src/pages/MlOverviewPage.tsx",
+      "bytes": 14106,
+      "lines": 245,
+      "sha256": "6f9611b19a0475e15090059053c888d7aa09688ab47d365964b3ef3d7bffcab9"
+    },
+    {
+      "path": "src/pages/OverviewPage.tsx",
+      "bytes": 14122,
+      "lines": 234,
+      "sha256": "6954ceafe9838c35a7416a825cacbf538cbcdc46400fa9d8d84e600505df4e89"
+    },
+    {
+      "path": "src/pages/RegionsPage.tsx",
+      "bytes": 15189,
+      "lines": 251,
+      "sha256": "5c2c22288e40720ced5f25755eac2227ccfad7ae36d06ae22f1ee082733e4812"
+    },
+    {
+      "path": "src/pages/RiskPage.tsx",
+      "bytes": 17807,
+      "lines": 250,
+      "sha256": "0c37680e9106895cc348112de673b3b08c8ecaa1b1ac37d690ec2aa3ae64c51d"
+    },
+    {
+      "path": "src/styles/anomalies.css",
+      "bytes": 15522,
+      "lines": 867,
+      "sha256": "421ca7b5cf79064ee8f4363fc295602d99cbd107767f51824b6c3dfb8c273d4e"
+    },
+    {
+      "path": "src/styles/dashboard.css",
+      "bytes": 14106,
+      "lines": 213,
+      "sha256": "d5a5f086495abf6a879311c15f968f1c9a7776e14fabee1496255be9921023c5"
+    },
+    {
+      "path": "src/styles/enterprise.css",
+      "bytes": 26922,
+      "lines": 314,
+      "sha256": "bdb3fa0d4d098dd369c9399ee3fc2af7ab0321ab0be90923000901e76e951fa7"
+    },
+    {
+      "path": "src/styles/forecast.css",
+      "bytes": 14996,
+      "lines": 538,
+      "sha256": "8ba442d215b3cc87e427047b9457f0a568dc4f240f4342c6e23921c858e4435a"
+    },
+    {
+      "path": "src/styles/global.css",
+      "bytes": 11755,
+      "lines": 649,
+      "sha256": "42c2e40f6cff82f59f5a2a525c4f2928ada9560464f28f749ccd0d5c742a9e1a"
+    },
+    {
+      "path": "src/styles/history.css",
+      "bytes": 13365,
+      "lines": 726,
+      "sha256": "691ec2444b2d8dfd425d81d2b6393503f1e1b24f7f0b98b4164856787e93108f"
+    },
+    {
+      "path": "src/styles/m9.css",
+      "bytes": 61197,
+      "lines": 1064,
+      "sha256": "711a72b3be38e3a5a16bdb041c76f6e6100d1f603297ba12df86dc3c0f144e6e"
+    },
+    {
+      "path": "src/styles/machine-intelligence.css",
+      "bytes": 12202,
+      "lines": 203,
+      "sha256": "0d2fc1593d7ccae861efcf09fafd80a99896e0fadc3ad8ee501227da226ccb5b"
+    },
+    {
+      "path": "src/styles/overview.css",
+      "bytes": 11964,
+      "lines": 605,
+      "sha256": "a9a0a265fb8933fb0368b713dc669e097e375e03e0ecd3cab1dc87852ee736e3"
+    },
+    {
+      "path": "src/styles/pages.css",
+      "bytes": 20437,
+      "lines": 1060,
+      "sha256": "3e48c4ae2061b43ff67e431df5f8ba1464b232f19ec894fcb6772067d6c24838"
+    },
+    {
+      "path": "src/styles/regions.css",
+      "bytes": 17712,
+      "lines": 982,
+      "sha256": "9f679e0e1cfbf4e42aaafcc4113493cb3ce726f72de5921bff96ad26c15d0ad3"
+    },
+    {
+      "path": "src/styles/tokens.css",
+      "bytes": 1320,
+      "lines": 56,
+      "sha256": "f99fc3d3c8112ae2e7cabaab95db0fa017d71242e508264a3a86257735b668cf"
+    },
+    {
+      "path": "src/styles/unified.css",
+      "bytes": 23310,
+      "lines": 596,
+      "sha256": "c5f8ca683d46062c016a5926baf033c5182bc476560b5aa50fbc47c47261c8cd"
+    },
+    {
+      "path": "pipeline/__init__.py",
+      "bytes": 113,
+      "lines": 3,
+      "sha256": "77b441d2a6257486df9734a65264be7411f899acd6156d651988941b030d9072"
+    },
+    {
+      "path": "pipeline/anomalies.py",
+      "bytes": 18256,
+      "lines": 385,
+      "sha256": "bd056c39de9012a75e337a77fb2f3bff18059af8f61359876b7ce3cadf9d5fe6"
+    },
+    {
+      "path": "pipeline/browser_model.py",
+      "bytes": 3666,
+      "lines": 94,
+      "sha256": "b9d56a3452ffa8a17e32c49ae7c098fb89474cac3a9bd43696d01414d890a90b"
+    },
+    {
+      "path": "pipeline/build.py",
+      "bytes": 8469,
+      "lines": 225,
+      "sha256": "1ed94e0dc4c8c300f220ef11a892a7bf2e8563c2c82cb90e90054609cb7ddaa3"
+    },
+    {
+      "path": "pipeline/clean.py",
+      "bytes": 3555,
+      "lines": 109,
+      "sha256": "10f3b164b6a0b6f807f80236ca86c5258eed1295b4f2f7ea39cd7fbcdf0fd583"
+    },
+    {
+      "path": "pipeline/cli.py",
+      "bytes": 18332,
+      "lines": 424,
+      "sha256": "362ff9875953e766e001115404cde6298510717bef06593f328b6653037e4e55"
+    },
+    {
+      "path": "pipeline/common/__init__.py",
+      "bytes": 969,
+      "lines": 40,
+      "sha256": "ac7737e5675d8f43657d7a2262b1b9cf11d14437f222740fd45ab14e0630aed5"
+    },
+    {
+      "path": "pipeline/common/features.py",
+      "bytes": 3459,
+      "lines": 113,
+      "sha256": "289adadd5c6c92ca5ed4cd201610c121eef9f3ac811959aff6f3929bfc3e08f2"
+    },
+    {
+      "path": "pipeline/common/io.py",
+      "bytes": 1283,
+      "lines": 42,
+      "sha256": "52f153dad2687df5e757689996641b49caae92f821d02e617c035b1de154b370"
+    },
+    {
+      "path": "pipeline/common/logging.py",
+      "bytes": 908,
+      "lines": 26,
+      "sha256": "b82911d3a2d28f7462fc5eb888b5aac36a99d497814dc842a3b249ab6ee89ac1"
+    },
+    {
+      "path": "pipeline/common/metrics.py",
+      "bytes": 481,
+      "lines": 14,
+      "sha256": "815539b4e3f98eb60dabeec32cefb569d4b3ccf83fababd7953d0c9c6f7ca2b4"
+    },
+    {
+      "path": "pipeline/common/paths.py",
+      "bytes": 1978,
+      "lines": 48,
+      "sha256": "a22f7a23840a195f6be0b5b020623ec3149dc626844cbe944a8c24624c2f2d89"
+    },
+    {
+      "path": "pipeline/common/versioning.py",
+      "bytes": 2064,
+      "lines": 62,
+      "sha256": "72a1e00a8c42199c55c03234b0f0527fe8090e5f4261d018964e08b9d5f881c3"
+    },
+    {
+      "path": "pipeline/config.py",
+      "bytes": 4923,
+      "lines": 158,
+      "sha256": "1f03a327178f4d082876e373ecf45849f0e95ed82d72cd2427eee75d197dae70"
+    },
+    {
+      "path": "pipeline/download.py",
+      "bytes": 3183,
+      "lines": 109,
+      "sha256": "99ce71a0433217dff4e993ef9db2114c9778e13a3d3a23c0523d381cc09a70db"
+    },
+    {
+      "path": "pipeline/export.py",
+      "bytes": 2574,
+      "lines": 64,
+      "sha256": "9467aaad652fdddc0d0aac32a6ed4610ced64ad9a086f39c7bda3c8fb4f2d7c1"
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "bytes": 53820,
+      "lines": 1267,
+      "sha256": "f0e6fe05e7678adf7855b1bd3064c45329139a6de899c1b96502fad363221b60"
+    },
+    {
+      "path": "pipeline/geo.py",
+      "bytes": 2121,
+      "lines": 65,
+      "sha256": "e0f65910fd7de67fb715c3a7aa0ac5e315bc2bf82f77a19e029a04e3828a5148"
+    },
+    {
+      "path": "pipeline/history.py",
+      "bytes": 6691,
+      "lines": 196,
+      "sha256": "3d3e47654a7321d472f00e3b2f04d33b44f03cb4763a152205ea9b14b4766228"
+    },
+    {
+      "path": "pipeline/history_analytics.py",
+      "bytes": 5562,
+      "lines": 150,
+      "sha256": "b699e0ce0272ff86d6ac6401d9ef6411ca33bdc5d19b03154b147977af91e8ac"
+    },
+    {
+      "path": "pipeline/inference_api.py",
+      "bytes": 10238,
+      "lines": 258,
+      "sha256": "c807bff9ab55b1103f381d09145dedafdaf72d0ddeef9c3d4392218891293a7a"
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "bytes": 27407,
+      "lines": 644,
+      "sha256": "b406597fe1f75670c48f81344b36dce2bf6323e3ef52f5bc6722a1fb6d446059"
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "bytes": 22695,
+      "lines": 540,
+      "sha256": "94d4e774587449d5de1055f254b70e14d0d493142260dbd2b7322a5ac33fb86b"
+    },
+    {
+      "path": "pipeline/nodes.py",
+      "bytes": 2256,
+      "lines": 70,
+      "sha256": "f62f448eb7dd7c45cb4a0ed5288bdc3bafc26adc81dca80656a1cce48caeeab6"
+    },
+    {
+      "path": "pipeline/overview.py",
+      "bytes": 9275,
+      "lines": 259,
+      "sha256": "2d9976711ffbf2474ccb74a034cdda76b7c97fc400001dae12202216b8f61c0a"
+    },
+    {
+      "path": "pipeline/profile.py",
+      "bytes": 3886,
+      "lines": 96,
+      "sha256": "d7e6fb930cb4e39dd07fd6bee87cbc91b8cf83147b123b888d22377ceffad3fa"
+    },
+    {
+      "path": "pipeline/quality.py",
+      "bytes": 4066,
+      "lines": 105,
+      "sha256": "bbd619851ce17230762c533250f5394e32ba26fedf23941efd6431fed1f5a734"
+    },
+    {
+      "path": "pipeline/regional.py",
+      "bytes": 9682,
+      "lines": 222,
+      "sha256": "b1687d4badb70a73d8e9f6f35ba48ff036c1bb770054bb9b5555fd80561fbde9"
+    },
+    {
+      "path": "pipeline/sources.py",
+      "bytes": 6406,
+      "lines": 200,
+      "sha256": "d09f52fb05da66b271c4db4e20d235241fac3f8ab6da2c222f2932acfa02949b"
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "bytes": 40646,
+      "lines": 955,
+      "sha256": "b51ddef9823a1a7a2615ffa1482f0b5917712d96e409977cfce7bac9c9a8aa0e"
+    },
+    {
+      "path": "pipeline/timeutil.py",
+      "bytes": 4276,
+      "lines": 131,
+      "sha256": "64b46c2e3482723e4d3053b1cb7c7aa66398d5cc360f37bfd4f96ffcdb22a7cc"
+    },
+    {
+      "path": "tests/App.test.tsx",
+      "bytes": 35862,
+      "lines": 815,
+      "sha256": "6fc2ee7bd00321ea45070698d4ff91a9822e7012314995a6ccc0c6c6786e8256"
+    },
+    {
+      "path": "tests/browserForecast.test.ts",
+      "bytes": 1026,
+      "lines": 27,
+      "sha256": "b117be2f4a9aac20357459114d1f4e31933054b70ae179482164a0e7e248874a"
+    },
+    {
+      "path": "tests/dataAccess.test.ts",
+      "bytes": 1896,
+      "lines": 50,
+      "sha256": "5bbd2cafe2ca77af5a26b7c34299af5ff2d9834c3a02dd1b303f0c7f7a4205ef"
+    },
+    {
+      "path": "tests/domain.test.ts",
+      "bytes": 1427,
+      "lines": 33,
+      "sha256": "78106ad8b04b451c57dc59f1bbae22307da593a7d241ddf94b48883d6951bc55"
+    },
+    {
+      "path": "tests/fixtures/browser_forecast_vectors.json",
+      "bytes": 1056,
+      "lines": 1,
+      "sha256": "9e0f884da42578b4cfc23c2ac92e12a90c1295112b76ccb57f7971d9217b4eae"
+    },
+    {
+      "path": "tests/format.test.ts",
+      "bytes": 1038,
+      "lines": 35,
+      "sha256": "41b9e2474af0fc1f451a3b1ee11fd9d0f3ad5e32002ee44ca99a2da51fa00af3"
+    },
+    {
+      "path": "tests/test_anchor_features.py",
+      "bytes": 1979,
+      "lines": 61,
+      "sha256": "14a54b2e2b644c6b87768d1a434e3149de2c5f577cb6b182de4ade61b6442a68"
+    },
+    {
+      "path": "tests/test_anomalies.py",
+      "bytes": 2977,
+      "lines": 80,
+      "sha256": "c9c1b4f1f3720a5637945d4b79b8b0b1ddcb98122f400f40b0b5ed6e46146032"
+    },
+    {
+      "path": "tests/test_clean.py",
+      "bytes": 2787,
+      "lines": 70,
+      "sha256": "bd3a7feef2d9d1d3e04c971daa4e28294614a4ad4d65ea95ffe046693eda6f74"
+    },
+    {
+      "path": "tests/test_common.py",
+      "bytes": 3494,
+      "lines": 85,
+      "sha256": "c92cce3909506f7ead44fd1a785775c7f87069703fa65e9d7a1a498d2488e032"
+    },
+    {
+      "path": "tests/test_forecast.py",
+      "bytes": 6313,
+      "lines": 148,
+      "sha256": "784cc706107858a8be24c2ac9a3f273d1bf827d61bd2f1cbd19be432f5e6c9ce"
+    },
+    {
+      "path": "tests/test_history.py",
+      "bytes": 2952,
+      "lines": 81,
+      "sha256": "d3f3b8ec7cec3cb39208b6673e0594c759402f2de073943ba666b2f383e0e715"
+    },
+    {
+      "path": "tests/test_history_analytics.py",
+      "bytes": 2173,
+      "lines": 57,
+      "sha256": "0fa82a2c8078ac2818cdae290db9c34762f7fdf745039f80994f877e2c64f55e"
+    },
+    {
+      "path": "tests/test_inference_api.py",
+      "bytes": 2886,
+      "lines": 90,
+      "sha256": "306c247deb6db2489c4d649cffef0271f21042a2600c18c279ff89be497ebeb0"
+    },
+    {
+      "path": "tests/test_lstm_benchmark.py",
+      "bytes": 3773,
+      "lines": 98,
+      "sha256": "7c4f5a2ea6f7fb76fcb798127ca2013d25365c85a001578ab5332cad78d830af"
+    },
+    {
+      "path": "tests/test_node_clusters.py",
+      "bytes": 3436,
+      "lines": 94,
+      "sha256": "f1e19f708dcfd828f03fd5c53d03d89994b2ca7ee56c735f82911f618e8fdc1e"
+    },
+    {
+      "path": "tests/test_overview.py",
+      "bytes": 2109,
+      "lines": 54,
+      "sha256": "8a32f2e9d8621f01b7216ffa8089ac0bc0ef33f0ef5c9369eefc500a8391e388"
+    },
+    {
+      "path": "tests/test_pipeline.py",
+      "bytes": 2862,
+      "lines": 75,
+      "sha256": "d6ec47358acfec0660c73dd079a98be702f7b979bfa2beac7d9fb72bc75c54a9"
+    },
+    {
+      "path": "tests/test_quality.py",
+      "bytes": 2121,
+      "lines": 64,
+      "sha256": "f86cbe7b370d4913bae0be0681fe11d33068ca76737a4959cdaf51067c41b79a"
+    },
+    {
+      "path": "tests/test_regional.py",
+      "bytes": 2193,
+      "lines": 46,
+      "sha256": "7cf3ff13977e2eb5328265d62f0da41b1c6c42f5bb2434885d531534e64fe99d"
+    },
+    {
+      "path": "tests/test_sources.py",
+      "bytes": 1570,
+      "lines": 46,
+      "sha256": "3f4e998ec1d573751f4ef03e32399b74ae739b574c2ae03b377735f2eee007ee"
+    },
+    {
+      "path": "tests/test_spike_risk.py",
+      "bytes": 4801,
+      "lines": 120,
+      "sha256": "f9f63940d4476a07abeb9a9bfab9bcdb6857acc68aab86f086e7ef28c986d849"
+    },
+    {
+      "path": "tests/test_timeutil.py",
+      "bytes": 2509,
+      "lines": 70,
+      "sha256": "f874aee718f79e2a8e5061c9b6d4bcffc9921233aadc66184156698e96b560dc"
+    },
+    {
+      "path": "tests/useAsyncResource.test.tsx",
+      "bytes": 1049,
+      "lines": 28,
+      "sha256": "aa114792374276264183a8ab5aef5035897b236514501a0d257076232737ba3c"
+    },
+    {
+      "path": "public/data/v1/anomalies.json",
+      "bytes": 1124510,
+      "lines": 1,
+      "sha256": "4717ea73e96213e2fa9cc96c7a2c49751dab455897b3d055702ba959b6a42cb7"
+    },
+    {
+      "path": "public/data/v1/coverage.json",
+      "bytes": 12355,
+      "lines": 525,
+      "sha256": "01e505c5b7c1bf2dc79775cbec8cd0de1a16fc2c66a551fadb900ff8e9b86dc0"
+    },
+    {
+      "path": "public/data/v1/forecast-model.json",
+      "bytes": 1146908,
+      "lines": 1,
+      "sha256": "b1b01dfb80c238c2dbda608f9b1576fa74a5fde0c8167ccb4b16c7ae8d42e050"
+    },
+    {
+      "path": "public/data/v1/forecasts.json",
+      "bytes": 3402887,
+      "lines": 1,
+      "sha256": "209041c77256e485d668a690736db403eacb8923db51ca317c0b435888f04da0"
+    },
+    {
+      "path": "public/data/v1/history.json",
+      "bytes": 1442285,
+      "lines": 1,
+      "sha256": "4b6ced469c9e531a901ed51f006e8fea8b69ba1fb5f82d832917ee09c6f3c686"
+    },
+    {
+      "path": "public/data/v1/lstm-benchmark.json",
+      "bytes": 1911515,
+      "lines": 1,
+      "sha256": "6663064991701be209545986aacdc5e4dabac69fea26841a8769fda020bfa60b"
+    },
+    {
+      "path": "public/data/v1/manifest.json",
+      "bytes": 460,
+      "lines": 21,
+      "sha256": "b369acd918910a2b2d4b0a2289c4a64d4e38bdf230f521b77ff5ac5dbfbd87ed"
+    },
+    {
+      "path": "public/data/v1/node-clusters.json",
+      "bytes": 38045,
+      "lines": 1,
+      "sha256": "633615c0f7760776feb5251fbc643584d3be6aaa6aa9db2e4ce9c41cd985bca8"
+    },
+    {
+      "path": "public/data/v1/overview.json",
+      "bytes": 1148481,
+      "lines": 51837,
+      "sha256": "0fedc7997e5b96e932a7a03c2ccff1ce0a1db522e51a8d91e46ca59e4b6f2194"
+    },
+    {
+      "path": "public/data/v1/price-summary.json",
+      "bytes": 13793,
+      "lines": 675,
+      "sha256": "958bc1cc30f57273056060c5bd59ae395f63b0e0b2f7e2dd958bce9a8cfd61eb"
+    },
+    {
+      "path": "public/data/v1/quality.json",
+      "bytes": 846,
+      "lines": 39,
+      "sha256": "5831bca981d1c744102ffc9380260e97923b64fb83e9d7e68023c055f3e29eed"
+    },
+    {
+      "path": "public/data/v1/regional.json",
+      "bytes": 1851604,
+      "lines": 1,
+      "sha256": "612091e846e8e865a4d27f7b5eb364748a006d1b4dbed40577fb7eda8d27e0d1"
+    },
+    {
+      "path": "public/data/v1/spike-risk.json",
+      "bytes": 2788636,
+      "lines": 1,
+      "sha256": "3d8d9331b2084ee7f5f43b5ee90a3aa01472cc8d9e57489b1a81ef20a0a79397"
+    },
+    {
+      "path": "artifacts/forecast/metadata.json",
+      "bytes": 1562178,
+      "lines": 47859,
+      "sha256": "089091ec12c6cbf4abaf63624257d2c774e64ad0be812c80651dd2a5d267bf4b"
+    },
+    {
+      "path": "artifacts/forecast/model_10.txt",
+      "bytes": 184882,
+      "lines": 1345,
+      "sha256": "188e66efab4d6dfd1cbea3ee2fc10387d1360818e63594b8b350dd6b3665836f"
+    },
+    {
+      "path": "artifacts/forecast/model_50.txt",
+      "bytes": 860202,
+      "lines": 5718,
+      "sha256": "cc0239e5b047a4906adf322404d612f349a782cebcc832cb5a02dd2a9eccaeec"
+    },
+    {
+      "path": "artifacts/forecast/model_90.txt",
+      "bytes": 296610,
+      "lines": 2134,
+      "sha256": "f84f285ea6096bee03f6d9b6153b3f6d4034222bd7ae5ffeb556e928d51da436"
+    },
+    {
+      "path": "artifacts/lstm-benchmark/metadata.json",
+      "bytes": 10662,
+      "lines": 446,
+      "sha256": "33b9d478e47ff77a11324f9f8d0e3f5f35f679bd0f75fd74df56988ac73be802"
+    },
+    {
+      "path": "artifacts/lstm-benchmark/metrics.json",
+      "bytes": 7549,
+      "lines": 317,
+      "sha256": "3e309f5ca72e966d8e0901ebbe04e5280d89f64317d76333bf88c08b46cc8ca7"
+    },
+    {
+      "path": "artifacts/lstm-benchmark/model.pt",
+      "bytes": 32433,
+      "lines": 776,
+      "sha256": "9d66994ad2c425f837bf28a2eaa919db0cc0e3591875367448950c45e939e7aa"
+    },
+    {
+      "path": "artifacts/node-clusters/metadata.json",
+      "bytes": 11844,
+      "lines": 448,
+      "sha256": "99a413baf2ecd988672f72bd1b9dcc469003a2d8a2549acd1b9f12e3f3a95138"
+    },
+    {
+      "path": "artifacts/node-clusters/metrics.json",
+      "bytes": 4187,
+      "lines": 207,
+      "sha256": "73dae538c6818d3180f3fdd983584c4d60d47ad04d50c12606cee87f3a6b9f4f"
+    },
+    {
+      "path": "artifacts/node-clusters/model.joblib",
+      "bytes": 6730,
+      "lines": 139,
+      "sha256": "d425aecdcb3fa11093d92b69367df39545a0bfc831b387b3c439236370002870"
+    },
+    {
+      "path": "artifacts/screenshots/browser-lab-idle.png",
+      "bytes": 575625,
+      "lines": 15383,
+      "sha256": "27a7c2e091a0437ce8e19a740775c19d907525a91e9a6d6d0b897d1a90c82dad"
+    },
+    {
+      "path": "artifacts/screenshots/browser-lab-result.png",
+      "bytes": 561332,
+      "lines": 14462,
+      "sha256": "4d995889c7dc446108d920dcaf9ed6dabbd409c955bb070acd2e215a916a8390"
+    },
+    {
+      "path": "artifacts/screenshots/clusters-desktop-full.png",
+      "bytes": 427412,
+      "lines": 10745,
+      "sha256": "2e6420d583eae416c588fb7bb6e4aad9934cb6add23141c1ce19c12598cbf57f"
+    },
+    {
+      "path": "artifacts/screenshots/clusters-desktop.png",
+      "bytes": 146906,
+      "lines": 3738,
+      "sha256": "50ef025ea7dff9af3876b4ea9c5126381f6a09fbaf6b316df7da79a42ec3f580"
+    },
+    {
+      "path": "artifacts/screenshots/clusters-mobile.png",
+      "bytes": 56009,
+      "lines": 1406,
+      "sha256": "ca6bca0693eebed42d8a8a163d683d694d1414002eae3597f0a7bf025573ddd5"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-forecast.png",
+      "bytes": 230046,
+      "lines": 6264,
+      "sha256": "d922c27f25813ca7640f9c6863febbd02c069549b8c7836a1982e353ae62d3f5"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-lstm.png",
+      "bytes": 204274,
+      "lines": 5527,
+      "sha256": "174172cd6b3c5794c687154628a71e48d1bccb2d8e30084436ce98f3b18495cd"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-ml-overview-full.png",
+      "bytes": 605685,
+      "lines": 15756,
+      "sha256": "dd2a58a705120975d73d97b8bcf37378c84e04a8b5ef194fe62c2223a2bb8bf3"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-ml-overview-mobile.png",
+      "bytes": 136029,
+      "lines": 3246,
+      "sha256": "80786e05a171987c4b368a73373c7a48a2b7a83d912ab932899fa9c4a1155866"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-ml-overview.png",
+      "bytes": 401802,
+      "lines": 10595,
+      "sha256": "5dbe0715614f0f07d6aafbf9191e5d3584d334f85e5871fab012afcae322251a"
+    },
+    {
+      "path": "artifacts/screenshots/dashboard-risk.png",
+      "bytes": 200295,
+      "lines": 5326,
+      "sha256": "74df43cd6c29dae31cf9af23af3ea6292e965ab4c176c42bff3014ef1a2bcea7"
+    },
+    {
+      "path": "artifacts/screenshots/dev-server-5173-fixed.png",
+      "bytes": 32221,
+      "lines": 964,
+      "sha256": "95aec920d9234cf6b75baf825ef8a26c4a3160a101d3ace9a1c20be493fe7487"
+    },
+    {
+      "path": "artifacts/screenshots/dev-server-fix-check.png",
+      "bytes": 107252,
+      "lines": 2593,
+      "sha256": "18192e3a613cd49530ca1fb470bf76d580455320a010cf513d1c60a4e9441dd2"
+    },
+    {
+      "path": "artifacts/screenshots/forecast-desktop-full.png",
+      "bytes": 433121,
+      "lines": 10913,
+      "sha256": "5fc6109519a93e664927770f9a0b60193880a8ea94471d291bb9592f6a4298cc"
+    },
+    {
+      "path": "artifacts/screenshots/forecast-desktop.png",
+      "bytes": 155946,
+      "lines": 3974,
+      "sha256": "4c390b8bda42cb8f4443b9380b798ad3c56e7ff676dc4ef6e2bb91c7221dc828"
+    },
+    {
+      "path": "artifacts/screenshots/forecast-mobile.png",
+      "bytes": 66159,
+      "lines": 1767,
+      "sha256": "8afeee36a7cb4a7a8c329ecace4688188609933f10d065971631c1fd8afb352e"
+    },
+    {
+      "path": "artifacts/screenshots/identity-anomalies.png",
+      "bytes": 422132,
+      "lines": 10843,
+      "sha256": "43cb880164353d369e7d90840d38973d5e4700a522a7b1775019541d4776b87e"
+    },
+    {
+      "path": "artifacts/screenshots/identity-clusters.png",
+      "bytes": 349382,
+      "lines": 9003,
+      "sha256": "ce9d46b14274131352ec9ad9e38b640d89e41d206ba5b74c0d41261431ab0e5e"
+    },
+    {
+      "path": "artifacts/screenshots/identity-forecast.png",
+      "bytes": 424359,
+      "lines": 10549,
+      "sha256": "8cdea968c4481b40884e8ae2883fb0bd89105d89e8284b09a7650564a022c848"
+    },
+    {
+      "path": "artifacts/screenshots/identity-history.png",
+      "bytes": 374035,
+      "lines": 9637,
+      "sha256": "eab079829fabf843ef84314ec95a6c054ef26cfce74b58cc40843eb03d279ee1"
+    },
+    {
+      "path": "artifacts/screenshots/identity-lstm.png",
+      "bytes": 380866,
+      "lines": 9294,
+      "sha256": "536a76e2a8b32ff55eb5a55f203fa9eed0a1f626b7620d6b7c3f43a1047942e3"
+    },
+    {
+      "path": "artifacts/screenshots/identity-regions.png",
+      "bytes": 421302,
+      "lines": 11086,
+      "sha256": "94627ef370baedb14961f9b7333d698059ca3ee6b0869d367824192e25ca15f1"
+    },
+    {
+      "path": "artifacts/screenshots/identity-risk.png",
+      "bytes": 336673,
+      "lines": 8896,
+      "sha256": "53327967ab1b8f1e265e6972d822eb9132f9ee9d2025ca312a2a887046b0638f"
+    },
+    {
+      "path": "artifacts/screenshots/lstm-desktop-full.png",
+      "bytes": 391203,
+      "lines": 9714,
+      "sha256": "f26585f977e6f8b9363eef1be0837c878e8827ec60f90dfa1be189b20302db1a"
+    },
+    {
+      "path": "artifacts/screenshots/lstm-desktop.png",
+      "bytes": 131494,
+      "lines": 3168,
+      "sha256": "08201a3f5c7a6fb386582d74074b1e4a52605b355e75c88e73baa8a823095e64"
+    },
+    {
+      "path": "artifacts/screenshots/lstm-mobile.png",
+      "bytes": 68610,
+      "lines": 1759,
+      "sha256": "e8fa374df9ecc05633bece9257a6ef2019dbcea540c77b6bb7dc88cab8058af8"
+    },
+    {
+      "path": "artifacts/screenshots/m8-market-overview-full.png",
+      "bytes": 265543,
+      "lines": 6511,
+      "sha256": "9d51a6b26c61302f2b723b5d7ef41743e62582c1ff2e0190c3f6a7a63cff5efc"
+    },
+    {
+      "path": "artifacts/screenshots/m8-market-overview-mobile.png",
+      "bytes": 51049,
+      "lines": 1257,
+      "sha256": "3868dcf4486ff0d52b307c023ed9baa4cc5c5fda97f682907bf1a08590aecd0d"
+    },
+    {
+      "path": "artifacts/screenshots/m8-market-overview.png",
+      "bytes": 165488,
+      "lines": 4171,
+      "sha256": "85bb8c1d8277001a11046934e8eae1a77c06aaa2c12f7ba03685a15f13a5de79"
+    },
+    {
+      "path": "artifacts/screenshots/m8-regional-intelligence-full.png",
+      "bytes": 288396,
+      "lines": 6986,
+      "sha256": "3689f0b1f54a7a3a7a37604dc2c484664573626d3b0ebd68646e9d678980dfdd"
+    },
+    {
+      "path": "artifacts/screenshots/m8-regional-intelligence-mobile.png",
+      "bytes": 58501,
+      "lines": 1478,
+      "sha256": "bd0d06027b52b8a0c4b558a34d5703ce306f55215c0149b2bbbca09372cbc66e"
+    },
+    {
+      "path": "artifacts/screenshots/m8-regional-intelligence.png",
+      "bytes": 171404,
+      "lines": 3983,
+      "sha256": "274ebbe53e9e7148938072ebd7d67d95f135e5923da62075d7f199fcfcd3593b"
+    },
+    {
+      "path": "artifacts/screenshots/m82-anomalies.png",
+      "bytes": 111844,
+      "lines": 2526,
+      "sha256": "70bbf2cf49986387e48ee7a1de4c11708f9630eebab958963a94f0a5113d1250"
+    },
+    {
+      "path": "artifacts/screenshots/m82-clusters.png",
+      "bytes": 139976,
+      "lines": 3133,
+      "sha256": "c8eb8c83d7066f779af4d8af228c5b0c90f00d84369197d5a2bb0f399cff0901"
+    },
+    {
+      "path": "artifacts/screenshots/m82-forecast.png",
+      "bytes": 140894,
+      "lines": 3262,
+      "sha256": "3a54b3e487dbe2d4b9231f575a3b51f7e3c952e5f560178800cfb9b0188f770b"
+    },
+    {
+      "path": "artifacts/screenshots/m82-history.png",
+      "bytes": 123388,
+      "lines": 2868,
+      "sha256": "cfcc5d4ec2e6988f2fb7626ff7b23c73072d244457daf4057a961e6250cfad86"
+    },
+    {
+      "path": "artifacts/screenshots/m82-lstm.png",
+      "bytes": 112311,
+      "lines": 2567,
+      "sha256": "66cdf0b311b9e1cca9f815b4ccf405976fa24f1985b39a70bd837cdc5de80592"
+    },
+    {
+      "path": "artifacts/screenshots/m82-method.png",
+      "bytes": 96100,
+      "lines": 2092,
+      "sha256": "1452e6b54d9f16c6241cf4736aac9ef20c2112ed60e0f2a2163963029ea8c252"
+    },
+    {
+      "path": "artifacts/screenshots/m82-ml.png",
+      "bytes": 118869,
+      "lines": 2766,
+      "sha256": "a37413f9de39458b153f16c57db35ad1fb236c793e856d9b2a750ea61e8539cf"
+    },
+    {
+      "path": "artifacts/screenshots/m82-overview-1920.png",
+      "bytes": 189049,
+      "lines": 4823,
+      "sha256": "f7b9c6803c1336cbaaa3236778a27df5aaa12f08bc2e77c867bb7ac11226ca84"
+    },
+    {
+      "path": "artifacts/screenshots/m82-overview-mobile.png",
+      "bytes": 43404,
+      "lines": 1039,
+      "sha256": "fc48214d38957c0727f9180d57e0658cda2db7c292f5d0fd31ff8493b5a06b1c"
+    },
+    {
+      "path": "artifacts/screenshots/m82-overview.png",
+      "bytes": 168903,
+      "lines": 4373,
+      "sha256": "74b4fbe77907b2f517dadfb43f2faa3489c012fd04a41683692619fe961e8667"
+    },
+    {
+      "path": "artifacts/screenshots/m82-regions.png",
+      "bytes": 143715,
+      "lines": 3349,
+      "sha256": "ba5fa10ed972788c7b65621371934c8c3c7ee00bae052393560dfc8eae8be004"
+    },
+    {
+      "path": "artifacts/screenshots/m82-risk.png",
+      "bytes": 107547,
+      "lines": 2485,
+      "sha256": "7821b83abc290b80abddd7a307afbc92adf7ed38db63df3e120115dde6c26c04"
+    },
+    {
+      "path": "artifacts/screenshots/m84-clusters.png",
+      "bytes": 141531,
+      "lines": 3262,
+      "sha256": "03cf67a4f94d471672fc82221a396e073d4ac619c6096e084648256d70716201"
+    },
+    {
+      "path": "artifacts/screenshots/m84-lab-prediction.png",
+      "bytes": 130139,
+      "lines": 3084,
+      "sha256": "6e8db7eefc2a88957e4a42f45274f8fe537084bb806b1e190ea72818e9a06fc0"
+    },
+    {
+      "path": "artifacts/screenshots/m84-lab.png",
+      "bytes": 97542,
+      "lines": 2101,
+      "sha256": "e53b99520eb03faa9e5331d334a6f4f2258620415524c4b02febb1259de6de2c"
+    },
+    {
+      "path": "artifacts/screenshots/m84-ml.png",
+      "bytes": 134422,
+      "lines": 2952,
+      "sha256": "55a1a8a6827b7bd43dfa1d36e880c6af44e295dd04267ee4c241bfec11ce01c8"
+    },
+    {
+      "path": "artifacts/screenshots/m84-overview.png",
+      "bytes": 204359,
+      "lines": 4910,
+      "sha256": "493abaaebb58414625fc4dafe499a494656a8c5e3efea220a7a43cd28e1ca38b"
+    },
+    {
+      "path": "artifacts/screenshots/m84-regions.png",
+      "bytes": 165540,
+      "lines": 3807,
+      "sha256": "7e2ada2606012c114bd33291827426612f862efa81c7b14d8e3861a0f306dbca"
+    },
+    {
+      "path": "artifacts/screenshots/modern-market-overview-1920.png",
+      "bytes": 196104,
+      "lines": 4811,
+      "sha256": "d30342e60aa06f38846b9d4fe833cb867733ad420c37e189d687c4bf0a47a0c8"
+    },
+    {
+      "path": "artifacts/screenshots/modern-market-overview-full.png",
+      "bytes": 280058,
+      "lines": 6619,
+      "sha256": "df0182e9644cbb954f7de35466f6c9e2d7aa9bffb1e61581d09244fa380052d2"
+    },
+    {
+      "path": "artifacts/screenshots/modern-market-overview.png",
+      "bytes": 190033,
+      "lines": 4557,
+      "sha256": "96b8b8dbe237fd622b819d2cca214419e050940a4175bc6b7686b8f90bdd2b63"
+    },
+    {
+      "path": "artifacts/screenshots/modern-shell-regions.png",
+      "bytes": 142465,
+      "lines": 3220,
+      "sha256": "933a5feaa39e654710d9b03657755e7e93d13b30d784e98e15cd63472f1754b5"
+    },
+    {
+      "path": "artifacts/screenshots/ref-style-hover-tooltip.png",
+      "bytes": 185331,
+      "lines": 4533,
+      "sha256": "4099c88866ad84f6e7d7d7c7e3c680d77ce8f250e4f2fee24c2cdd4970fd25a4"
+    },
+    {
+      "path": "artifacts/screenshots/ref-style-market-overview-full.png",
+      "bytes": 293870,
+      "lines": 7148,
+      "sha256": "656e0ef4a619fc7563336bec2661b1e514ceaedf7bbab713e64ced1488d21aeb"
+    },
+    {
+      "path": "artifacts/screenshots/ref-style-market-overview.png",
+      "bytes": 177553,
+      "lines": 4171,
+      "sha256": "8d3b6843554c638fcd23cb549971c65334fc5cf402499eece3396f485503be1a"
+    },
+    {
+      "path": "artifacts/screenshots/risk-desktop-full.png",
+      "bytes": 317261,
+      "lines": 7726,
+      "sha256": "232a1b3e9c6d279125081d3d2122f6a824c5485f9acb952882a1bd4e1b092d95"
+    },
+    {
+      "path": "artifacts/screenshots/risk-desktop.png",
+      "bytes": 129071,
+      "lines": 3241,
+      "sha256": "b908478db3e29dd2d4c8e3d2c0537b08f1dd1904f686b47af38ca082066f33d1"
+    },
+    {
+      "path": "artifacts/screenshots/risk-mobile.png",
+      "bytes": 62458,
+      "lines": 1616,
+      "sha256": "d4e62c15420aa638a2198e45d3bf8efd80cd60e585f837dac04070ad347f8be3"
+    },
+    {
+      "path": "artifacts/screenshots/soft-market-overview-1920.png",
+      "bytes": 710275,
+      "lines": 18480,
+      "sha256": "b4596ea4d5791534e1aee223a3b4a2963888dc86880a2c9bd5d9ccb3f8495dad"
+    },
+    {
+      "path": "artifacts/screenshots/soft-market-overview-mobile.png",
+      "bytes": 183831,
+      "lines": 4846,
+      "sha256": "c7fe518cef0d9062b43924898e005e3bb72ad9547bcf58c8ef83bbfc5cba42ae"
+    },
+    {
+      "path": "artifacts/screenshots/soft-market-overview.png",
+      "bytes": 648162,
+      "lines": 16706,
+      "sha256": "81ce407fe9a104aa71a11dda09f64150eee7b4387580ac2b19694a1cd3148f82"
+    },
+    {
+      "path": "artifacts/screenshots/soft-shell-regions.png",
+      "bytes": 255107,
+      "lines": 6158,
+      "sha256": "004f38e105ddc4f662264eaf479a1d102214161acc59d19df5c74e4feb791e51"
+    },
+    {
+      "path": "artifacts/screenshots/v3-market-overview-1920.png",
+      "bytes": 176177,
+      "lines": 4132,
+      "sha256": "7678c3fd43e3ffae6e977f295ed33ac638816eefa1299a5730e929150b62886a"
+    },
+    {
+      "path": "artifacts/screenshots/v3-market-overview-full.png",
+      "bytes": 300072,
+      "lines": 7346,
+      "sha256": "ca316957610d3be9d0984080a34cb5c84cfcab05b1f1251d0f95089399ff493f"
+    },
+    {
+      "path": "artifacts/screenshots/v3-market-overview.png",
+      "bytes": 177265,
+      "lines": 4303,
+      "sha256": "01ac5777f68f4faab488abae0cb09a88ad18138888e8a3a15701141248631d58"
+    },
+    {
+      "path": "artifacts/screenshots/v3-shell-regions.png",
+      "bytes": 140814,
+      "lines": 3280,
+      "sha256": "2d56a902f08138071b3f2cc1686757ea3c9e54531b87cb5e4ef956264ccf40c9"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-anomalies.png",
+      "bytes": 339341,
+      "lines": 8807,
+      "sha256": "08b27a4ede7724e0b98e528e95732a1610a41a4596ac36928704afba701b8a92"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-clusters.png",
+      "bytes": 288645,
+      "lines": 6947,
+      "sha256": "ddc242e68a739269d91e5d88ac6168e22902b5096416e4ca5a77f2eebcc75b02"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-forecast.png",
+      "bytes": 351088,
+      "lines": 8963,
+      "sha256": "7e50ab166df5a385bc9884e947e8ae0a58b7048a88709871efa5dd231fe31ef2"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-history.png",
+      "bytes": 304463,
+      "lines": 7436,
+      "sha256": "c2a3f70f030f9cab2b74d32b301a2b5e6fb05ac9e357b1a9abeb1aa00e667ac6"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-lab.png",
+      "bytes": 274696,
+      "lines": 7212,
+      "sha256": "a387ecdc1b241be514839087e430dc2b3550b8370eefd2afc9c28e03908136c7"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-lstm.png",
+      "bytes": 314992,
+      "lines": 7810,
+      "sha256": "1cd48e3f4327ecc285e0f9201576edc853d07266c2eb10d21d0610c92638e493"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-ml.png",
+      "bytes": 173056,
+      "lines": 3973,
+      "sha256": "8a911d215e4fdc1b36761f69df972acea7c4938be5af0bc412e2eca72a954303"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-overview.png",
+      "bytes": 236946,
+      "lines": 5767,
+      "sha256": "3aef9c8ccf53c0b7e1b98aa99635f58ef9217a08270dd4b698950786e1b8bff1"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-regions.png",
+      "bytes": 388099,
+      "lines": 9895,
+      "sha256": "5f606800f102e785fce6fc454d9cf8fd6ad51411c11576506ef5007959db3492"
+    },
+    {
+      "path": "artifacts/screenshots/vivid-risk.png",
+      "bytes": 271266,
+      "lines": 6630,
+      "sha256": "429b73049eac50a0c905ceea8d7324a86f38218989dc2cf5b07bc81479328ea9"
+    },
+    {
+      "path": "artifacts/spike-risk/metadata.json",
+      "bytes": 1113646,
+      "lines": 34689,
+      "sha256": "bf5283ea2b22e7efd4552e6c2fd930d2944c75df9ae8a1a14f1683b008cb9ec1"
+    },
+    {
+      "path": "artifacts/spike-risk/model_lightgbm.txt",
+      "bytes": 815134,
+      "lines": 4847,
+      "sha256": "d273d3c51de9d7dacf2bdf26ef641412754bacf9857da77eb2555fdd8fae595a"
+    }
+  ]
+}

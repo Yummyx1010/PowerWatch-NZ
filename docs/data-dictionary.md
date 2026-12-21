@@ -101,3 +101,16 @@ Raw files remain untouched in `data/raw/`; standardised records live in
   node/day (mean/min/max/period count/status), derived metrics (latest prices, regional spread,
   7-day half-hour price standard deviation, largest daily-mean move, 30-day ratio flags, negative
   price count) and a `definitions` object stating each calculation rule.
+
+## Reproducible committed samples
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| `data/samples/final_prices_sample.csv` | 4,364 | `681856bc49a4f588fd2f5bacb9b8e871576f8ec13f1f9f78bdf6f99f208451f5` |
+| `data/samples/final_prices_sample.parquet` | 5,061 | `48bd24d57df93f467691fd90e95d0508e1b48b74d38df6df5110ea98e4686a2b` |
+| `data/samples/single_node_OTA2201_20260328.csv` | 2,002 | `b44f92104dd559549f5d2aab53fe6e7db57b1be67154fdee514cafdd0ce20503` |
+
+The sample contains 144 real rows: 3 representative nodes × 48 trading periods on 2026-11-19.
+Regenerate with `python -m pipeline.cli export`; re-download raw source files with
+`python -m pipeline.cli download`. Raw downloads live in `data/raw/` and are gitignored.
+`public/data/sample-summary.json` is the compact payload consumed by the React shell.

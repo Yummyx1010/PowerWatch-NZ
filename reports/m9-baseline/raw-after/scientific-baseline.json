@@ -1,0 +1,266 @@
+{
+  "byte_level_invariants": {
+    "model_artifacts": [
+      {
+        "path": "artifacts/forecast/model_10.txt",
+        "bytes": 184882,
+        "sha256": "188e66efab4d6dfd1cbea3ee2fc10387d1360818e63594b8b350dd6b3665836f"
+      },
+      {
+        "path": "artifacts/forecast/model_50.txt",
+        "bytes": 860202,
+        "sha256": "cc0239e5b047a4906adf322404d612f349a782cebcc832cb5a02dd2a9eccaeec"
+      },
+      {
+        "path": "artifacts/forecast/model_90.txt",
+        "bytes": 296610,
+        "sha256": "f84f285ea6096bee03f6d9b6153b3f6d4034222bd7ae5ffeb556e928d51da436"
+      }
+    ],
+    "metadata": {
+      "path": "artifacts/forecast/metadata.json",
+      "bytes": 1562178,
+      "sha256": "089091ec12c6cbf4abaf63624257d2c774e64ad0be812c80651dd2a5d267bf4b"
+    },
+    "static_payloads": [
+      {
+        "path": "public/data/v1/manifest.json",
+        "bytes": 460,
+        "sha256": "b369acd918910a2b2d4b0a2289c4a64d4e38bdf230f521b77ff5ac5dbfbd87ed"
+      },
+      {
+        "path": "public/data/v1/coverage.json",
+        "bytes": 12355,
+        "sha256": "01e505c5b7c1bf2dc79775cbec8cd0de1a16fc2c66a551fadb900ff8e9b86dc0"
+      },
+      {
+        "path": "public/data/v1/quality.json",
+        "bytes": 846,
+        "sha256": "5831bca981d1c744102ffc9380260e97923b64fb83e9d7e68023c055f3e29eed"
+      },
+      {
+        "path": "public/data/v1/overview.json",
+        "bytes": 1148481,
+        "sha256": "0fedc7997e5b96e932a7a03c2ccff1ce0a1db522e51a8d91e46ca59e4b6f2194"
+      },
+      {
+        "path": "public/data/v1/regional.json",
+        "bytes": 1851604,
+        "sha256": "612091e846e8e865a4d27f7b5eb364748a006d1b4dbed40577fb7eda8d27e0d1"
+      },
+      {
+        "path": "public/data/v1/anomalies.json",
+        "bytes": 1124510,
+        "sha256": "4717ea73e96213e2fa9cc96c7a2c49751dab455897b3d055702ba959b6a42cb7"
+      },
+      {
+        "path": "public/data/v1/history.json",
+        "bytes": 1442285,
+        "sha256": "4b6ced469c9e531a901ed51f006e8fea8b69ba1fb5f82d832917ee09c6f3c686"
+      },
+      {
+        "path": "public/data/v1/forecasts.json",
+        "bytes": 3402887,
+        "sha256": "209041c77256e485d668a690736db403eacb8923db51ca317c0b435888f04da0"
+      },
+      {
+        "path": "public/data/v1/spike-risk.json",
+        "bytes": 2788636,
+        "sha256": "3d8d9331b2084ee7f5f43b5ee90a3aa01472cc8d9e57489b1a81ef20a0a79397"
+      },
+      {
+        "path": "public/data/v1/node-clusters.json",
+        "bytes": 38045,
+        "sha256": "633615c0f7760776feb5251fbc643584d3be6aaa6aa9db2e4ce9c41cd985bca8"
+      },
+      {
+        "path": "public/data/v1/lstm-benchmark.json",
+        "bytes": 1911515,
+        "sha256": "6663064991701be209545986aacdc5e4dabac69fea26841a8769fda020bfa60b"
+      },
+      {
+        "path": "public/data/v1/forecast-model.json",
+        "bytes": 1146908,
+        "sha256": "b1b01dfb80c238c2dbda608f9b1576fa74a5fde0c8167ccb4b16c7ae8d42e050"
+      }
+    ],
+    "expected_model_hashes": {
+      "model_10.txt": "188e66efab4d6dfd1cbea3ee2fc10387d1360818e63594b8b350dd6b3665836f",
+      "model_50.txt": "cc0239e5b047a4906adf322404d612f349a782cebcc832cb5a02dd2a9eccaeec",
+      "model_90.txt": "f84f285ea6096bee03f6d9b6153b3f6d4034222bd7ae5ffeb556e928d51da436"
+    },
+    "browser_bundle_hashes": {
+      "model_10.txt": "188e66efab4d6dfd1cbea3ee2fc10387d1360818e63594b8b350dd6b3665836f",
+      "model_50.txt": "cc0239e5b047a4906adf322404d612f349a782cebcc832cb5a02dd2a9eccaeec",
+      "model_90.txt": "f84f285ea6096bee03f6d9b6153b3f6d4034222bd7ae5ffeb556e928d51da436"
+    }
+  },
+  "numerical_invariants": {
+    "forecast": {
+      "recordCount": 7380,
+      "firstTargetDate": "2026-10-25",
+      "lastTargetDate": "2026-11-23",
+      "modelVersion": "m7-lightgbm-residual-v2",
+      "featureVersion": "m7-daymean-features-v1",
+      "testMae": 22.837,
+      "testRmse": 32.452,
+      "empiricalCoverage": 0.96,
+      "averageWidth": 137.767,
+      "isStale": true,
+      "dataAgeDays": 14
+    },
+    "spike_risk": {
+      "modelVersion": "m7c-elevated-risk-v1",
+      "averagePrecision": 0.136,
+      "rocAuc": 0.9495,
+      "brier": 0.0004,
+      "acceptancePassed": false,
+      "underpowered": null
+    },
+    "node_clusters": {
+      "modelVersion": "m7d-node-clusters-v1",
+      "selectedK": 3,
+      "silhouette": 0.491,
+      "projectedVsRefitAri": 0.903,
+      "nodeCount": 249,
+      "clusterCounts": {
+        "0": 160,
+        "1": 82,
+        "2": 7
+      }
+    },
+    "lstm": {
+      "modelVersion": "m7f-lstm-benchmark-v1",
+      "status": "deep_learning_benchmark_only",
+      "acceptancePassed": false,
+      "foldCount": 5,
+      "foldsBeatingPersistence": 4,
+      "overallLstmMae": 28.468,
+      "overallLightgbmMae": 22.548
+    }
+  },
+  "semantic_invariants": {
+    "modelVersion": "m7-lightgbm-residual-v2",
+    "featureVersion": "m7-daymean-features-v1",
+    "featureOrderHash": "4f261da964b2b2348b8505c1efd0db222a0cd28a02efa0574aafa9f066e3e366",
+    "numericFeatureCount": 41,
+    "categoricalFeatureCount": 3,
+    "browserFeatureOrderMatchesPython": true,
+    "calibration": {
+      "lowerOffset": -36.80089151121311,
+      "upperOffset": 18.316745400750985
+    },
+    "pointInTimeAudit": {
+      "allTrainingLabelsFinal": true,
+      "calendarLagPolicy": "Calendar-day lags; unavailable dates remain NaN and are never filled.",
+      "forecastCutoff": "Features available by end of trading date D; target is trading date D+1.",
+      "interimFeatureFlagPresent": true,
+      "passed": true,
+      "targetDateAfterFeatureDate": true,
+      "targetsExcludedFromFeatureColumns": true
+    },
+    "dataVersion": "2026-11-23",
+    "testSetStatus": "development_holdout_indirectly_used_for_model_selection",
+    "riskResearchOnly": false,
+    "forecastIllustrative": false,
+    "forecastValueKind": "model_output"
+  },
+  "data_contracts": [
+    {
+      "path": "public/data/v1/manifest.json",
+      "schemaVersion": "1.0",
+      "dataVersion": "2026-11-23",
+      "generatedFor": null,
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/coverage.json",
+      "schemaVersion": null,
+      "dataVersion": null,
+      "generatedFor": null,
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/quality.json",
+      "schemaVersion": "1.0",
+      "dataVersion": null,
+      "generatedFor": null,
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/overview.json",
+      "schemaVersion": "1.0",
+      "dataVersion": null,
+      "generatedFor": "2026-11-22",
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/regional.json",
+      "schemaVersion": "1.0",
+      "dataVersion": null,
+      "generatedFor": null,
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/anomalies.json",
+      "schemaVersion": "1.0",
+      "dataVersion": null,
+      "generatedFor": null,
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/history.json",
+      "schemaVersion": "1.0",
+      "dataVersion": null,
+      "generatedFor": null,
+      "modelVersion": null,
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/forecasts.json",
+      "schemaVersion": "1.0",
+      "dataVersion": "2026-11-23",
+      "generatedFor": "2026-12-07",
+      "modelVersion": "m7-lightgbm-residual-v2",
+      "featureVersion": "m7-daymean-features-v1"
+    },
+    {
+      "path": "public/data/v1/spike-risk.json",
+      "schemaVersion": "1.0",
+      "dataVersion": "2026-11-23",
+      "generatedFor": "2026-12-08",
+      "modelVersion": "m7c-elevated-risk-v1",
+      "featureVersion": "m7c-elevated-risk-features-v1"
+    },
+    {
+      "path": "public/data/v1/node-clusters.json",
+      "schemaVersion": "1.0",
+      "dataVersion": "2026-11-23",
+      "generatedFor": null,
+      "modelVersion": "m7d-node-clusters-v1",
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/lstm-benchmark.json",
+      "schemaVersion": "1.0",
+      "dataVersion": "2026-11-23",
+      "generatedFor": null,
+      "modelVersion": "m7f-lstm-benchmark-v1",
+      "featureVersion": null
+    },
+    {
+      "path": "public/data/v1/forecast-model.json",
+      "schemaVersion": "browser-forecast-v1",
+      "dataVersion": "2026-11-23",
+      "generatedFor": null,
+      "modelVersion": "m7-lightgbm-residual-v2",
+      "featureVersion": "m7-daymean-features-v1"
+    }
+  ]
+}

@@ -10,6 +10,14 @@ import pandas as pd
 
 from .clean import clean_source
 from .anomalies import write_anomaly_payload
+from .common.paths import (
+    DEFAULT_MANIFEST,
+    DEFAULT_PROCESSED,
+    DEFAULT_PUBLIC,
+    DEFAULT_QUALITY,
+    DEFAULT_RAW,
+    DEFAULT_SOURCES_QUALITY,
+)
 from .config import NSP_TABLE_BLOB, UNIQUE_REPRESENTATIVE_NODES
 from .download import fetch_file
 from .history import coverage_summary, load_manifest, mark_processed, spec_from_entry, write_json
@@ -18,13 +26,6 @@ from .nodes import load_node_mapping
 from .overview import write_overview_payload
 from .quality import aggregate_quality, validate_source
 from .regional import write_regional_payload
-
-DEFAULT_MANIFEST = Path("data/manifest.json")
-DEFAULT_RAW = Path("data/raw")
-DEFAULT_PROCESSED = Path("data/processed")
-DEFAULT_PUBLIC = Path("public/data/v1")
-DEFAULT_QUALITY = Path("data/quality-report.json")
-DEFAULT_SOURCES_QUALITY = Path("data/quality-by-source.json")
 
 
 def ensure_node_mapping(raw_dir: Path) -> Path:

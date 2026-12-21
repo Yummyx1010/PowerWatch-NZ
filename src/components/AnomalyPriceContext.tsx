@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { AnomalyEvent, RegionalV1 } from "../lib/data";
 import { formatNzdPerMwh, formatShortDate } from "../lib/format";
 import { colorForAnomalyType } from "../lib/nodeColors";
+import { median as domainMedian } from "../domain/stats";
 
 const W = 760;
 const H = 220;
@@ -32,10 +33,7 @@ interface PriceContext {
 }
 
 function median(values: number[]): number {
-  if (!values.length) return Number.NaN;
-  const sorted = [...values].sort((a, b) => a - b);
-  const middle = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0 ? (sorted[middle - 1] + sorted[middle]) / 2 : sorted[middle];
+  return domainMedian(values) ?? Number.NaN;
 }
 
 function priorValues(values: Array<number | null>, index: number, window: number): number[] {

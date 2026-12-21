@@ -25,14 +25,9 @@ from sklearn.metrics import (
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 
-from .forecast import (
-    _data_version,
-    _iso_now,
-    _read_json,
-    _round,
-    _sha256_file,
-    _write_json,
-)
+from .common.io import read_json, sha256_file, write_json
+from .common.metrics import round_value
+from .common.versioning import data_version, iso_now
 
 MODEL_VERSION = "m7d-node-clusters-v1"
 FEATURE_VERSION = "m7d-node-behaviour-features-v1"
@@ -228,9 +223,9 @@ def _kmeans(k: int) -> KMeans:
 def _quality(scores: np.ndarray, labels: np.ndarray) -> dict[str, Any]:
     counts = np.bincount(labels)
     return {
-        "silhouette": _round(float(silhouette_score(scores, labels))),
-        "calinskiHarabasz": _round(float(calinski_harabasz_score(scores, labels))),
-        "daviesBouldin": _round(float(davies_bouldin_score(scores, labels))),
+        "silhouette": round_value(float(silhouette_score(scores, labels))),
+        "calinskiHarabasz": round_value(float(calinski_harabasz_score(scores, labels))),
+        "daviesBouldin": round_value(float(davies_bouldin_score(scores, labels))),
         "minClusterSize": int(counts.min()),
         "clusterSizes": [int(value) for value in counts],
     }
@@ -254,8 +249,8 @@ def _stability(
     refit = _kmeans(k).fit(recent_scores)
     return {
         "commonNodes": len(common),
-        "projectedVsRefitAri": _round(float(adjusted_rand_score(projected, refit.labels_))),
-        "earlyVsRefitAri": _round(float(adjusted_rand_score(early_model.labels_, refit.labels_))),
+        "projectedVsRefitAri": round_value(float(adjusted_rand_score(projected, refit.labels_))),
+        "earlyVsRefitAri": round_value(float(adjusted_rand_score(early_model.labels_, refit.labels_))),
     }
 
 
@@ -276,11 +271,11 @@ def _cluster_profiles(
             {
                 "cluster": int(cluster),
                 "count": int(len(subset)),
-                "share": _round(len(subset) / len(frame), 4),
+                "share": round_value(len(subset) / len(frame), 4),
                 "islandMix": {str(key): int(value) for key, value in subset["island"].value_counts().items()},
                 "regionMix": {str(key): int(value) for key, value in subset["region"].value_counts().items()},
                 "profile": {
-                    key: _round(float(subset[key].mean()))
+                    key: round_value(float(subset[key].mean()))
                     for key in (
                         "log_median_price",
                         "daily_volatility",
@@ -413,16 +408,16 @@ def train_clusters(
     profiles = _cluster_profiles(features, scores, labels)
 
     joblib.dump(pipeline, model_dir / "model.joblib")
-    model_hashes = {"model.joblib": _sha256_file(model_dir / "model.joblib")}
+    model_hashes = {"model.joblib": sha256_file(model_dir / "model.joblib")}
     pca = pipeline.named_steps["pca"]
     metadata: dict[str, Any] = {
         "schemaVersion": SCHEMA_VERSION,
         "modelVersion": MODEL_VERSION,
         "featureVersion": FEATURE_VERSION,
-        "createdAt": _iso_now(),
+        "createdAt": iso_now(),
         "seed": SEED,
         "versions": {"python": platform.python_version(), "scikitLearn": sklearn.__version__, "pandas": pd.__version__, "numpy": np.__version__},
-        "trainingTimeSeconds": _round(time.perf_counter() - started),
+        "trainingTimeSeconds": round_value(time.perf_counter() - started),
         "nodeCount": int(len(features)),
         "analysisWindow": window,
         "stabilityWindows": {"earlyEnd": EARLY_END, "recentStart": RECENT_START},
@@ -430,24 +425,24 @@ def train_clusters(
         "featureDescriptions": FEATURE_DESCRIPTIONS,
         "pcaComponents": int(n_components),
         "pcaExplainedVariance": [float(value) for value in pca.explained_variance_ratio_],
-        "pcaExplainedVarianceTotal": _round(float(sum(pca.explained_variance_ratio_)), 4),
+        "pcaExplainedVarianceTotal": round_value(float(sum(pca.explained_variance_ratio_)), 4),
         "clusterSearch": search,
         "selection": {"k": selected_k, "method": "max silhouette among stable candidates", "stableCandidates": len(eligible)},
         "selectionQuality": best["quality"],
         "selectionStability": best["stability"],
         "clusterProfiles": profiles,
         "modelHashes": model_hashes,
-        "dataVersion": _data_version(manifest_path),
+        "dataVersion": data_version(manifest_path),
         "limitations": [
             "Descriptive historical clustering, not forecasting or trading advice.",
             "Cluster labels are not stable across independently refitted models.",
             "No external demand, weather, outage or constraint data are used.",
         ],
     }
-    _write_json(model_dir / "metadata.json", metadata)
-    _write_json(model_dir / "metrics.json", {"clusterSearch": search, "selection": metadata["selection"]})
+    write_json(model_dir / "metadata.json", metadata)
+    write_json(model_dir / "metrics.json", {"clusterSearch": search, "selection": metadata["selection"]})
 
-    generated_at = _iso_now()
+    generated_at = iso_now()
     node_rows = []
     for node in sorted(features.index):
         row = features.loc[node]
@@ -458,8 +453,8 @@ def train_clusters(
                 "island": str(row["island"]),
                 "region": str(row["region"]),
                 "cluster": int(labels[list(features.index).index(node)]),
-                "pca1": _round(float(scores[list(features.index).index(node), 0]), 4),
-                "pca2": _round(float(scores[list(features.index).index(node), 1]), 4) if scores.shape[1] > 1 else 0.0,
+                "pca1": round_value(float(scores[list(features.index).index(node), 0]), 4),
+                "pca2": round_value(float(scores[list(features.index).index(node), 1]), 4) if scores.shape[1] > 1 else 0.0,
             }
         )
     payload = {
@@ -485,7 +480,7 @@ def train_clusters(
             "stability": "Temporal stability is evaluated with ARI across fixed early and recent windows.",
         },
     }
-    _write_json(output_path, payload, compact=True)
+    write_json(output_path, payload, compact=True)
     if report_path:
         _write_report(report_path, metadata, payload)
     return {"metadata": metadata, "payload": payload}
@@ -499,8 +494,8 @@ def assign_clusters(
     manifest_path: Path | None = None,
 ) -> dict[str, Any]:
     model_dir = Path(model_dir)
-    metadata = _read_json(model_dir / "metadata.json")
-    if model_dir.joinpath("model.joblib").exists() and _sha256_file(model_dir / "model.joblib") != metadata["modelHashes"]["model.joblib"]:
+    metadata = read_json(model_dir / "metadata.json")
+    if model_dir.joinpath("model.joblib").exists() and sha256_file(model_dir / "model.joblib") != metadata["modelHashes"]["model.joblib"]:
         raise ValueError("Node clustering artifact hash mismatch")
     pipeline = joblib.load(model_dir / "model.joblib")
     features, _ = build_node_features(processed_dir)
@@ -516,15 +511,15 @@ def assign_clusters(
                 "island": str(row["island"]),
                 "region": str(row["region"]),
                 "cluster": int(labels[position]),
-                "pca1": _round(float(scores[position, 0]), 4),
-                "pca2": _round(float(scores[position, 1]), 4) if scores.shape[1] > 1 else 0.0,
+                "pca1": round_value(float(scores[position, 0]), 4),
+                "pca2": round_value(float(scores[position, 1]), 4) if scores.shape[1] > 1 else 0.0,
             }
         )
     payload = {
         "schemaVersion": SCHEMA_VERSION,
         "modelVersion": MODEL_VERSION,
-        "generatedAt": _iso_now(),
-        "dataVersion": _data_version(manifest_path),
+        "generatedAt": iso_now(),
+        "dataVersion": data_version(manifest_path),
         "modelKind": "descriptive_node_behaviour_clustering",
         "valueKind": "model_output",
         "illustrative": False,
@@ -541,5 +536,5 @@ def assign_clusters(
             "stability": "Temporal stability is evaluated with ARI across fixed early and recent windows.",
         },
     }
-    _write_json(output_path, payload, compact=True)
+    write_json(output_path, payload, compact=True)
     return payload

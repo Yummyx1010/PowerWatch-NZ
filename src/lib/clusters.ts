@@ -1,3 +1,5 @@
+import { clusterRepository } from "../data/repositories";
+
 export interface ClusterProfile {
   cluster: number;
   count: number;
@@ -55,17 +57,10 @@ export interface ClusterPayload {
   notes: Record<string, string>;
 }
 
-let clusterPromise: Promise<ClusterPayload | null> | null = null;
-
 export function loadClusterData(): Promise<ClusterPayload | null> {
-  if (!clusterPromise) {
-    clusterPromise = fetch(`${import.meta.env.BASE_URL}data/v1/node-clusters.json`)
-      .then((response) => (response.ok ? (response.json() as Promise<ClusterPayload>) : null))
-      .catch(() => null);
-  }
-  return clusterPromise;
+  return clusterRepository.load();
 }
 
 export function resetClusterData(): void {
-  clusterPromise = null;
+  clusterRepository.reset();
 }

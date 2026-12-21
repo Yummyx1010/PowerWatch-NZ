@@ -1,3 +1,7 @@
+import { fetchJson } from "../data/client";
+import { DATA_PATHS } from "../data/paths";
+import { validatorFor } from "../data/contracts";
+
 export interface SampleNode {
   code: string;
   label: string;
@@ -24,10 +28,7 @@ export interface SampleSummary {
 }
 
 export async function loadSampleSummary(): Promise<SampleSummary> {
-  const url = `${import.meta.env.BASE_URL}data/sample-summary.json`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Failed to load sample summary: ${response.status}`);
-  }
-  return (await response.json()) as SampleSummary;
+  const result = await fetchJson<SampleSummary>(DATA_PATHS.sample, fetch, validatorFor("sample"));
+  if (!result.value) throw new Error(result.error?.message ?? "Sample summary could not be loaded");
+  return result.value;
 }

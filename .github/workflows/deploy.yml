@@ -1,0 +1,81 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Validate committed data artifacts
+        run: python tools/validate_payloads.py --public-dir public/data
+
+      - name: Production build
+        run: |
+          echo "::group::Production build"
+          npm run build
+          echo "::endgroup::"
+
+      - name: Smoke test build output
+        run: python tools/smoke_test_build.py --dist-dir dist
+
+      - name: Write deployment summary
+        shell: bash
+        run: |
+          {
+            echo "## Deployment build summary"
+            echo
+            echo "- Route strategy: hash routing (deep links do not require a 404 fallback)"
+            echo "- Base path: relative (`./`)"
+            echo "- Data cutoff: $(python -c "import json;print(json.load(open('public/data/v1/manifest.json'))['dataVersion'])")"
+            echo "- Generated at: $(python -c "import json;print(json.load(open('public/data/v1/deployment-metadata.json'))['generatedAt'])")"
+            echo
+            echo "### Build files"
+            find dist -type f -printf '%s %p\n' | sort -k2 | while read -r size path; do echo "- $path ($size bytes)"; done
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { StatePanel, StatusBadge } from "../components/ui";
+import { useAsyncResource } from "../app/useAsyncResource";
 import { DonutChart, RadialGauge, Sparkline } from "../components/DataViz";
 import { formatCount, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
@@ -125,19 +126,12 @@ function FeatureProfile({ payload, cluster }: { payload: ClusterPayload; cluster
 }
 
 export function ClustersPage() {
-  const [payload, setPayload] = useState<ClusterPayload | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { data: payload, error, retry } = useAsyncResource(loadClusterData, [], resetClusterData);
   const [activeCluster, setActiveCluster] = useState<number | null>(null);
   const [query, setQuery] = useState("");
   const [sortKey, setSortKey] = useState<NodeSortKey>("cluster");
   const [page, setPage] = useState(1);
   const [selectedNode, setSelectedNode] = useState<string | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    loadClusterData().then((result) => { if (!active) return; setPayload(result); setFailed(!result); });
-    return () => { active = false; };
-  }, []);
 
   const sortedNodes = useMemo(() => {
     if (!payload) return [];
@@ -157,8 +151,8 @@ export function ClustersPage() {
 
   useEffect(() => { setPage(1); }, [activeCluster, query, sortKey]);
 
-  if (failed) {
-    return <StatePanel tone="error" title="Cluster data unavailable" message="node-clusters.json could not be loaded. No values are substituted." action={<button className="button button--ghost" type="button" onClick={() => { resetClusterData(); window.location.reload(); }}>Retry</button>} />;
+  if (error) {
+    return <StatePanel tone="error" title="Cluster data unavailable" message="node-clusters.json could not be loaded. No values are substituted." action={<button className="button button--ghost" type="button" onClick={retry}>Retry</button>} />;
   }
   if (!payload) return <StatePanel tone="loading" title="Reading node clustering artifacts" message="Loading frozen PCA/KMeans outputs…" />;
 
@@ -193,7 +187,7 @@ export function ClustersPage() {
         <section className="cluster-visual-strip">
           <div className="viz-tile viz-tile--purple">
             <div><span>Cluster share</span><strong>{formatCount(payload.nodes.length)}</strong><small>nodes by behavioural group</small></div>
-            <DonutChart centerLabel="Nodes" size={116} thickness={13} segments={payload.clusters.map((cluster, index) => ({ label: `Cluster ${cluster.cluster}`, value: cluster.count, color: ["#6b4cf1", "#16a34a", "#3b82f6"][index % 3] }))} />
+            <DonutChart centerLabel="Nodes" size={116} thickness={13} segments={payload.clusters.map((cluster, index) => ({ label: `Cluster ${cluster.cluster}`, value: cluster.count, color: ["#1f6b45", "#65a30d", "#f59e0b"][index % 3] }))} />
           </div>
           <div className="viz-tile viz-tile--blue">
             <div><span>k sweep</span><strong>Silhouette by k</strong><small>selected k = {payload.selectedK}</small></div>

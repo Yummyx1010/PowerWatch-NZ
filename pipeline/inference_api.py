@@ -7,7 +7,6 @@ no new runtime dependencies beyond the project's existing pandas/lightgbm stack.
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 from datetime import date
@@ -19,30 +18,23 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from pipeline.forecast import (
+from pipeline.common.features import (
     FEATURE_COLUMNS,
     NUMERIC_FEATURES,
-    QUANTILES,
-    apply_category_maps,
-    apply_interval,
+    resolve_anchor,
 )
+from pipeline.common.io import sha256_file
+from pipeline.common.paths import PROJECT_ROOT, project_path
+from pipeline.forecast import QUANTILES, apply_category_maps, apply_interval
 
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_DIR = ROOT / "artifacts" / "forecast"
+ROOT = PROJECT_ROOT
+MODEL_DIR = project_path("artifacts", "forecast")
 METADATA_PATH = MODEL_DIR / "metadata.json"
 DEFAULT_PORT = 8765
 
 
 class InferenceError(ValueError):
     """Raised for invalid lab inputs or artifact integrity problems."""
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def json_safe(value: Any) -> Any:
@@ -163,12 +155,14 @@ class ForecastInference:
             for quantile in QUANTILES
         }
         lower, upper = apply_interval(raw["0.1"], raw["0.9"], self.metadata["calibration"])
-        anchor = float(np.asarray(prepared["residual_anchor"], dtype=float)[0])
-        if not math.isfinite(anchor):
-            fallback = float(np.asarray(prepared["lag_1"], dtype=float)[0])
-            if not math.isfinite(fallback):
-                raise InferenceError("residual_anchor or lag_1 must be provided")
-            anchor = fallback
+        anchor = resolve_anchor(
+            prepared.iloc[0].to_dict(),
+            feature_names=FEATURE_COLUMNS,
+            anchor_features=("residual_anchor", "lag_1"),
+            default=None,
+        )
+        if anchor is None:
+            raise InferenceError("residual_anchor or lag_1 must be provided")
 
         result = {
             "p10": float(lower[0]) + anchor,

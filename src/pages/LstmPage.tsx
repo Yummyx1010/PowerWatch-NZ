@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { StatePanel } from "../components/ui";
+import { useAsyncResource } from "../app/useAsyncResource";
 import { DonutChart, MiniHeatmap, Sparkline } from "../components/DataViz";
 import { formatCount, formatNzd, formatShortDate } from "../lib/format";
 import { formatPercent } from "../lib/forecast";
@@ -94,15 +95,8 @@ function PredictionChart({ payload, node }: { payload: LstmPayload; node: string
 }
 
 export function LstmPage() {
-  const [payload, setPayload] = useState<LstmPayload | null>(null);
-  const [failed, setFailed] = useState(false);
+  const { data: payload, error, retry } = useAsyncResource(loadLstmData, [], resetLstmData);
   const [node, setNode] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    loadLstmData().then((result) => { if (!active) return; setPayload(result); setFailed(!result); });
-    return () => { active = false; };
-  }, []);
 
   const nodes = useMemo(() => {
     const byCode = new Map<string, string>();
@@ -114,8 +108,8 @@ export function LstmPage() {
     if (!node && nodes.length) setNode(nodes[0].code);
   }, [node, nodes]);
 
-  if (failed) {
-    return <StatePanel tone="error" title="LSTM benchmark unavailable" message="lstm-benchmark.json could not be loaded. No values are substituted." action={<button className="button button--ghost" type="button" onClick={() => { resetLstmData(); window.location.reload(); }}>Retry</button>} />;
+  if (error) {
+    return <StatePanel tone="error" title="LSTM benchmark unavailable" message="lstm-benchmark.json could not be loaded. No values are substituted." action={<button className="button button--ghost" type="button" onClick={retry}>Retry</button>} />;
   }
   if (!payload || !node) return <StatePanel tone="loading" title="Reading LSTM benchmark artifacts" message="Loading frozen deep-learning comparison…" />;
 

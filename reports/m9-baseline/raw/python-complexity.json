@@ -1,0 +1,487 @@
+{
+  "function_count": 214,
+  "top_complexity": [
+    {
+      "path": "pipeline/overview.py",
+      "name": "build_overview_payload",
+      "line": 98,
+      "end_line": 253,
+      "span": 156,
+      "cyclomatic_like": 39
+    },
+    {
+      "path": "pipeline/anomalies.py",
+      "name": "build_anomaly_payload",
+      "line": 131,
+      "end_line": 379,
+      "span": 249,
+      "cyclomatic_like": 35
+    },
+    {
+      "path": "pipeline/regional.py",
+      "name": "build_regional_payload",
+      "line": 85,
+      "end_line": 216,
+      "span": 132,
+      "cyclomatic_like": 34
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "_acceptance_checks",
+      "line": 517,
+      "end_line": 563,
+      "span": 47,
+      "cyclomatic_like": 25
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "build_feature_rows",
+      "line": 305,
+      "end_line": 395,
+      "span": 91,
+      "cyclomatic_like": 21
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "build_spike_dataset",
+      "line": 144,
+      "end_line": 265,
+      "span": 122,
+      "cyclomatic_like": 21
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "train_risk",
+      "line": 632,
+      "end_line": 837,
+      "span": 206,
+      "cyclomatic_like": 21
+    },
+    {
+      "path": "pipeline/inference_api.py",
+      "name": "predict",
+      "line": 109,
+      "end_line": 194,
+      "span": 86,
+      "cyclomatic_like": 20
+    },
+    {
+      "path": "pipeline/build.py",
+      "name": "build_history",
+      "line": 40,
+      "end_line": 201,
+      "span": 162,
+      "cyclomatic_like": 19
+    },
+    {
+      "path": "pipeline/regional.py",
+      "name": "load_coordinate_nodes",
+      "line": 29,
+      "end_line": 53,
+      "span": 25,
+      "cyclomatic_like": 15
+    },
+    {
+      "path": "pipeline/history.py",
+      "name": "sync_sources",
+      "line": 111,
+      "end_line": 170,
+      "span": 60,
+      "cyclomatic_like": 13
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "name": "train_lstm_benchmark",
+      "line": 354,
+      "end_line": 533,
+      "span": 180,
+      "cyclomatic_like": 13
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "build_forecast_payload",
+      "line": 802,
+      "end_line": 923,
+      "span": 122,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "train_forecast",
+      "line": 926,
+      "end_line": 1141,
+      "span": 216,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/history_analytics.py",
+      "name": "build_history_payload",
+      "line": 49,
+      "end_line": 144,
+      "span": 96,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/nodes.py",
+      "name": "load_node_mapping",
+      "line": 32,
+      "end_line": 50,
+      "span": 19,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/profile.py",
+      "name": "read_price_csv",
+      "line": 29,
+      "end_line": 65,
+      "span": 37,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/quality.py",
+      "name": "aggregate_quality",
+      "line": 62,
+      "end_line": 105,
+      "span": 44,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "name": "build_node_features",
+      "line": 122,
+      "end_line": 211,
+      "span": 90,
+      "cyclomatic_like": 10
+    },
+    {
+      "path": "pipeline/sources.py",
+      "name": "monthly_specs",
+      "line": 72,
+      "end_line": 119,
+      "span": 48,
+      "cyclomatic_like": 10
+    },
+    {
+      "path": "pipeline/sources.py",
+      "name": "coverage_gaps",
+      "line": 177,
+      "end_line": 200,
+      "span": 24,
+      "cyclomatic_like": 10
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "name": "train_clusters",
+      "line": 364,
+      "end_line": 491,
+      "span": 128,
+      "cyclomatic_like": 9
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "build_risk_payload",
+      "line": 840,
+      "end_line": 921,
+      "span": 82,
+      "cyclomatic_like": 9
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "run_walk_forward_backtest",
+      "line": 685,
+      "end_line": 773,
+      "span": 89,
+      "cyclomatic_like": 8
+    },
+    {
+      "path": "pipeline/history.py",
+      "name": "coverage_summary",
+      "line": 75,
+      "end_line": 108,
+      "span": 34,
+      "cyclomatic_like": 8
+    },
+    {
+      "path": "pipeline/timeutil.py",
+      "name": "period_info",
+      "line": 71,
+      "end_line": 131,
+      "span": 61,
+      "cyclomatic_like": 8
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "evaluate_split",
+      "line": 544,
+      "end_line": 629,
+      "span": 86,
+      "cyclomatic_like": 7
+    },
+    {
+      "path": "pipeline/inference_api.py",
+      "name": "build_handler",
+      "line": 197,
+      "end_line": 242,
+      "span": 46,
+      "cyclomatic_like": 7
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "name": "_fit_lstm",
+      "line": 192,
+      "end_line": 247,
+      "span": 56,
+      "cyclomatic_like": 7
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "name": "_acceptance_checks",
+      "line": 308,
+      "end_line": 351,
+      "span": 44,
+      "cyclomatic_like": 7
+    }
+  ],
+  "top_span": [
+    {
+      "path": "pipeline/anomalies.py",
+      "name": "build_anomaly_payload",
+      "line": 131,
+      "end_line": 379,
+      "span": 249,
+      "cyclomatic_like": 35
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "train_forecast",
+      "line": 926,
+      "end_line": 1141,
+      "span": 216,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "train_risk",
+      "line": 632,
+      "end_line": 837,
+      "span": 206,
+      "cyclomatic_like": 21
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "name": "train_lstm_benchmark",
+      "line": 354,
+      "end_line": 533,
+      "span": 180,
+      "cyclomatic_like": 13
+    },
+    {
+      "path": "pipeline/build.py",
+      "name": "build_history",
+      "line": 40,
+      "end_line": 201,
+      "span": 162,
+      "cyclomatic_like": 19
+    },
+    {
+      "path": "pipeline/overview.py",
+      "name": "build_overview_payload",
+      "line": 98,
+      "end_line": 253,
+      "span": 156,
+      "cyclomatic_like": 39
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "write_model_report",
+      "line": 1204,
+      "end_line": 1354,
+      "span": 151,
+      "cyclomatic_like": 5
+    },
+    {
+      "path": "pipeline/regional.py",
+      "name": "build_regional_payload",
+      "line": 85,
+      "end_line": 216,
+      "span": 132,
+      "cyclomatic_like": 34
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "name": "train_clusters",
+      "line": 364,
+      "end_line": 491,
+      "span": 128,
+      "cyclomatic_like": 9
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "build_forecast_payload",
+      "line": 802,
+      "end_line": 923,
+      "span": 122,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "build_spike_dataset",
+      "line": 144,
+      "end_line": 265,
+      "span": 122,
+      "cyclomatic_like": 21
+    },
+    {
+      "path": "pipeline/cli.py",
+      "name": "build_parser",
+      "line": 296,
+      "end_line": 409,
+      "span": 114,
+      "cyclomatic_like": 1
+    },
+    {
+      "path": "pipeline/history_analytics.py",
+      "name": "build_history_payload",
+      "line": 49,
+      "end_line": 144,
+      "span": 96,
+      "cyclomatic_like": 11
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "build_feature_rows",
+      "line": 305,
+      "end_line": 395,
+      "span": 91,
+      "cyclomatic_like": 21
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "name": "build_node_features",
+      "line": 122,
+      "end_line": 211,
+      "span": 90,
+      "cyclomatic_like": 10
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "run_walk_forward_backtest",
+      "line": 685,
+      "end_line": 773,
+      "span": 89,
+      "cyclomatic_like": 8
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "evaluate_split",
+      "line": 544,
+      "end_line": 629,
+      "span": 86,
+      "cyclomatic_like": 7
+    },
+    {
+      "path": "pipeline/inference_api.py",
+      "name": "predict",
+      "line": 109,
+      "end_line": 194,
+      "span": 86,
+      "cyclomatic_like": 20
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "build_risk_payload",
+      "line": 840,
+      "end_line": 921,
+      "span": 82,
+      "cyclomatic_like": 9
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "name": "infer_lstm_benchmark",
+      "line": 577,
+      "end_line": 648,
+      "span": 72,
+      "cyclomatic_like": 6
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "_write_model_report",
+      "line": 566,
+      "end_line": 629,
+      "span": 64,
+      "cyclomatic_like": 2
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "name": "_write_report",
+      "line": 301,
+      "end_line": 361,
+      "span": 61,
+      "cyclomatic_like": 3
+    },
+    {
+      "path": "pipeline/timeutil.py",
+      "name": "period_info",
+      "line": 71,
+      "end_line": 131,
+      "span": 61,
+      "cyclomatic_like": 8
+    },
+    {
+      "path": "pipeline/history.py",
+      "name": "sync_sources",
+      "line": 111,
+      "end_line": 170,
+      "span": 60,
+      "cyclomatic_like": 13
+    },
+    {
+      "path": "pipeline/forecast.py",
+      "name": "infer_forecast",
+      "line": 1144,
+      "end_line": 1201,
+      "span": 58,
+      "cyclomatic_like": 6
+    },
+    {
+      "path": "pipeline/lstm_benchmark.py",
+      "name": "_fit_lstm",
+      "line": 192,
+      "end_line": 247,
+      "span": 56,
+      "cyclomatic_like": 7
+    },
+    {
+      "path": "pipeline/clean.py",
+      "name": "add_time_columns",
+      "line": 38,
+      "end_line": 91,
+      "span": 54,
+      "cyclomatic_like": 1
+    },
+    {
+      "path": "pipeline/node_clusters.py",
+      "name": "assign_clusters",
+      "line": 494,
+      "end_line": 545,
+      "span": 52,
+      "cyclomatic_like": 5
+    },
+    {
+      "path": "pipeline/sources.py",
+      "name": "monthly_specs",
+      "line": 72,
+      "end_line": 119,
+      "span": 48,
+      "cyclomatic_like": 10
+    },
+    {
+      "path": "pipeline/spike_risk.py",
+      "name": "_acceptance_checks",
+      "line": 517,
+      "end_line": 563,
+      "span": 47,
+      "cyclomatic_like": 25
+    }
+  ]
+}

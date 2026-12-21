@@ -15,12 +15,14 @@ import lightgbm as lgb
 import numpy as np
 import pandas as pd
 
-from pipeline.forecast import FEATURE_COLUMNS, QUANTILES, apply_interval
+from pipeline.common.features import FEATURE_COLUMNS, resolve_anchor
+from pipeline.common.paths import PROJECT_ROOT, project_path
+from pipeline.forecast import QUANTILES, apply_interval
 
-ROOT = Path(__file__).resolve().parents[1]
-MODEL_DIR = ROOT / "artifacts" / "forecast"
+ROOT = PROJECT_ROOT
+MODEL_DIR = project_path("artifacts", "forecast")
 METADATA_PATH = MODEL_DIR / "metadata.json"
-OUTPUT_PATH = ROOT / "public" / "data" / "v1" / "forecast-model.json"
+OUTPUT_PATH = project_path("public", "data", "v1", "forecast-model.json")
 
 
 def _compact_node(node: dict[str, Any]) -> dict[str, Any]:
@@ -78,8 +80,7 @@ def predict_vector(row: list[float | None]) -> dict[str, float]:
         booster = lgb.Booster(model_file=str(MODEL_DIR / name))
         raw[str(quantile)] = booster.predict(frame[FEATURE_COLUMNS])
     lower, upper = apply_interval(raw["0.1"], raw["0.9"], metadata["calibration"])
-    anchor_values = [value for value in (row[31], row[0], row[20]) if value is not None and np.isfinite(value)]
-    anchor = float(anchor_values[0]) if anchor_values else 0.0
+    anchor = resolve_anchor(row, feature_names=FEATURE_COLUMNS)
     return {
         "p10": float(lower[0]) + anchor,
         "p50": float(raw["0.5"][0]) + anchor,

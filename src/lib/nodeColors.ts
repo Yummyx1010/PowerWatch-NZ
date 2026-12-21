@@ -1,9 +1,9 @@
 const PALETTE = [
-  "#6b4cf1",
-  "#16a34a",
-  "#3b82f6",
-  "#f97316",
-  "#8b5cf6",
+  "#1f6b45",
+  "#65a30d",
+  "#d97706",
+  "#0d9488",
+  "#e15b48",
   "#0ea5e9",
   "#22c55e",
   "#f59e0b",
@@ -20,8 +20,8 @@ export function colorForNode(code: string): string {
 export function colorForAnomalyType(type: string): string {
   const colors: Record<string, string> = {
     price_spike: "#ff7a63",
-    price_drop: "#6b4cf1",
-    negative_price: "#3d2f8f",
+    price_drop: "#0891b2",
+    negative_price: "#d97706",
     volatility: "#d4941b",
     node_divergence: "#179c8a",
   };
@@ -40,7 +40,7 @@ export function colorForSeverity(tier: string): string {
 
 export function colorForPrice(value: number | null, min: number, max: number): string {
   if (value === null) return "#dfe3e8";
-  if (value < 0) return "#6b4cf1";
+  if (value < 0) return "#e15b48";
   const span = max - min || 1;
   const ratio = (value - min) / span;
   if (ratio < 0.2) return "#bfdbfe";
