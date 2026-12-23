@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from pipeline.config import (
     final_daily_url,
     final_monthly_url,
@@ -59,6 +61,7 @@ def test_single_node_report_preamble_is_parsed() -> None:
     assert profile["duplicate_keys"] == 0
 
 
+@pytest.mark.skipif(not (ROOT / "data" / "raw" / "20261119_FinalEnergyPrices.csv").exists(), reason="requires local data/raw fixtures")
 def test_sample_node_filter_is_deterministic() -> None:
     raw = read_price_csv(ROOT / "data" / "raw" / "20261119_FinalEnergyPrices.csv")
     subset = sample_price_rows(raw)

@@ -84,6 +84,19 @@ Verified live paths:
 
 Hash routing means deep routes such as `#/forecast` and `#/clusters` do not require server rewrites.
 
-The initial CI run `50765412873` failed during Python tests. The most likely cause is an unpinned NumPy 2.x resolution on GitHub Actions while the project was developed against NumPy 1.26.4. `requirements.txt` now pins `numpy==1.26.4`; a fresh CI run is required to confirm.
-
 The first deploy run `50765412559` failed only because Pages was not enabled. After enabling Pages, run `50767820086` succeeded without code changes.
+
+## 6. Cross-platform Python failures and fix
+
+CI run `50765412873` / `50769068349` and the first scheduled Data Refresh `51016095002` failed with two cross-platform issues:
+
+1. `ValueError: Model artifact hash mismatch for model_10.txt` — Windows checkout applied `core.autocrlf=true` to LightGBM `.txt` models, while `metadata.json` SHA-256 hashes were computed on CRLF bytes. Linux GitHub Actions checkout produced LF bytes, breaking the hash verification in `infer_forecast`, `inference_api`, and `data-refresh`.
+2. `FileNotFoundError: data/raw/...` — three Python tests depended on gitignored local raw CSV fixtures that do not exist on a clean CI checkout.
+
+Fixes:
+
+- Added `.gitattributes` with `artifacts/**/*.txt -text` and renormalized the four LightGBM model blobs so both Windows and Linux check out byte-identical CRLF models matching `metadata.json`.
+- Pinned `numpy==1.26.4` in `requirements.txt` for deterministic Python resolution.
+- Added `pytest.mark.skipif` guards to the three raw-fixture tests in `tests/test_clean.py` and `tests/test_pipeline.py` so CI is deterministic without downloading history, while local runs with `data/raw` still exercise them.
+
+The scheduled Data Refresh failure preserved the previous valid `public/data`; no empty or partial payload was published.

@@ -2,6 +2,7 @@ from datetime import date
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 from pipeline.clean import add_time_columns, clean_source
 from pipeline.nodes import load_node_mapping
@@ -9,10 +10,15 @@ from pipeline.sources import SourceSpec
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLES = ROOT / "data" / "samples"
+RAW = ROOT / "data" / "raw"
+NSP_TABLE = RAW / "20261121_NetworkSupplyPointsTable.csv"
+FINAL_DAILY = RAW / "20261119_FinalEnergyPrices.csv"
+INTERIM_DAILY = RAW / "20261122_FinalEnergyPrices_I.csv"
 
 
+@pytest.mark.skipif(not (NSP_TABLE.exists() and FINAL_DAILY.exists()), reason="requires local data/raw fixtures")
 def test_daily_source_is_standardised_and_preserves_originals() -> None:
-    mapping = load_node_mapping(ROOT / "data" / "raw" / "20261121_NetworkSupplyPointsTable.csv")
+    mapping = load_node_mapping(NSP_TABLE)
     source = SourceSpec(
         key="daily:20261119",
         kind="daily_final",
@@ -22,7 +28,7 @@ def test_daily_source_is_standardised_and_preserves_originals() -> None:
         filename="20261119_FinalEnergyPrices.csv",
         price_status="Final",
     )
-    frame = clean_source(ROOT / "data" / "raw" / source.filename, source, mapping)
+    frame = clean_source(RAW / source.filename, source, mapping)
     assert len(frame) == 11808
     assert frame["price_status"].eq("Final").all()
     assert frame["price_type"].eq("final").all()
@@ -35,8 +41,9 @@ def test_daily_source_is_standardised_and_preserves_originals() -> None:
     assert frame[frame["mapping_status"] == "unmatched"].shape[0] > 0
 
 
+@pytest.mark.skipif(not (NSP_TABLE.exists() and INTERIM_DAILY.exists()), reason="requires local data/raw fixtures")
 def test_interim_status_is_not_silently_treated_as_final() -> None:
-    mapping = load_node_mapping(ROOT / "data" / "raw" / "20261121_NetworkSupplyPointsTable.csv")
+    mapping = load_node_mapping(NSP_TABLE)
     source = SourceSpec(
         key="daily:20261122",
         kind="daily_interim",
@@ -47,7 +54,7 @@ def test_interim_status_is_not_silently_treated_as_final() -> None:
         price_status="Interim",
         note="interim_prices",
     )
-    frame = clean_source(ROOT / "data" / "raw" / source.filename, source, mapping)
+    frame = clean_source(RAW / source.filename, source, mapping)
     assert frame["price_status"].eq("Interim").all()
     assert frame["price_type"].eq("interim").all()
 
