@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-21T08:52:39Z",
+  "generatedAt": "2026-12-23T09:02:34Z",
   "dataAsOf": "2026-11-23",
   "requestedRange": {
     "start": null,
@@ -42,60 +42,60 @@
   },
   "payloadHashes": {
     "sample-summary.json": {
-      "sha256": "4fa4800eee6b6428b38ce7d5836815c3026d748aea5931a7375337facaf44ffb",
-      "bytes": 2116
+      "sha256": "d0de2fb95da3b99801a053d13f925cb80de332f4a1b0a6f1439e18e93482c608",
+      "bytes": 1988
     },
     "v1/manifest.json": {
-      "sha256": "b369acd918910a2b2d4b0a2289c4a64d4e38bdf230f521b77ff5ac5dbfbd87ed",
-      "bytes": 460
+      "sha256": "158cf3fdfa135195bf3efbf907f969d975aa7318a024895ce2fc61a7524315fa",
+      "bytes": 431
     },
     "v1/coverage.json": {
-      "sha256": "01e505c5b7c1bf2dc79775cbec8cd0de1a16fc2c66a551fadb900ff8e9b86dc0",
-      "bytes": 12355
+      "sha256": "affc2cea315bb1c9bb66a476fe3f118ddb86103ce33f02a8f7ead678dcc79ea8",
+      "bytes": 11803
     },
     "v1/quality.json": {
-      "sha256": "5831bca981d1c744102ffc9380260e97923b64fb83e9d7e68023c055f3e29eed",
-      "bytes": 846
+      "sha256": "3e7e2a8480eed23126e7fa169f824394228f1a3f048a279a829cd98c5e035514",
+      "bytes": 785
     },
     "v1/price-summary.json": {
-      "sha256": "958bc1cc30f57273056060c5bd59ae395f63b0e0b2f7e2dd958bce9a8cfd61eb",
-      "bytes": 13793
+      "sha256": "0757e2eabface1614623655c89621525aded856f1c24f582266e97e3273cea38",
+      "bytes": 12761
     },
     "v1/overview.json": {
-      "sha256": "0fedc7997e5b96e932a7a03c2ccff1ce0a1db522e51a8d91e46ca59e4b6f2194",
-      "bytes": 1148481
+      "sha256": "040e21020898358dbdccae8a6f947f434129d7bd87e5946d31187852566c8026",
+      "bytes": 1094860
     },
     "v1/regional.json": {
-      "sha256": "612091e846e8e865a4d27f7b5eb364748a006d1b4dbed40577fb7eda8d27e0d1",
-      "bytes": 1851604
+      "sha256": "7ababf5637cc40af96c522173097fcac7574d1f566fde108bf0c35a15fb57c65",
+      "bytes": 1851598
     },
     "v1/anomalies.json": {
-      "sha256": "4717ea73e96213e2fa9cc96c7a2c49751dab455897b3d055702ba959b6a42cb7",
-      "bytes": 1124510
+      "sha256": "42766b1865943fc1f2f25941943d36423b63579c7a3a1cf85c7d22172e01d97b",
+      "bytes": 1124500
     },
     "v1/history.json": {
-      "sha256": "4b6ced469c9e531a901ed51f006e8fea8b69ba1fb5f82d832917ee09c6f3c686",
-      "bytes": 1442285
+      "sha256": "478e67692496abe6f10baa5800c8b1262a77dac64b92e4bb400a20a9125bcbbb",
+      "bytes": 1442279
     },
     "v1/forecasts.json": {
-      "sha256": "209041c77256e485d668a690736db403eacb8923db51ca317c0b435888f04da0",
-      "bytes": 3402887
+      "sha256": "8fbc49ee34c072b176c4062d5e9b9d89363dbae81ef823c1450df556bcbbcf8d",
+      "bytes": 3401453
     },
     "v1/forecast-model.json": {
       "sha256": "b1b01dfb80c238c2dbda608f9b1576fa74a5fde0c8167ccb4b16c7ae8d42e050",
       "bytes": 1146908
     },
     "v1/spike-risk.json": {
-      "sha256": "3d8d9331b2084ee7f5f43b5ee90a3aa01472cc8d9e57489b1a81ef20a0a79397",
-      "bytes": 2788636
+      "sha256": "6d0031d3cbef9301ce734a57182a8e8703c997d1052b886e0ce2dc17068a05b6",
+      "bytes": 2790011
     },
     "v1/node-clusters.json": {
-      "sha256": "633615c0f7760776feb5251fbc643584d3be6aaa6aa9db2e4ce9c41cd985bca8",
+      "sha256": "67e8cf9be35bbf500f0648eb350a81193434b61853c0f62e5a6bf37ccae2e362",
       "bytes": 38045
     },
     "v1/lstm-benchmark.json": {
-      "sha256": "6663064991701be209545986aacdc5e4dabac69fea26841a8769fda020bfa60b",
-      "bytes": 1911515
+      "sha256": "05000138b36a5a10db0cd69c9134b655c32c1f592726e12eabffb245321173be",
+      "bytes": 1913634
     }
   },
   "researchOnly": {

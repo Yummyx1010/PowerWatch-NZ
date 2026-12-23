@@ -497,29 +497,29 @@
     {
       "end": "2026-11-20",
       "key": "daily:20261120",
-      "kind": "daily_interim",
-      "priceStatus": "Interim",
+      "kind": "daily_final",
+      "priceStatus": "Final",
       "rows": 11808,
       "start": "2026-11-20",
-      "status": "interim"
+      "status": "ok"
     },
     {
       "end": "2026-11-21",
       "key": "daily:20261121",
-      "kind": "daily_interim",
-      "priceStatus": "Interim",
+      "kind": "daily_final",
+      "priceStatus": "Final",
       "rows": 11808,
       "start": "2026-11-21",
-      "status": "interim"
+      "status": "ok"
     },
     {
       "end": "2026-11-22",
       "key": "daily:20261122",
-      "kind": "daily_interim",
-      "priceStatus": "Interim",
+      "kind": "daily_final",
+      "priceStatus": "Final",
       "rows": 11808,
       "start": "2026-11-22",
-      "status": "interim"
+      "status": "ok"
     }
   ]
 }

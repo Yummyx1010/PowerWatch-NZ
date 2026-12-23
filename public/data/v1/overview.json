@@ -35780,8 +35780,8 @@
       "min": 14.06,
       "node": "HAY2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-20",
@@ -35791,8 +35791,8 @@
       "min": 4.26,
       "node": "ISL2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-20",
@@ -35802,8 +35802,8 @@
       "min": 16.67,
       "node": "OTA2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-21",
@@ -35813,8 +35813,8 @@
       "min": 41.22,
       "node": "HAY2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-21",
@@ -35824,8 +35824,8 @@
       "min": 26.01,
       "node": "ISL2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-21",
@@ -35835,8 +35835,8 @@
       "min": 47.16,
       "node": "OTA2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-22",
@@ -35846,8 +35846,8 @@
       "min": 34.93,
       "node": "HAY2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-22",
@@ -35857,8 +35857,8 @@
       "min": 24.98,
       "node": "ISL2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     },
     {
       "date": "2026-11-22",
@@ -35868,8 +35868,8 @@
       "min": 40.24,
       "node": "OTA2201",
       "periods": 48,
-      "status": "Interim",
-      "type": "interim"
+      "status": "Final",
+      "type": "final"
     }
   ],
   "definitions": {
@@ -35898,8 +35898,8 @@
         "min": 34.93,
         "node": "HAY2201",
         "periods": 48,
-        "status": "Interim",
-        "type": "interim"
+        "status": "Final",
+        "type": "final"
       },
       {
         "date": "2026-11-22",
@@ -35909,8 +35909,8 @@
         "min": 24.98,
         "node": "ISL2201",
         "periods": 48,
-        "status": "Interim",
-        "type": "interim"
+        "status": "Final",
+        "type": "final"
       },
       {
         "date": "2026-11-22",
@@ -35920,33 +35920,33 @@
         "min": 40.24,
         "node": "OTA2201",
         "periods": 48,
-        "status": "Interim",
-        "type": "interim"
+        "status": "Final",
+        "type": "final"
       }
     ],
     "latestDate": "2026-11-22",
-    "latestFinalDate": "2026-11-19",
+    "latestFinalDate": "2026-11-22",
     "latestPrices": [
       {
         "label": "Haywards",
         "local": "2026-11-22 23:30",
         "node": "HAY2201",
         "price": 48.16,
-        "status": "Interim"
+        "status": "Final"
       },
       {
         "label": "Islington",
         "local": "2026-11-22 23:30",
         "node": "ISL2201",
         "price": 39.82,
-        "status": "Interim"
+        "status": "Final"
       },
       {
         "label": "Otahuhu",
         "local": "2026-11-22 23:30",
         "node": "OTA2201",
         "price": 55.62,
-        "status": "Interim"
+        "status": "Final"
       }
     ],
     "negativeRecentPrices": 0,
@@ -35969,7 +35969,7 @@
       "low": 33.7,
       "lowLabel": "Islington",
       "lowNode": "ISL2201",
-      "status": "Interim"
+      "status": "Final"
     },
     "volatility7d": {
       "HAY2201": 31.65,
@@ -47087,8 +47087,8 @@
       "node": "HAY2201",
       "period": 1,
       "price": 82.32,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T11:00:00Z"
     },
     {
@@ -47098,8 +47098,8 @@
       "node": "ISL2201",
       "period": 1,
       "price": 26.12,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T11:00:00Z"
     },
     {
@@ -47109,8 +47109,8 @@
       "node": "OTA2201",
       "period": 1,
       "price": 98.3,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T11:00:00Z"
     },
     {
@@ -47120,8 +47120,8 @@
       "node": "HAY2201",
       "period": 2,
       "price": 62.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T11:30:00Z"
     },
     {
@@ -47131,8 +47131,8 @@
       "node": "ISL2201",
       "period": 2,
       "price": 25.99,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T11:30:00Z"
     },
     {
@@ -47142,8 +47142,8 @@
       "node": "OTA2201",
       "period": 2,
       "price": 72.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T11:30:00Z"
     },
     {
@@ -47153,8 +47153,8 @@
       "node": "HAY2201",
       "period": 3,
       "price": 58.64,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T12:00:00Z"
     },
     {
@@ -47164,8 +47164,8 @@
       "node": "ISL2201",
       "period": 3,
       "price": 25.99,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T12:00:00Z"
     },
     {
@@ -47175,8 +47175,8 @@
       "node": "OTA2201",
       "period": 3,
       "price": 69.0,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T12:00:00Z"
     },
     {
@@ -47186,8 +47186,8 @@
       "node": "HAY2201",
       "period": 4,
       "price": 53.33,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T12:30:00Z"
     },
     {
@@ -47197,8 +47197,8 @@
       "node": "ISL2201",
       "period": 4,
       "price": 26.0,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T12:30:00Z"
     },
     {
@@ -47208,8 +47208,8 @@
       "node": "OTA2201",
       "period": 4,
       "price": 62.35,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T12:30:00Z"
     },
     {
@@ -47219,8 +47219,8 @@
       "node": "HAY2201",
       "period": 5,
       "price": 43.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T13:00:00Z"
     },
     {
@@ -47230,8 +47230,8 @@
       "node": "ISL2201",
       "period": 5,
       "price": 26.0,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T13:00:00Z"
     },
     {
@@ -47241,8 +47241,8 @@
       "node": "OTA2201",
       "period": 5,
       "price": 51.35,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T13:00:00Z"
     },
     {
@@ -47252,8 +47252,8 @@
       "node": "HAY2201",
       "period": 6,
       "price": 38.76,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T13:30:00Z"
     },
     {
@@ -47263,8 +47263,8 @@
       "node": "ISL2201",
       "period": 6,
       "price": 26.0,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T13:30:00Z"
     },
     {
@@ -47274,8 +47274,8 @@
       "node": "OTA2201",
       "period": 6,
       "price": 44.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T13:30:00Z"
     },
     {
@@ -47285,8 +47285,8 @@
       "node": "HAY2201",
       "period": 7,
       "price": 40.04,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T14:00:00Z"
     },
     {
@@ -47296,8 +47296,8 @@
       "node": "ISL2201",
       "period": 7,
       "price": 25.97,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T14:00:00Z"
     },
     {
@@ -47307,8 +47307,8 @@
       "node": "OTA2201",
       "period": 7,
       "price": 46.17,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T14:00:00Z"
     },
     {
@@ -47318,8 +47318,8 @@
       "node": "HAY2201",
       "period": 8,
       "price": 39.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T14:30:00Z"
     },
     {
@@ -47329,8 +47329,8 @@
       "node": "ISL2201",
       "period": 8,
       "price": 25.97,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T14:30:00Z"
     },
     {
@@ -47340,8 +47340,8 @@
       "node": "OTA2201",
       "period": 8,
       "price": 45.48,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T14:30:00Z"
     },
     {
@@ -47351,8 +47351,8 @@
       "node": "HAY2201",
       "period": 9,
       "price": 40.06,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T15:00:00Z"
     },
     {
@@ -47362,8 +47362,8 @@
       "node": "ISL2201",
       "period": 9,
       "price": 26.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T15:00:00Z"
     },
     {
@@ -47373,8 +47373,8 @@
       "node": "OTA2201",
       "period": 9,
       "price": 46.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T15:00:00Z"
     },
     {
@@ -47384,8 +47384,8 @@
       "node": "HAY2201",
       "period": 10,
       "price": 44.72,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T15:30:00Z"
     },
     {
@@ -47395,8 +47395,8 @@
       "node": "ISL2201",
       "period": 10,
       "price": 25.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T15:30:00Z"
     },
     {
@@ -47406,8 +47406,8 @@
       "node": "OTA2201",
       "period": 10,
       "price": 51.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T15:30:00Z"
     },
     {
@@ -47417,8 +47417,8 @@
       "node": "HAY2201",
       "period": 11,
       "price": 52.13,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T16:00:00Z"
     },
     {
@@ -47428,8 +47428,8 @@
       "node": "ISL2201",
       "period": 11,
       "price": 26.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T16:00:00Z"
     },
     {
@@ -47439,8 +47439,8 @@
       "node": "OTA2201",
       "period": 11,
       "price": 60.46,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T16:00:00Z"
     },
     {
@@ -47450,8 +47450,8 @@
       "node": "HAY2201",
       "period": 12,
       "price": 75.52,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T16:30:00Z"
     },
     {
@@ -47461,8 +47461,8 @@
       "node": "ISL2201",
       "period": 12,
       "price": 25.49,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T16:30:00Z"
     },
     {
@@ -47472,8 +47472,8 @@
       "node": "OTA2201",
       "period": 12,
       "price": 89.9,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T16:30:00Z"
     },
     {
@@ -47483,8 +47483,8 @@
       "node": "HAY2201",
       "period": 13,
       "price": 94.29,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T17:00:00Z"
     },
     {
@@ -47494,8 +47494,8 @@
       "node": "ISL2201",
       "period": 13,
       "price": 26.16,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T17:00:00Z"
     },
     {
@@ -47505,8 +47505,8 @@
       "node": "OTA2201",
       "period": 13,
       "price": 112.99,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T17:00:00Z"
     },
     {
@@ -47516,8 +47516,8 @@
       "node": "HAY2201",
       "period": 14,
       "price": 92.79,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T17:30:00Z"
     },
     {
@@ -47527,8 +47527,8 @@
       "node": "ISL2201",
       "period": 14,
       "price": 25.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T17:30:00Z"
     },
     {
@@ -47538,8 +47538,8 @@
       "node": "OTA2201",
       "period": 14,
       "price": 110.86,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T17:30:00Z"
     },
     {
@@ -47549,8 +47549,8 @@
       "node": "HAY2201",
       "period": 15,
       "price": 89.51,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T18:00:00Z"
     },
     {
@@ -47560,8 +47560,8 @@
       "node": "ISL2201",
       "period": 15,
       "price": 26.59,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T18:00:00Z"
     },
     {
@@ -47571,8 +47571,8 @@
       "node": "OTA2201",
       "period": 15,
       "price": 107.89,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T18:00:00Z"
     },
     {
@@ -47582,8 +47582,8 @@
       "node": "HAY2201",
       "period": 16,
       "price": 79.47,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T18:30:00Z"
     },
     {
@@ -47593,8 +47593,8 @@
       "node": "ISL2201",
       "period": 16,
       "price": 26.57,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T18:30:00Z"
     },
     {
@@ -47604,8 +47604,8 @@
       "node": "OTA2201",
       "period": 16,
       "price": 95.07,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T18:30:00Z"
     },
     {
@@ -47615,8 +47615,8 @@
       "node": "HAY2201",
       "period": 17,
       "price": 54.85,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T19:00:00Z"
     },
     {
@@ -47626,8 +47626,8 @@
       "node": "ISL2201",
       "period": 17,
       "price": 25.48,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T19:00:00Z"
     },
     {
@@ -47637,8 +47637,8 @@
       "node": "OTA2201",
       "period": 17,
       "price": 65.15,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T19:00:00Z"
     },
     {
@@ -47648,8 +47648,8 @@
       "node": "HAY2201",
       "period": 18,
       "price": 30.18,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T19:30:00Z"
     },
     {
@@ -47659,8 +47659,8 @@
       "node": "ISL2201",
       "period": 18,
       "price": 6.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T19:30:00Z"
     },
     {
@@ -47670,8 +47670,8 @@
       "node": "OTA2201",
       "period": 18,
       "price": 35.76,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T19:30:00Z"
     },
     {
@@ -47681,8 +47681,8 @@
       "node": "HAY2201",
       "period": 19,
       "price": 17.74,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T20:00:00Z"
     },
     {
@@ -47692,8 +47692,8 @@
       "node": "ISL2201",
       "period": 19,
       "price": 4.26,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T20:00:00Z"
     },
     {
@@ -47703,8 +47703,8 @@
       "node": "OTA2201",
       "period": 19,
       "price": 21.13,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T20:00:00Z"
     },
     {
@@ -47714,8 +47714,8 @@
       "node": "HAY2201",
       "period": 20,
       "price": 14.06,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T20:30:00Z"
     },
     {
@@ -47725,8 +47725,8 @@
       "node": "ISL2201",
       "period": 20,
       "price": 7.83,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T20:30:00Z"
     },
     {
@@ -47736,8 +47736,8 @@
       "node": "OTA2201",
       "period": 20,
       "price": 16.67,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T20:30:00Z"
     },
     {
@@ -47747,8 +47747,8 @@
       "node": "HAY2201",
       "period": 21,
       "price": 19.72,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T21:00:00Z"
     },
     {
@@ -47758,8 +47758,8 @@
       "node": "ISL2201",
       "period": 21,
       "price": 10.65,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T21:00:00Z"
     },
     {
@@ -47769,8 +47769,8 @@
       "node": "OTA2201",
       "period": 21,
       "price": 23.44,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T21:00:00Z"
     },
     {
@@ -47780,8 +47780,8 @@
       "node": "HAY2201",
       "period": 22,
       "price": 47.5,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T21:30:00Z"
     },
     {
@@ -47791,8 +47791,8 @@
       "node": "ISL2201",
       "period": 22,
       "price": 24.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T21:30:00Z"
     },
     {
@@ -47802,8 +47802,8 @@
       "node": "OTA2201",
       "period": 22,
       "price": 57.49,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T21:30:00Z"
     },
     {
@@ -47813,8 +47813,8 @@
       "node": "HAY2201",
       "period": 23,
       "price": 71.17,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T22:00:00Z"
     },
     {
@@ -47824,8 +47824,8 @@
       "node": "ISL2201",
       "period": 23,
       "price": 25.98,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T22:00:00Z"
     },
     {
@@ -47835,8 +47835,8 @@
       "node": "OTA2201",
       "period": 23,
       "price": 86.33,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T22:00:00Z"
     },
     {
@@ -47846,8 +47846,8 @@
       "node": "HAY2201",
       "period": 24,
       "price": 79.94,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T22:30:00Z"
     },
     {
@@ -47857,8 +47857,8 @@
       "node": "ISL2201",
       "period": 24,
       "price": 25.94,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T22:30:00Z"
     },
     {
@@ -47868,8 +47868,8 @@
       "node": "OTA2201",
       "period": 24,
       "price": 96.95,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T22:30:00Z"
     },
     {
@@ -47879,8 +47879,8 @@
       "node": "HAY2201",
       "period": 25,
       "price": 78.6,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T23:00:00Z"
     },
     {
@@ -47890,8 +47890,8 @@
       "node": "ISL2201",
       "period": 25,
       "price": 25.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T23:00:00Z"
     },
     {
@@ -47901,8 +47901,8 @@
       "node": "OTA2201",
       "period": 25,
       "price": 95.43,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T23:00:00Z"
     },
     {
@@ -47912,8 +47912,8 @@
       "node": "HAY2201",
       "period": 26,
       "price": 49.51,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T23:30:00Z"
     },
     {
@@ -47923,8 +47923,8 @@
       "node": "ISL2201",
       "period": 26,
       "price": 25.9,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T23:30:00Z"
     },
     {
@@ -47934,8 +47934,8 @@
       "node": "OTA2201",
       "period": 26,
       "price": 61.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-19T23:30:00Z"
     },
     {
@@ -47945,8 +47945,8 @@
       "node": "HAY2201",
       "period": 27,
       "price": 54.52,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T00:00:00Z"
     },
     {
@@ -47956,8 +47956,8 @@
       "node": "ISL2201",
       "period": 27,
       "price": 25.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T00:00:00Z"
     },
     {
@@ -47967,8 +47967,8 @@
       "node": "OTA2201",
       "period": 27,
       "price": 66.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T00:00:00Z"
     },
     {
@@ -47978,8 +47978,8 @@
       "node": "HAY2201",
       "period": 28,
       "price": 42.94,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T00:30:00Z"
     },
     {
@@ -47989,8 +47989,8 @@
       "node": "ISL2201",
       "period": 28,
       "price": 25.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T00:30:00Z"
     },
     {
@@ -48000,8 +48000,8 @@
       "node": "OTA2201",
       "period": 28,
       "price": 52.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T00:30:00Z"
     },
     {
@@ -48011,8 +48011,8 @@
       "node": "HAY2201",
       "period": 29,
       "price": 34.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T01:00:00Z"
     },
     {
@@ -48022,8 +48022,8 @@
       "node": "ISL2201",
       "period": 29,
       "price": 18.9,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T01:00:00Z"
     },
     {
@@ -48033,8 +48033,8 @@
       "node": "OTA2201",
       "period": 29,
       "price": 42.16,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T01:00:00Z"
     },
     {
@@ -48044,8 +48044,8 @@
       "node": "HAY2201",
       "period": 30,
       "price": 37.96,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T01:30:00Z"
     },
     {
@@ -48055,8 +48055,8 @@
       "node": "ISL2201",
       "period": 30,
       "price": 24.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T01:30:00Z"
     },
     {
@@ -48066,8 +48066,8 @@
       "node": "OTA2201",
       "period": 30,
       "price": 46.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T01:30:00Z"
     },
     {
@@ -48077,8 +48077,8 @@
       "node": "HAY2201",
       "period": 31,
       "price": 19.31,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T02:00:00Z"
     },
     {
@@ -48088,8 +48088,8 @@
       "node": "ISL2201",
       "period": 31,
       "price": 14.72,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T02:00:00Z"
     },
     {
@@ -48099,8 +48099,8 @@
       "node": "OTA2201",
       "period": 31,
       "price": 23.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T02:00:00Z"
     },
     {
@@ -48110,8 +48110,8 @@
       "node": "HAY2201",
       "period": 32,
       "price": 26.94,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T02:30:00Z"
     },
     {
@@ -48121,8 +48121,8 @@
       "node": "ISL2201",
       "period": 32,
       "price": 21.54,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T02:30:00Z"
     },
     {
@@ -48132,8 +48132,8 @@
       "node": "OTA2201",
       "period": 32,
       "price": 33.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T02:30:00Z"
     },
     {
@@ -48143,8 +48143,8 @@
       "node": "HAY2201",
       "period": 33,
       "price": 26.12,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T03:00:00Z"
     },
     {
@@ -48154,8 +48154,8 @@
       "node": "ISL2201",
       "period": 33,
       "price": 17.02,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T03:00:00Z"
     },
     {
@@ -48165,8 +48165,8 @@
       "node": "OTA2201",
       "period": 33,
       "price": 32.21,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T03:00:00Z"
     },
     {
@@ -48176,8 +48176,8 @@
       "node": "HAY2201",
       "period": 34,
       "price": 45.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T03:30:00Z"
     },
     {
@@ -48187,8 +48187,8 @@
       "node": "ISL2201",
       "period": 34,
       "price": 26.31,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T03:30:00Z"
     },
     {
@@ -48198,8 +48198,8 @@
       "node": "OTA2201",
       "period": 34,
       "price": 56.29,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T03:30:00Z"
     },
     {
@@ -48209,8 +48209,8 @@
       "node": "HAY2201",
       "period": 35,
       "price": 45.65,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T04:00:00Z"
     },
     {
@@ -48220,8 +48220,8 @@
       "node": "ISL2201",
       "period": 35,
       "price": 26.53,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T04:00:00Z"
     },
     {
@@ -48231,8 +48231,8 @@
       "node": "OTA2201",
       "period": 35,
       "price": 57.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T04:00:00Z"
     },
     {
@@ -48242,8 +48242,8 @@
       "node": "HAY2201",
       "period": 36,
       "price": 52.09,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T04:30:00Z"
     },
     {
@@ -48253,8 +48253,8 @@
       "node": "ISL2201",
       "period": 36,
       "price": 26.64,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T04:30:00Z"
     },
     {
@@ -48264,8 +48264,8 @@
       "node": "OTA2201",
       "period": 36,
       "price": 65.07,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T04:30:00Z"
     },
     {
@@ -48275,8 +48275,8 @@
       "node": "HAY2201",
       "period": 37,
       "price": 66.83,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T05:00:00Z"
     },
     {
@@ -48286,8 +48286,8 @@
       "node": "ISL2201",
       "period": 37,
       "price": 26.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T05:00:00Z"
     },
     {
@@ -48297,8 +48297,8 @@
       "node": "OTA2201",
       "period": 37,
       "price": 83.68,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T05:00:00Z"
     },
     {
@@ -48308,8 +48308,8 @@
       "node": "HAY2201",
       "period": 38,
       "price": 55.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T05:30:00Z"
     },
     {
@@ -48319,8 +48319,8 @@
       "node": "ISL2201",
       "period": 38,
       "price": 26.65,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T05:30:00Z"
     },
     {
@@ -48330,8 +48330,8 @@
       "node": "OTA2201",
       "period": 38,
       "price": 70.28,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T05:30:00Z"
     },
     {
@@ -48341,8 +48341,8 @@
       "node": "HAY2201",
       "period": 39,
       "price": 83.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T06:00:00Z"
     },
     {
@@ -48352,8 +48352,8 @@
       "node": "ISL2201",
       "period": 39,
       "price": 26.72,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T06:00:00Z"
     },
     {
@@ -48363,8 +48363,8 @@
       "node": "OTA2201",
       "period": 39,
       "price": 105.02,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T06:00:00Z"
     },
     {
@@ -48374,8 +48374,8 @@
       "node": "HAY2201",
       "period": 40,
       "price": 93.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T06:30:00Z"
     },
     {
@@ -48385,8 +48385,8 @@
       "node": "ISL2201",
       "period": 40,
       "price": 26.72,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T06:30:00Z"
     },
     {
@@ -48396,8 +48396,8 @@
       "node": "OTA2201",
       "period": 40,
       "price": 116.68,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T06:30:00Z"
     },
     {
@@ -48407,8 +48407,8 @@
       "node": "HAY2201",
       "period": 41,
       "price": 83.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T07:00:00Z"
     },
     {
@@ -48418,8 +48418,8 @@
       "node": "ISL2201",
       "period": 41,
       "price": 26.67,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T07:00:00Z"
     },
     {
@@ -48429,8 +48429,8 @@
       "node": "OTA2201",
       "period": 41,
       "price": 104.67,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T07:00:00Z"
     },
     {
@@ -48440,8 +48440,8 @@
       "node": "HAY2201",
       "period": 42,
       "price": 84.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T07:30:00Z"
     },
     {
@@ -48451,8 +48451,8 @@
       "node": "ISL2201",
       "period": 42,
       "price": 26.74,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T07:30:00Z"
     },
     {
@@ -48462,8 +48462,8 @@
       "node": "OTA2201",
       "period": 42,
       "price": 106.95,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T07:30:00Z"
     },
     {
@@ -48473,8 +48473,8 @@
       "node": "HAY2201",
       "period": 43,
       "price": 87.34,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T08:00:00Z"
     },
     {
@@ -48484,8 +48484,8 @@
       "node": "ISL2201",
       "period": 43,
       "price": 26.89,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T08:00:00Z"
     },
     {
@@ -48495,8 +48495,8 @@
       "node": "OTA2201",
       "period": 43,
       "price": 110.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T08:00:00Z"
     },
     {
@@ -48506,8 +48506,8 @@
       "node": "HAY2201",
       "period": 44,
       "price": 81.62,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T08:30:00Z"
     },
     {
@@ -48517,8 +48517,8 @@
       "node": "ISL2201",
       "period": 44,
       "price": 26.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T08:30:00Z"
     },
     {
@@ -48528,8 +48528,8 @@
       "node": "OTA2201",
       "period": 44,
       "price": 102.47,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T08:30:00Z"
     },
     {
@@ -48539,8 +48539,8 @@
       "node": "HAY2201",
       "period": 45,
       "price": 93.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T09:00:00Z"
     },
     {
@@ -48550,8 +48550,8 @@
       "node": "ISL2201",
       "period": 45,
       "price": 26.55,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T09:00:00Z"
     },
     {
@@ -48561,8 +48561,8 @@
       "node": "OTA2201",
       "period": 45,
       "price": 115.27,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T09:00:00Z"
     },
     {
@@ -48572,8 +48572,8 @@
       "node": "HAY2201",
       "period": 46,
       "price": 95.57,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T09:30:00Z"
     },
     {
@@ -48583,8 +48583,8 @@
       "node": "ISL2201",
       "period": 46,
       "price": 26.57,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T09:30:00Z"
     },
     {
@@ -48594,8 +48594,8 @@
       "node": "OTA2201",
       "period": 46,
       "price": 116.48,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T09:30:00Z"
     },
     {
@@ -48605,8 +48605,8 @@
       "node": "HAY2201",
       "period": 47,
       "price": 115.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T10:00:00Z"
     },
     {
@@ -48616,8 +48616,8 @@
       "node": "ISL2201",
       "period": 47,
       "price": 26.51,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T10:00:00Z"
     },
     {
@@ -48627,8 +48627,8 @@
       "node": "OTA2201",
       "period": 47,
       "price": 138.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T10:00:00Z"
     },
     {
@@ -48638,8 +48638,8 @@
       "node": "HAY2201",
       "period": 48,
       "price": 96.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T10:30:00Z"
     },
     {
@@ -48649,8 +48649,8 @@
       "node": "ISL2201",
       "period": 48,
       "price": 26.42,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T10:30:00Z"
     },
     {
@@ -48660,8 +48660,8 @@
       "node": "OTA2201",
       "period": 48,
       "price": 111.58,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T10:30:00Z"
     },
     {
@@ -48671,8 +48671,8 @@
       "node": "HAY2201",
       "period": 1,
       "price": 101.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T11:00:00Z"
     },
     {
@@ -48682,8 +48682,8 @@
       "node": "ISL2201",
       "period": 1,
       "price": 26.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T11:00:00Z"
     },
     {
@@ -48693,8 +48693,8 @@
       "node": "OTA2201",
       "period": 1,
       "price": 117.71,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T11:00:00Z"
     },
     {
@@ -48704,8 +48704,8 @@
       "node": "HAY2201",
       "period": 2,
       "price": 81.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T11:30:00Z"
     },
     {
@@ -48715,8 +48715,8 @@
       "node": "ISL2201",
       "period": 2,
       "price": 26.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T11:30:00Z"
     },
     {
@@ -48726,8 +48726,8 @@
       "node": "OTA2201",
       "period": 2,
       "price": 93.74,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T11:30:00Z"
     },
     {
@@ -48737,8 +48737,8 @@
       "node": "HAY2201",
       "period": 3,
       "price": 61.07,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T12:00:00Z"
     },
     {
@@ -48748,8 +48748,8 @@
       "node": "ISL2201",
       "period": 3,
       "price": 26.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T12:00:00Z"
     },
     {
@@ -48759,8 +48759,8 @@
       "node": "OTA2201",
       "period": 3,
       "price": 70.88,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T12:00:00Z"
     },
     {
@@ -48770,8 +48770,8 @@
       "node": "HAY2201",
       "period": 4,
       "price": 50.34,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T12:30:00Z"
     },
     {
@@ -48781,8 +48781,8 @@
       "node": "ISL2201",
       "period": 4,
       "price": 26.18,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T12:30:00Z"
     },
     {
@@ -48792,8 +48792,8 @@
       "node": "OTA2201",
       "period": 4,
       "price": 57.77,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T12:30:00Z"
     },
     {
@@ -48803,8 +48803,8 @@
       "node": "HAY2201",
       "period": 5,
       "price": 54.46,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T13:00:00Z"
     },
     {
@@ -48814,8 +48814,8 @@
       "node": "ISL2201",
       "period": 5,
       "price": 26.21,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T13:00:00Z"
     },
     {
@@ -48825,8 +48825,8 @@
       "node": "OTA2201",
       "period": 5,
       "price": 63.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T13:00:00Z"
     },
     {
@@ -48836,8 +48836,8 @@
       "node": "HAY2201",
       "period": 6,
       "price": 41.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T13:30:00Z"
     },
     {
@@ -48847,8 +48847,8 @@
       "node": "ISL2201",
       "period": 6,
       "price": 26.15,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T13:30:00Z"
     },
     {
@@ -48858,8 +48858,8 @@
       "node": "OTA2201",
       "period": 6,
       "price": 48.02,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T13:30:00Z"
     },
     {
@@ -48869,8 +48869,8 @@
       "node": "HAY2201",
       "period": 7,
       "price": 41.22,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T14:00:00Z"
     },
     {
@@ -48880,8 +48880,8 @@
       "node": "ISL2201",
       "period": 7,
       "price": 26.14,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T14:00:00Z"
     },
     {
@@ -48891,8 +48891,8 @@
       "node": "OTA2201",
       "period": 7,
       "price": 47.16,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T14:00:00Z"
     },
     {
@@ -48902,8 +48902,8 @@
       "node": "HAY2201",
       "period": 8,
       "price": 41.42,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T14:30:00Z"
     },
     {
@@ -48913,8 +48913,8 @@
       "node": "ISL2201",
       "period": 8,
       "price": 26.17,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T14:30:00Z"
     },
     {
@@ -48924,8 +48924,8 @@
       "node": "OTA2201",
       "period": 8,
       "price": 47.38,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T14:30:00Z"
     },
     {
@@ -48935,8 +48935,8 @@
       "node": "HAY2201",
       "period": 9,
       "price": 47.88,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T15:00:00Z"
     },
     {
@@ -48946,8 +48946,8 @@
       "node": "ISL2201",
       "period": 9,
       "price": 26.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T15:00:00Z"
     },
     {
@@ -48957,8 +48957,8 @@
       "node": "OTA2201",
       "period": 9,
       "price": 55.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T15:00:00Z"
     },
     {
@@ -48968,8 +48968,8 @@
       "node": "HAY2201",
       "period": 10,
       "price": 45.59,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T15:30:00Z"
     },
     {
@@ -48979,8 +48979,8 @@
       "node": "ISL2201",
       "period": 10,
       "price": 26.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T15:30:00Z"
     },
     {
@@ -48990,8 +48990,8 @@
       "node": "OTA2201",
       "period": 10,
       "price": 52.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T15:30:00Z"
     },
     {
@@ -49001,8 +49001,8 @@
       "node": "HAY2201",
       "period": 11,
       "price": 43.9,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T16:00:00Z"
     },
     {
@@ -49012,8 +49012,8 @@
       "node": "ISL2201",
       "period": 11,
       "price": 26.16,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T16:00:00Z"
     },
     {
@@ -49023,8 +49023,8 @@
       "node": "OTA2201",
       "period": 11,
       "price": 50.49,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T16:00:00Z"
     },
     {
@@ -49034,8 +49034,8 @@
       "node": "HAY2201",
       "period": 12,
       "price": 53.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T16:30:00Z"
     },
     {
@@ -49045,8 +49045,8 @@
       "node": "ISL2201",
       "period": 12,
       "price": 26.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T16:30:00Z"
     },
     {
@@ -49056,8 +49056,8 @@
       "node": "OTA2201",
       "period": 12,
       "price": 61.84,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T16:30:00Z"
     },
     {
@@ -49067,8 +49067,8 @@
       "node": "HAY2201",
       "period": 13,
       "price": 95.59,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T17:00:00Z"
     },
     {
@@ -49078,8 +49078,8 @@
       "node": "ISL2201",
       "period": 13,
       "price": 26.12,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T17:00:00Z"
     },
     {
@@ -49089,8 +49089,8 @@
       "node": "OTA2201",
       "period": 13,
       "price": 110.65,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T17:00:00Z"
     },
     {
@@ -49100,8 +49100,8 @@
       "node": "HAY2201",
       "period": 14,
       "price": 92.91,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T17:30:00Z"
     },
     {
@@ -49111,8 +49111,8 @@
       "node": "ISL2201",
       "period": 14,
       "price": 26.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T17:30:00Z"
     },
     {
@@ -49122,8 +49122,8 @@
       "node": "OTA2201",
       "period": 14,
       "price": 106.7,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T17:30:00Z"
     },
     {
@@ -49133,8 +49133,8 @@
       "node": "HAY2201",
       "period": 15,
       "price": 45.44,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T18:00:00Z"
     },
     {
@@ -49144,8 +49144,8 @@
       "node": "ISL2201",
       "period": 15,
       "price": 26.27,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T18:00:00Z"
     },
     {
@@ -49155,8 +49155,8 @@
       "node": "OTA2201",
       "period": 15,
       "price": 52.88,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T18:00:00Z"
     },
     {
@@ -49166,8 +49166,8 @@
       "node": "HAY2201",
       "period": 16,
       "price": 58.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T18:30:00Z"
     },
     {
@@ -49177,8 +49177,8 @@
       "node": "ISL2201",
       "period": 16,
       "price": 26.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T18:30:00Z"
     },
     {
@@ -49188,8 +49188,8 @@
       "node": "OTA2201",
       "period": 16,
       "price": 68.48,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T18:30:00Z"
     },
     {
@@ -49199,8 +49199,8 @@
       "node": "HAY2201",
       "period": 17,
       "price": 44.53,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T19:00:00Z"
     },
     {
@@ -49210,8 +49210,8 @@
       "node": "ISL2201",
       "period": 17,
       "price": 26.46,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T19:00:00Z"
     },
     {
@@ -49221,8 +49221,8 @@
       "node": "OTA2201",
       "period": 17,
       "price": 52.0,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T19:00:00Z"
     },
     {
@@ -49232,8 +49232,8 @@
       "node": "HAY2201",
       "period": 18,
       "price": 53.5,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T19:30:00Z"
     },
     {
@@ -49243,8 +49243,8 @@
       "node": "ISL2201",
       "period": 18,
       "price": 26.52,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T19:30:00Z"
     },
     {
@@ -49254,8 +49254,8 @@
       "node": "OTA2201",
       "period": 18,
       "price": 62.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T19:30:00Z"
     },
     {
@@ -49265,8 +49265,8 @@
       "node": "HAY2201",
       "period": 19,
       "price": 48.88,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T20:00:00Z"
     },
     {
@@ -49276,8 +49276,8 @@
       "node": "ISL2201",
       "period": 19,
       "price": 26.6,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T20:00:00Z"
     },
     {
@@ -49287,8 +49287,8 @@
       "node": "OTA2201",
       "period": 19,
       "price": 57.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T20:00:00Z"
     },
     {
@@ -49298,8 +49298,8 @@
       "node": "HAY2201",
       "period": 20,
       "price": 45.17,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T20:30:00Z"
     },
     {
@@ -49309,8 +49309,8 @@
       "node": "ISL2201",
       "period": 20,
       "price": 26.59,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T20:30:00Z"
     },
     {
@@ -49320,8 +49320,8 @@
       "node": "OTA2201",
       "period": 20,
       "price": 52.88,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T20:30:00Z"
     },
     {
@@ -49331,8 +49331,8 @@
       "node": "HAY2201",
       "period": 21,
       "price": 70.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T21:00:00Z"
     },
     {
@@ -49342,8 +49342,8 @@
       "node": "ISL2201",
       "period": 21,
       "price": 26.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T21:00:00Z"
     },
     {
@@ -49353,8 +49353,8 @@
       "node": "OTA2201",
       "period": 21,
       "price": 82.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T21:00:00Z"
     },
     {
@@ -49364,8 +49364,8 @@
       "node": "HAY2201",
       "period": 22,
       "price": 52.4,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T21:30:00Z"
     },
     {
@@ -49375,8 +49375,8 @@
       "node": "ISL2201",
       "period": 22,
       "price": 26.55,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T21:30:00Z"
     },
     {
@@ -49386,8 +49386,8 @@
       "node": "OTA2201",
       "period": 22,
       "price": 61.54,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T21:30:00Z"
     },
     {
@@ -49397,8 +49397,8 @@
       "node": "HAY2201",
       "period": 23,
       "price": 66.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T22:00:00Z"
     },
     {
@@ -49408,8 +49408,8 @@
       "node": "ISL2201",
       "period": 23,
       "price": 26.42,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T22:00:00Z"
     },
     {
@@ -49419,8 +49419,8 @@
       "node": "OTA2201",
       "period": 23,
       "price": 77.96,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T22:00:00Z"
     },
     {
@@ -49430,8 +49430,8 @@
       "node": "HAY2201",
       "period": 24,
       "price": 48.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T22:30:00Z"
     },
     {
@@ -49441,8 +49441,8 @@
       "node": "ISL2201",
       "period": 24,
       "price": 27.95,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T22:30:00Z"
     },
     {
@@ -49452,8 +49452,8 @@
       "node": "OTA2201",
       "period": 24,
       "price": 56.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T22:30:00Z"
     },
     {
@@ -49463,8 +49463,8 @@
       "node": "HAY2201",
       "period": 25,
       "price": 57.7,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T23:00:00Z"
     },
     {
@@ -49474,8 +49474,8 @@
       "node": "ISL2201",
       "period": 25,
       "price": 26.33,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T23:00:00Z"
     },
     {
@@ -49485,8 +49485,8 @@
       "node": "OTA2201",
       "period": 25,
       "price": 67.25,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T23:00:00Z"
     },
     {
@@ -49496,8 +49496,8 @@
       "node": "HAY2201",
       "period": 26,
       "price": 41.48,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T23:30:00Z"
     },
     {
@@ -49507,8 +49507,8 @@
       "node": "ISL2201",
       "period": 26,
       "price": 26.32,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T23:30:00Z"
     },
     {
@@ -49518,8 +49518,8 @@
       "node": "OTA2201",
       "period": 26,
       "price": 48.25,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-20T23:30:00Z"
     },
     {
@@ -49529,8 +49529,8 @@
       "node": "HAY2201",
       "period": 27,
       "price": 52.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T00:00:00Z"
     },
     {
@@ -49540,8 +49540,8 @@
       "node": "ISL2201",
       "period": 27,
       "price": 32.48,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T00:00:00Z"
     },
     {
@@ -49551,8 +49551,8 @@
       "node": "OTA2201",
       "period": 27,
       "price": 61.39,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T00:00:00Z"
     },
     {
@@ -49562,8 +49562,8 @@
       "node": "HAY2201",
       "period": 28,
       "price": 56.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T00:30:00Z"
     },
     {
@@ -49573,8 +49573,8 @@
       "node": "ISL2201",
       "period": 28,
       "price": 30.7,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T00:30:00Z"
     },
     {
@@ -49584,8 +49584,8 @@
       "node": "OTA2201",
       "period": 28,
       "price": 66.21,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T00:30:00Z"
     },
     {
@@ -49595,8 +49595,8 @@
       "node": "HAY2201",
       "period": 29,
       "price": 53.96,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T01:00:00Z"
     },
     {
@@ -49606,8 +49606,8 @@
       "node": "ISL2201",
       "period": 29,
       "price": 28.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T01:00:00Z"
     },
     {
@@ -49617,8 +49617,8 @@
       "node": "OTA2201",
       "period": 29,
       "price": 62.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T01:00:00Z"
     },
     {
@@ -49628,8 +49628,8 @@
       "node": "HAY2201",
       "period": 30,
       "price": 54.47,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T01:30:00Z"
     },
     {
@@ -49639,8 +49639,8 @@
       "node": "ISL2201",
       "period": 30,
       "price": 29.35,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T01:30:00Z"
     },
     {
@@ -49650,8 +49650,8 @@
       "node": "OTA2201",
       "period": 30,
       "price": 63.32,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T01:30:00Z"
     },
     {
@@ -49661,8 +49661,8 @@
       "node": "HAY2201",
       "period": 31,
       "price": 56.19,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T02:00:00Z"
     },
     {
@@ -49672,8 +49672,8 @@
       "node": "ISL2201",
       "period": 31,
       "price": 26.19,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T02:00:00Z"
     },
     {
@@ -49683,8 +49683,8 @@
       "node": "OTA2201",
       "period": 31,
       "price": 66.05,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T02:00:00Z"
     },
     {
@@ -49694,8 +49694,8 @@
       "node": "HAY2201",
       "period": 32,
       "price": 56.26,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T02:30:00Z"
     },
     {
@@ -49705,8 +49705,8 @@
       "node": "ISL2201",
       "period": 32,
       "price": 26.18,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T02:30:00Z"
     },
     {
@@ -49716,8 +49716,8 @@
       "node": "OTA2201",
       "period": 32,
       "price": 65.51,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T02:30:00Z"
     },
     {
@@ -49727,8 +49727,8 @@
       "node": "HAY2201",
       "period": 33,
       "price": 54.59,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T03:00:00Z"
     },
     {
@@ -49738,8 +49738,8 @@
       "node": "ISL2201",
       "period": 33,
       "price": 28.78,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T03:00:00Z"
     },
     {
@@ -49749,8 +49749,8 @@
       "node": "OTA2201",
       "period": 33,
       "price": 63.47,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T03:00:00Z"
     },
     {
@@ -49760,8 +49760,8 @@
       "node": "HAY2201",
       "period": 34,
       "price": 78.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T03:30:00Z"
     },
     {
@@ -49771,8 +49771,8 @@
       "node": "ISL2201",
       "period": 34,
       "price": 52.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T03:30:00Z"
     },
     {
@@ -49782,8 +49782,8 @@
       "node": "OTA2201",
       "period": 34,
       "price": 91.24,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T03:30:00Z"
     },
     {
@@ -49793,8 +49793,8 @@
       "node": "HAY2201",
       "period": 35,
       "price": 77.31,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T04:00:00Z"
     },
     {
@@ -49804,8 +49804,8 @@
       "node": "ISL2201",
       "period": 35,
       "price": 26.65,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T04:00:00Z"
     },
     {
@@ -49815,8 +49815,8 @@
       "node": "OTA2201",
       "period": 35,
       "price": 90.6,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T04:00:00Z"
     },
     {
@@ -49826,8 +49826,8 @@
       "node": "HAY2201",
       "period": 36,
       "price": 88.8,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T04:30:00Z"
     },
     {
@@ -49837,8 +49837,8 @@
       "node": "ISL2201",
       "period": 36,
       "price": 26.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T04:30:00Z"
     },
     {
@@ -49848,8 +49848,8 @@
       "node": "OTA2201",
       "period": 36,
       "price": 105.32,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T04:30:00Z"
     },
     {
@@ -49859,8 +49859,8 @@
       "node": "HAY2201",
       "period": 37,
       "price": 43.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T05:00:00Z"
     },
     {
@@ -49870,8 +49870,8 @@
       "node": "ISL2201",
       "period": 37,
       "price": 26.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T05:00:00Z"
     },
     {
@@ -49881,8 +49881,8 @@
       "node": "OTA2201",
       "period": 37,
       "price": 51.25,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T05:00:00Z"
     },
     {
@@ -49892,8 +49892,8 @@
       "node": "HAY2201",
       "period": 38,
       "price": 43.68,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T05:30:00Z"
     },
     {
@@ -49903,8 +49903,8 @@
       "node": "ISL2201",
       "period": 38,
       "price": 26.81,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T05:30:00Z"
     },
     {
@@ -49914,8 +49914,8 @@
       "node": "OTA2201",
       "period": 38,
       "price": 52.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T05:30:00Z"
     },
     {
@@ -49925,8 +49925,8 @@
       "node": "HAY2201",
       "period": 39,
       "price": 43.81,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T06:00:00Z"
     },
     {
@@ -49936,8 +49936,8 @@
       "node": "ISL2201",
       "period": 39,
       "price": 26.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T06:00:00Z"
     },
     {
@@ -49947,8 +49947,8 @@
       "node": "OTA2201",
       "period": 39,
       "price": 53.12,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T06:00:00Z"
     },
     {
@@ -49958,8 +49958,8 @@
       "node": "HAY2201",
       "period": 40,
       "price": 45.43,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T06:30:00Z"
     },
     {
@@ -49969,8 +49969,8 @@
       "node": "ISL2201",
       "period": 40,
       "price": 26.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T06:30:00Z"
     },
     {
@@ -49980,8 +49980,8 @@
       "node": "OTA2201",
       "period": 40,
       "price": 55.13,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T06:30:00Z"
     },
     {
@@ -49991,8 +49991,8 @@
       "node": "HAY2201",
       "period": 41,
       "price": 43.05,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T07:00:00Z"
     },
     {
@@ -50002,8 +50002,8 @@
       "node": "ISL2201",
       "period": 41,
       "price": 26.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T07:00:00Z"
     },
     {
@@ -50013,8 +50013,8 @@
       "node": "OTA2201",
       "period": 41,
       "price": 52.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T07:00:00Z"
     },
     {
@@ -50024,8 +50024,8 @@
       "node": "HAY2201",
       "period": 42,
       "price": 43.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T07:30:00Z"
     },
     {
@@ -50035,8 +50035,8 @@
       "node": "ISL2201",
       "period": 42,
       "price": 26.85,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T07:30:00Z"
     },
     {
@@ -50046,8 +50046,8 @@
       "node": "OTA2201",
       "period": 42,
       "price": 53.26,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T07:30:00Z"
     },
     {
@@ -50057,8 +50057,8 @@
       "node": "HAY2201",
       "period": 43,
       "price": 94.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T08:00:00Z"
     },
     {
@@ -50068,8 +50068,8 @@
       "node": "ISL2201",
       "period": 43,
       "price": 69.63,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T08:00:00Z"
     },
     {
@@ -50079,8 +50079,8 @@
       "node": "OTA2201",
       "period": 43,
       "price": 113.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T08:00:00Z"
     },
     {
@@ -50090,8 +50090,8 @@
       "node": "HAY2201",
       "period": 44,
       "price": 89.82,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T08:30:00Z"
     },
     {
@@ -50101,8 +50101,8 @@
       "node": "ISL2201",
       "period": 44,
       "price": 65.85,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T08:30:00Z"
     },
     {
@@ -50112,8 +50112,8 @@
       "node": "OTA2201",
       "period": 44,
       "price": 107.85,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T08:30:00Z"
     },
     {
@@ -50123,8 +50123,8 @@
       "node": "HAY2201",
       "period": 45,
       "price": 69.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T09:00:00Z"
     },
     {
@@ -50134,8 +50134,8 @@
       "node": "ISL2201",
       "period": 45,
       "price": 53.31,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T09:00:00Z"
     },
     {
@@ -50145,8 +50145,8 @@
       "node": "OTA2201",
       "period": 45,
       "price": 83.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T09:00:00Z"
     },
     {
@@ -50156,8 +50156,8 @@
       "node": "HAY2201",
       "period": 46,
       "price": 63.44,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T09:30:00Z"
     },
     {
@@ -50167,8 +50167,8 @@
       "node": "ISL2201",
       "period": 46,
       "price": 50.54,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T09:30:00Z"
     },
     {
@@ -50178,8 +50178,8 @@
       "node": "OTA2201",
       "period": 46,
       "price": 75.22,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T09:30:00Z"
     },
     {
@@ -50189,8 +50189,8 @@
       "node": "HAY2201",
       "period": 47,
       "price": 45.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T10:00:00Z"
     },
     {
@@ -50200,8 +50200,8 @@
       "node": "ISL2201",
       "period": 47,
       "price": 37.58,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T10:00:00Z"
     },
     {
@@ -50211,8 +50211,8 @@
       "node": "OTA2201",
       "period": 47,
       "price": 53.89,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T10:00:00Z"
     },
     {
@@ -50222,8 +50222,8 @@
       "node": "HAY2201",
       "period": 48,
       "price": 43.84,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T10:30:00Z"
     },
     {
@@ -50233,8 +50233,8 @@
       "node": "ISL2201",
       "period": 48,
       "price": 32.31,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T10:30:00Z"
     },
     {
@@ -50244,8 +50244,8 @@
       "node": "OTA2201",
       "period": 48,
       "price": 51.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T10:30:00Z"
     },
     {
@@ -50255,8 +50255,8 @@
       "node": "HAY2201",
       "period": 1,
       "price": 42.05,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T11:00:00Z"
     },
     {
@@ -50266,8 +50266,8 @@
       "node": "ISL2201",
       "period": 1,
       "price": 27.42,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T11:00:00Z"
     },
     {
@@ -50277,8 +50277,8 @@
       "node": "OTA2201",
       "period": 1,
       "price": 49.68,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T11:00:00Z"
     },
     {
@@ -50288,8 +50288,8 @@
       "node": "HAY2201",
       "period": 2,
       "price": 40.22,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T11:30:00Z"
     },
     {
@@ -50299,8 +50299,8 @@
       "node": "ISL2201",
       "period": 2,
       "price": 26.29,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T11:30:00Z"
     },
     {
@@ -50310,8 +50310,8 @@
       "node": "OTA2201",
       "period": 2,
       "price": 46.98,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T11:30:00Z"
     },
     {
@@ -50321,8 +50321,8 @@
       "node": "HAY2201",
       "period": 3,
       "price": 43.47,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T12:00:00Z"
     },
     {
@@ -50332,8 +50332,8 @@
       "node": "ISL2201",
       "period": 3,
       "price": 26.8,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T12:00:00Z"
     },
     {
@@ -50343,8 +50343,8 @@
       "node": "OTA2201",
       "period": 3,
       "price": 50.12,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T12:00:00Z"
     },
     {
@@ -50354,8 +50354,8 @@
       "node": "HAY2201",
       "period": 4,
       "price": 39.62,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T12:30:00Z"
     },
     {
@@ -50365,8 +50365,8 @@
       "node": "ISL2201",
       "period": 4,
       "price": 26.37,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T12:30:00Z"
     },
     {
@@ -50376,8 +50376,8 @@
       "node": "OTA2201",
       "period": 4,
       "price": 45.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T12:30:00Z"
     },
     {
@@ -50387,8 +50387,8 @@
       "node": "HAY2201",
       "period": 5,
       "price": 44.27,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T13:00:00Z"
     },
     {
@@ -50398,8 +50398,8 @@
       "node": "ISL2201",
       "period": 5,
       "price": 26.33,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T13:00:00Z"
     },
     {
@@ -50409,8 +50409,8 @@
       "node": "OTA2201",
       "period": 5,
       "price": 51.9,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T13:00:00Z"
     },
     {
@@ -50420,8 +50420,8 @@
       "node": "HAY2201",
       "period": 6,
       "price": 43.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T13:30:00Z"
     },
     {
@@ -50431,8 +50431,8 @@
       "node": "ISL2201",
       "period": 6,
       "price": 26.24,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T13:30:00Z"
     },
     {
@@ -50442,8 +50442,8 @@
       "node": "OTA2201",
       "period": 6,
       "price": 50.67,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T13:30:00Z"
     },
     {
@@ -50453,8 +50453,8 @@
       "node": "HAY2201",
       "period": 7,
       "price": 42.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T14:00:00Z"
     },
     {
@@ -50464,8 +50464,8 @@
       "node": "ISL2201",
       "period": 7,
       "price": 27.02,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T14:00:00Z"
     },
     {
@@ -50475,8 +50475,8 @@
       "node": "OTA2201",
       "period": 7,
       "price": 49.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T14:00:00Z"
     },
     {
@@ -50486,8 +50486,8 @@
       "node": "HAY2201",
       "period": 8,
       "price": 39.98,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T14:30:00Z"
     },
     {
@@ -50497,8 +50497,8 @@
       "node": "ISL2201",
       "period": 8,
       "price": 26.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T14:30:00Z"
     },
     {
@@ -50508,8 +50508,8 @@
       "node": "OTA2201",
       "period": 8,
       "price": 45.98,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T14:30:00Z"
     },
     {
@@ -50519,8 +50519,8 @@
       "node": "HAY2201",
       "period": 9,
       "price": 44.32,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T15:00:00Z"
     },
     {
@@ -50530,8 +50530,8 @@
       "node": "ISL2201",
       "period": 9,
       "price": 26.25,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T15:00:00Z"
     },
     {
@@ -50541,8 +50541,8 @@
       "node": "OTA2201",
       "period": 9,
       "price": 51.62,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T15:00:00Z"
     },
     {
@@ -50552,8 +50552,8 @@
       "node": "HAY2201",
       "period": 10,
       "price": 42.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T15:30:00Z"
     },
     {
@@ -50563,8 +50563,8 @@
       "node": "ISL2201",
       "period": 10,
       "price": 26.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T15:30:00Z"
     },
     {
@@ -50574,8 +50574,8 @@
       "node": "OTA2201",
       "period": 10,
       "price": 49.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T15:30:00Z"
     },
     {
@@ -50585,8 +50585,8 @@
       "node": "HAY2201",
       "period": 11,
       "price": 45.26,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T16:00:00Z"
     },
     {
@@ -50596,8 +50596,8 @@
       "node": "ISL2201",
       "period": 11,
       "price": 26.23,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T16:00:00Z"
     },
     {
@@ -50607,8 +50607,8 @@
       "node": "OTA2201",
       "period": 11,
       "price": 52.74,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T16:00:00Z"
     },
     {
@@ -50618,8 +50618,8 @@
       "node": "HAY2201",
       "period": 12,
       "price": 44.58,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T16:30:00Z"
     },
     {
@@ -50629,8 +50629,8 @@
       "node": "ISL2201",
       "period": 12,
       "price": 26.18,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T16:30:00Z"
     },
     {
@@ -50640,8 +50640,8 @@
       "node": "OTA2201",
       "period": 12,
       "price": 51.76,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T16:30:00Z"
     },
     {
@@ -50651,8 +50651,8 @@
       "node": "HAY2201",
       "period": 13,
       "price": 63.44,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T17:00:00Z"
     },
     {
@@ -50662,8 +50662,8 @@
       "node": "ISL2201",
       "period": 13,
       "price": 26.22,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T17:00:00Z"
     },
     {
@@ -50673,8 +50673,8 @@
       "node": "OTA2201",
       "period": 13,
       "price": 74.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T17:00:00Z"
     },
     {
@@ -50684,8 +50684,8 @@
       "node": "HAY2201",
       "period": 14,
       "price": 78.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T17:30:00Z"
     },
     {
@@ -50695,8 +50695,8 @@
       "node": "ISL2201",
       "period": 14,
       "price": 26.22,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T17:30:00Z"
     },
     {
@@ -50706,8 +50706,8 @@
       "node": "OTA2201",
       "period": 14,
       "price": 91.88,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T17:30:00Z"
     },
     {
@@ -50717,8 +50717,8 @@
       "node": "HAY2201",
       "period": 15,
       "price": 46.06,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T18:00:00Z"
     },
     {
@@ -50728,8 +50728,8 @@
       "node": "ISL2201",
       "period": 15,
       "price": 25.96,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T18:00:00Z"
     },
     {
@@ -50739,8 +50739,8 @@
       "node": "OTA2201",
       "period": 15,
       "price": 54.07,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T18:00:00Z"
     },
     {
@@ -50750,8 +50750,8 @@
       "node": "HAY2201",
       "period": 16,
       "price": 39.63,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T18:30:00Z"
     },
     {
@@ -50761,8 +50761,8 @@
       "node": "ISL2201",
       "period": 16,
       "price": 25.96,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T18:30:00Z"
     },
     {
@@ -50772,8 +50772,8 @@
       "node": "OTA2201",
       "period": 16,
       "price": 45.53,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T18:30:00Z"
     },
     {
@@ -50783,8 +50783,8 @@
       "node": "HAY2201",
       "period": 17,
       "price": 40.97,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T19:00:00Z"
     },
     {
@@ -50794,8 +50794,8 @@
       "node": "ISL2201",
       "period": 17,
       "price": 26.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T19:00:00Z"
     },
     {
@@ -50805,8 +50805,8 @@
       "node": "OTA2201",
       "period": 17,
       "price": 48.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T19:00:00Z"
     },
     {
@@ -50816,8 +50816,8 @@
       "node": "HAY2201",
       "period": 18,
       "price": 34.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T19:30:00Z"
     },
     {
@@ -50827,8 +50827,8 @@
       "node": "ISL2201",
       "period": 18,
       "price": 25.93,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T19:30:00Z"
     },
     {
@@ -50838,8 +50838,8 @@
       "node": "OTA2201",
       "period": 18,
       "price": 40.24,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T19:30:00Z"
     },
     {
@@ -50849,8 +50849,8 @@
       "node": "HAY2201",
       "period": 19,
       "price": 45.27,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T20:00:00Z"
     },
     {
@@ -50860,8 +50860,8 @@
       "node": "ISL2201",
       "period": 19,
       "price": 26.09,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T20:00:00Z"
     },
     {
@@ -50871,8 +50871,8 @@
       "node": "OTA2201",
       "period": 19,
       "price": 53.39,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T20:00:00Z"
     },
     {
@@ -50882,8 +50882,8 @@
       "node": "HAY2201",
       "period": 20,
       "price": 40.96,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T20:30:00Z"
     },
     {
@@ -50893,8 +50893,8 @@
       "node": "ISL2201",
       "period": 20,
       "price": 25.92,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T20:30:00Z"
     },
     {
@@ -50904,8 +50904,8 @@
       "node": "OTA2201",
       "period": 20,
       "price": 48.02,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T20:30:00Z"
     },
     {
@@ -50915,8 +50915,8 @@
       "node": "HAY2201",
       "period": 21,
       "price": 43.22,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T21:00:00Z"
     },
     {
@@ -50926,8 +50926,8 @@
       "node": "ISL2201",
       "period": 21,
       "price": 25.92,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T21:00:00Z"
     },
     {
@@ -50937,8 +50937,8 @@
       "node": "OTA2201",
       "period": 21,
       "price": 49.64,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T21:00:00Z"
     },
     {
@@ -50948,8 +50948,8 @@
       "node": "HAY2201",
       "period": 22,
       "price": 47.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T21:30:00Z"
     },
     {
@@ -50959,8 +50959,8 @@
       "node": "ISL2201",
       "period": 22,
       "price": 25.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T21:30:00Z"
     },
     {
@@ -50970,8 +50970,8 @@
       "node": "OTA2201",
       "period": 22,
       "price": 53.99,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T21:30:00Z"
     },
     {
@@ -50981,8 +50981,8 @@
       "node": "HAY2201",
       "period": 23,
       "price": 38.53,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T22:00:00Z"
     },
     {
@@ -50992,8 +50992,8 @@
       "node": "ISL2201",
       "period": 23,
       "price": 25.01,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T22:00:00Z"
     },
     {
@@ -51003,8 +51003,8 @@
       "node": "OTA2201",
       "period": 23,
       "price": 43.99,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T22:00:00Z"
     },
     {
@@ -51014,8 +51014,8 @@
       "node": "HAY2201",
       "period": 24,
       "price": 47.11,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T22:30:00Z"
     },
     {
@@ -51025,8 +51025,8 @@
       "node": "ISL2201",
       "period": 24,
       "price": 25.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T22:30:00Z"
     },
     {
@@ -51036,8 +51036,8 @@
       "node": "OTA2201",
       "period": 24,
       "price": 54.56,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T22:30:00Z"
     },
     {
@@ -51047,8 +51047,8 @@
       "node": "HAY2201",
       "period": 25,
       "price": 38.62,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T23:00:00Z"
     },
     {
@@ -51058,8 +51058,8 @@
       "node": "ISL2201",
       "period": 25,
       "price": 24.98,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T23:00:00Z"
     },
     {
@@ -51069,8 +51069,8 @@
       "node": "OTA2201",
       "period": 25,
       "price": 44.03,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T23:00:00Z"
     },
     {
@@ -51080,8 +51080,8 @@
       "node": "HAY2201",
       "period": 26,
       "price": 41.33,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T23:30:00Z"
     },
     {
@@ -51091,8 +51091,8 @@
       "node": "ISL2201",
       "period": 26,
       "price": 25.75,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T23:30:00Z"
     },
     {
@@ -51102,8 +51102,8 @@
       "node": "OTA2201",
       "period": 26,
       "price": 47.04,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-21T23:30:00Z"
     },
     {
@@ -51113,8 +51113,8 @@
       "node": "HAY2201",
       "period": 27,
       "price": 41.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T00:00:00Z"
     },
     {
@@ -51124,8 +51124,8 @@
       "node": "ISL2201",
       "period": 27,
       "price": 25.73,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T00:00:00Z"
     },
     {
@@ -51135,8 +51135,8 @@
       "node": "OTA2201",
       "period": 27,
       "price": 47.45,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T00:00:00Z"
     },
     {
@@ -51146,8 +51146,8 @@
       "node": "HAY2201",
       "period": 28,
       "price": 39.74,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T00:30:00Z"
     },
     {
@@ -51157,8 +51157,8 @@
       "node": "ISL2201",
       "period": 28,
       "price": 25.79,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T00:30:00Z"
     },
     {
@@ -51168,8 +51168,8 @@
       "node": "OTA2201",
       "period": 28,
       "price": 45.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T00:30:00Z"
     },
     {
@@ -51179,8 +51179,8 @@
       "node": "HAY2201",
       "period": 29,
       "price": 41.81,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T01:00:00Z"
     },
     {
@@ -51190,8 +51190,8 @@
       "node": "ISL2201",
       "period": 29,
       "price": 25.84,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T01:00:00Z"
     },
     {
@@ -51201,8 +51201,8 @@
       "node": "OTA2201",
       "period": 29,
       "price": 48.31,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T01:00:00Z"
     },
     {
@@ -51212,8 +51212,8 @@
       "node": "HAY2201",
       "period": 30,
       "price": 38.83,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T01:30:00Z"
     },
     {
@@ -51223,8 +51223,8 @@
       "node": "ISL2201",
       "period": 30,
       "price": 25.83,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T01:30:00Z"
     },
     {
@@ -51234,8 +51234,8 @@
       "node": "OTA2201",
       "period": 30,
       "price": 44.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T01:30:00Z"
     },
     {
@@ -51245,8 +51245,8 @@
       "node": "HAY2201",
       "period": 31,
       "price": 39.13,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T02:00:00Z"
     },
     {
@@ -51256,8 +51256,8 @@
       "node": "ISL2201",
       "period": 31,
       "price": 25.79,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T02:00:00Z"
     },
     {
@@ -51267,8 +51267,8 @@
       "node": "OTA2201",
       "period": 31,
       "price": 45.35,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T02:00:00Z"
     },
     {
@@ -51278,8 +51278,8 @@
       "node": "HAY2201",
       "period": 32,
       "price": 40.69,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T02:30:00Z"
     },
     {
@@ -51289,8 +51289,8 @@
       "node": "ISL2201",
       "period": 32,
       "price": 25.87,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T02:30:00Z"
     },
     {
@@ -51300,8 +51300,8 @@
       "node": "OTA2201",
       "period": 32,
       "price": 47.43,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T02:30:00Z"
     },
     {
@@ -51311,8 +51311,8 @@
       "node": "HAY2201",
       "period": 33,
       "price": 43.86,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T03:00:00Z"
     },
     {
@@ -51322,8 +51322,8 @@
       "node": "ISL2201",
       "period": 33,
       "price": 25.95,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T03:00:00Z"
     },
     {
@@ -51333,8 +51333,8 @@
       "node": "OTA2201",
       "period": 33,
       "price": 50.71,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T03:00:00Z"
     },
     {
@@ -51344,8 +51344,8 @@
       "node": "HAY2201",
       "period": 34,
       "price": 52.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T03:30:00Z"
     },
     {
@@ -51355,8 +51355,8 @@
       "node": "ISL2201",
       "period": 34,
       "price": 26.07,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T03:30:00Z"
     },
     {
@@ -51366,8 +51366,8 @@
       "node": "OTA2201",
       "period": 34,
       "price": 61.19,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T03:30:00Z"
     },
     {
@@ -51377,8 +51377,8 @@
       "node": "HAY2201",
       "period": 35,
       "price": 40.4,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T04:00:00Z"
     },
     {
@@ -51388,8 +51388,8 @@
       "node": "ISL2201",
       "period": 35,
       "price": 26.14,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T04:00:00Z"
     },
     {
@@ -51399,8 +51399,8 @@
       "node": "OTA2201",
       "period": 35,
       "price": 47.59,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T04:00:00Z"
     },
     {
@@ -51410,8 +51410,8 @@
       "node": "HAY2201",
       "period": 36,
       "price": 52.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T04:30:00Z"
     },
     {
@@ -51421,8 +51421,8 @@
       "node": "ISL2201",
       "period": 36,
       "price": 26.41,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T04:30:00Z"
     },
     {
@@ -51432,8 +51432,8 @@
       "node": "OTA2201",
       "period": 36,
       "price": 62.17,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T04:30:00Z"
     },
     {
@@ -51443,8 +51443,8 @@
       "node": "HAY2201",
       "period": 37,
       "price": 97.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T05:00:00Z"
     },
     {
@@ -51454,8 +51454,8 @@
       "node": "ISL2201",
       "period": 37,
       "price": 26.63,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T05:00:00Z"
     },
     {
@@ -51465,8 +51465,8 @@
       "node": "OTA2201",
       "period": 37,
       "price": 116.83,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T05:00:00Z"
     },
     {
@@ -51476,8 +51476,8 @@
       "node": "HAY2201",
       "period": 38,
       "price": 95.29,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T05:30:00Z"
     },
     {
@@ -51487,8 +51487,8 @@
       "node": "ISL2201",
       "period": 38,
       "price": 51.19,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T05:30:00Z"
     },
     {
@@ -51498,8 +51498,8 @@
       "node": "OTA2201",
       "period": 38,
       "price": 113.89,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T05:30:00Z"
     },
     {
@@ -51509,8 +51509,8 @@
       "node": "HAY2201",
       "period": 39,
       "price": 92.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T06:00:00Z"
     },
     {
@@ -51520,8 +51520,8 @@
       "node": "ISL2201",
       "period": 39,
       "price": 57.12,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T06:00:00Z"
     },
     {
@@ -51531,8 +51531,8 @@
       "node": "OTA2201",
       "period": 39,
       "price": 110.61,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T06:00:00Z"
     },
     {
@@ -51542,8 +51542,8 @@
       "node": "HAY2201",
       "period": 40,
       "price": 94.65,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T06:30:00Z"
     },
     {
@@ -51553,8 +51553,8 @@
       "node": "ISL2201",
       "period": 40,
       "price": 59.49,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T06:30:00Z"
     },
     {
@@ -51564,8 +51564,8 @@
       "node": "OTA2201",
       "period": 40,
       "price": 112.24,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T06:30:00Z"
     },
     {
@@ -51575,8 +51575,8 @@
       "node": "HAY2201",
       "period": 41,
       "price": 91.18,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T07:00:00Z"
     },
     {
@@ -51586,8 +51586,8 @@
       "node": "ISL2201",
       "period": 41,
       "price": 70.52,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T07:00:00Z"
     },
     {
@@ -51597,8 +51597,8 @@
       "node": "OTA2201",
       "period": 41,
       "price": 107.2,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T07:00:00Z"
     },
     {
@@ -51608,8 +51608,8 @@
       "node": "HAY2201",
       "period": 42,
       "price": 92.1,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T07:30:00Z"
     },
     {
@@ -51619,8 +51619,8 @@
       "node": "ISL2201",
       "period": 42,
       "price": 64.46,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T07:30:00Z"
     },
     {
@@ -51630,8 +51630,8 @@
       "node": "OTA2201",
       "period": 42,
       "price": 108.25,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T07:30:00Z"
     },
     {
@@ -51641,8 +51641,8 @@
       "node": "HAY2201",
       "period": 43,
       "price": 97.57,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T08:00:00Z"
     },
     {
@@ -51652,8 +51652,8 @@
       "node": "ISL2201",
       "period": 43,
       "price": 80.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T08:00:00Z"
     },
     {
@@ -51663,8 +51663,8 @@
       "node": "OTA2201",
       "period": 43,
       "price": 115.68,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T08:00:00Z"
     },
     {
@@ -51674,8 +51674,8 @@
       "node": "HAY2201",
       "period": 44,
       "price": 108.17,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T08:30:00Z"
     },
     {
@@ -51685,8 +51685,8 @@
       "node": "ISL2201",
       "period": 44,
       "price": 66.68,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T08:30:00Z"
     },
     {
@@ -51696,8 +51696,8 @@
       "node": "OTA2201",
       "period": 44,
       "price": 128.8,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T08:30:00Z"
     },
     {
@@ -51707,8 +51707,8 @@
       "node": "HAY2201",
       "period": 45,
       "price": 104.78,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T09:00:00Z"
     },
     {
@@ -51718,8 +51718,8 @@
       "node": "ISL2201",
       "period": 45,
       "price": 38.77,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T09:00:00Z"
     },
     {
@@ -51729,8 +51729,8 @@
       "node": "OTA2201",
       "period": 45,
       "price": 123.78,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T09:00:00Z"
     },
     {
@@ -51740,8 +51740,8 @@
       "node": "HAY2201",
       "period": 46,
       "price": 92.21,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T09:30:00Z"
     },
     {
@@ -51751,8 +51751,8 @@
       "node": "ISL2201",
       "period": 46,
       "price": 64.26,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T09:30:00Z"
     },
     {
@@ -51762,8 +51762,8 @@
       "node": "OTA2201",
       "period": 46,
       "price": 109.02,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T09:30:00Z"
     },
     {
@@ -51773,8 +51773,8 @@
       "node": "HAY2201",
       "period": 47,
       "price": 76.66,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T10:00:00Z"
     },
     {
@@ -51784,8 +51784,8 @@
       "node": "ISL2201",
       "period": 47,
       "price": 59.21,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T10:00:00Z"
     },
     {
@@ -51795,8 +51795,8 @@
       "node": "OTA2201",
       "period": 47,
       "price": 88.76,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T10:00:00Z"
     },
     {
@@ -51806,8 +51806,8 @@
       "node": "HAY2201",
       "period": 48,
       "price": 48.16,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T10:30:00Z"
     },
     {
@@ -51817,8 +51817,8 @@
       "node": "ISL2201",
       "period": 48,
       "price": 39.82,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T10:30:00Z"
     },
     {
@@ -51828,8 +51828,8 @@
       "node": "OTA2201",
       "period": 48,
       "price": 55.62,
-      "status": "Interim",
-      "type": "interim",
+      "status": "Final",
+      "type": "final",
       "utc": "2026-11-22T10:30:00Z"
     }
   ],

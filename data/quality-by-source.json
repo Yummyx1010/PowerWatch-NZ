@@ -729,11 +729,11 @@
     "priceMax": 144.57,
     "priceMin": 3.78,
     "priceStatusCounts": {
-      "Interim": 11808
+      "Final": 11808
     },
     "rows": 11808,
     "sourceKey": "daily:20261120",
-    "status": "Interim",
+    "status": "Final",
     "timeTagDistribution": {
       "normal_nzdt": 11808
     },
@@ -766,11 +766,11 @@
     "priceMax": 121.56,
     "priceMin": 19.08,
     "priceStatusCounts": {
-      "Interim": 11808
+      "Final": 11808
     },
     "rows": 11808,
     "sourceKey": "daily:20261121",
-    "status": "Interim",
+    "status": "Final",
     "timeTagDistribution": {
       "normal_nzdt": 11808
     },
@@ -803,11 +803,11 @@
     "priceMax": 133.37,
     "priceMin": 21.22,
     "priceStatusCounts": {
-      "Interim": 11808
+      "Final": 11808
     },
     "rows": 11808,
     "sourceKey": "daily:20261122",
-    "status": "Interim",
+    "status": "Final",
     "timeTagDistribution": {
       "normal_nzdt": 11808
     },

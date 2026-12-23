@@ -636,40 +636,22 @@
       "priceType": "final"
     },
     {
-      "meanPrice": 56.81,
+      "meanPrice": 56.96,
       "month": "2026-11",
       "node": "HAY2201",
       "priceType": "final"
     },
     {
-      "meanPrice": 18.28,
+      "meanPrice": 19.79,
       "month": "2026-11",
       "node": "ISL2201",
       "priceType": "final"
     },
     {
-      "meanPrice": 69.24,
+      "meanPrice": 69.15,
       "month": "2026-11",
       "node": "OTA2201",
       "priceType": "final"
-    },
-    {
-      "meanPrice": 57.89,
-      "month": "2026-11",
-      "node": "HAY2201",
-      "priceType": "interim"
-    },
-    {
-      "meanPrice": 29.35,
-      "month": "2026-11",
-      "node": "ISL2201",
-      "priceType": "interim"
-    },
-    {
-      "meanPrice": 68.63,
-      "month": "2026-11",
-      "node": "OTA2201",
-      "priceType": "interim"
     }
   ]
 }

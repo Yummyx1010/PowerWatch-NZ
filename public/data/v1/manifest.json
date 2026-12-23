@@ -1,6 +1,6 @@
 {
   "coverage": {
-    "finalDays": 1084,
+    "finalDays": 1087,
     "firstFinalDate": "2023-11-01",
     "gapDays": 31,
     "gaps": [
@@ -9,9 +9,9 @@
         "start": "2025-12-01"
       }
     ],
-    "interimDays": 3,
-    "lastFinalDate": "2026-11-19",
-    "lastInterimDate": "2026-11-22",
+    "interimDays": 0,
+    "lastFinalDate": "2026-11-22",
+    "lastInterimDate": null,
     "requestedEnd": "2026-11-22",
     "requestedStart": "2023-11-01"
   },

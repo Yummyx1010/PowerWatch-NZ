@@ -1,6 +1,6 @@
 {
   "coverage": {
-    "finalDays": 1084,
+    "finalDays": 1087,
     "firstFinalDate": "2023-11-01",
     "gapDays": 31,
     "gaps": [
@@ -9,9 +9,9 @@
         "start": "2025-12-01"
       }
     ],
-    "interimDays": 3,
-    "lastFinalDate": "2026-11-19",
-    "lastInterimDate": "2026-11-22",
+    "interimDays": 0,
+    "lastFinalDate": "2026-11-22",
+    "lastInterimDate": null,
     "requestedEnd": "2026-11-22",
     "requestedStart": "2023-11-01"
   },
@@ -31,8 +31,8 @@
       "lastModified": "Fri, 12 Jan 2024 00:44:09 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202311_final.parquet",
-        "data/processed/prices_202311_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202311_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202311_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -53,8 +53,8 @@
       "lastModified": "Fri, 12 Jan 2024 00:44:29 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202312_final.parquet",
-        "data/processed/prices_202312_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202312_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202312_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -75,8 +75,8 @@
       "lastModified": "Tue, 06 Feb 2024 20:23:37 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202401_final.parquet",
-        "data/processed/prices_202401_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202401_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202401_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -97,8 +97,8 @@
       "lastModified": "Wed, 06 Mar 2024 05:43:12 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202402_final.parquet",
-        "data/processed/prices_202402_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202402_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202402_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -119,8 +119,8 @@
       "lastModified": "Fri, 05 Apr 2024 13:58:45 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202403_final.parquet",
-        "data/processed/prices_202403_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202403_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202403_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -141,8 +141,8 @@
       "lastModified": "Sun, 05 May 2024 14:58:57 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202404_final.parquet",
-        "data/processed/prices_202404_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202404_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202404_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -163,8 +163,8 @@
       "lastModified": "Wed, 05 Jun 2024 14:58:40 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202405_final.parquet",
-        "data/processed/prices_202405_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202405_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202405_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -185,8 +185,8 @@
       "lastModified": "Fri, 05 Jul 2024 14:58:43 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202406_final.parquet",
-        "data/processed/prices_202406_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202406_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202406_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -207,8 +207,8 @@
       "lastModified": "Mon, 05 Aug 2024 14:58:51 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202407_final.parquet",
-        "data/processed/prices_202407_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202407_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202407_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -229,8 +229,8 @@
       "lastModified": "Thu, 05 Sep 2024 14:58:39 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202408_final.parquet",
-        "data/processed/prices_202408_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202408_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202408_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -251,8 +251,8 @@
       "lastModified": "Sat, 05 Oct 2024 13:58:36 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202409_final.parquet",
-        "data/processed/prices_202409_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202409_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202409_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -273,8 +273,8 @@
       "lastModified": "Tue, 05 Nov 2024 13:58:32 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202410_final.parquet",
-        "data/processed/prices_202410_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202410_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202410_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -295,8 +295,8 @@
       "lastModified": "Thu, 05 Dec 2024 13:58:35 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202411_final.parquet",
-        "data/processed/prices_202411_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202411_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202411_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -317,8 +317,8 @@
       "lastModified": "Sun, 05 Jan 2025 13:58:37 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202412_final.parquet",
-        "data/processed/prices_202412_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202412_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202412_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -339,8 +339,8 @@
       "lastModified": "Wed, 05 Feb 2025 13:58:34 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202501_final.parquet",
-        "data/processed/prices_202501_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202501_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202501_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -361,8 +361,8 @@
       "lastModified": "Wed, 05 Mar 2025 13:58:35 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202502_final.parquet",
-        "data/processed/prices_202502_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202502_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202502_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -383,8 +383,8 @@
       "lastModified": "Sat, 05 Apr 2025 14:58:37 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202503_final.parquet",
-        "data/processed/prices_202503_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202503_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202503_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -405,8 +405,8 @@
       "lastModified": "Mon, 05 May 2025 14:58:35 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202504_final.parquet",
-        "data/processed/prices_202504_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202504_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202504_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -427,8 +427,8 @@
       "lastModified": "Thu, 05 Jun 2025 14:58:35 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202505_final.parquet",
-        "data/processed/prices_202505_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202505_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202505_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -449,8 +449,8 @@
       "lastModified": "Sat, 05 Jul 2025 14:58:41 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202506_final.parquet",
-        "data/processed/prices_202506_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202506_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202506_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -471,8 +471,8 @@
       "lastModified": "Tue, 05 Aug 2025 14:58:37 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202507_final.parquet",
-        "data/processed/prices_202507_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202507_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202507_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -493,8 +493,8 @@
       "lastModified": "Fri, 05 Sep 2025 14:58:35 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202508_final.parquet",
-        "data/processed/prices_202508_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202508_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202508_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -515,8 +515,8 @@
       "lastModified": "Sun, 05 Oct 2025 13:58:33 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202509_final.parquet",
-        "data/processed/prices_202509_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202509_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202509_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -537,8 +537,8 @@
       "lastModified": "Wed, 05 Nov 2025 13:58:36 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202510_final.parquet",
-        "data/processed/prices_202510_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202510_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202510_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -559,8 +559,8 @@
       "lastModified": "Fri, 05 Dec 2025 14:03:39 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202511_final.parquet",
-        "data/processed/prices_202511_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202511_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202511_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -600,8 +600,8 @@
       "lastModified": "Thu, 05 Feb 2026 13:58:36 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202601_final.parquet",
-        "data/processed/prices_202601_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202601_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202601_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -622,8 +622,8 @@
       "lastModified": "Thu, 05 Mar 2026 13:58:30 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202602_final.parquet",
-        "data/processed/prices_202602_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202602_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202602_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -644,8 +644,8 @@
       "lastModified": "Sun, 05 Apr 2026 14:58:38 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202603_final.parquet",
-        "data/processed/prices_202603_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202603_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202603_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -666,8 +666,8 @@
       "lastModified": "Tue, 05 May 2026 14:58:30 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202604_final.parquet",
-        "data/processed/prices_202604_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202604_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202604_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -688,8 +688,8 @@
       "lastModified": "Fri, 05 Jun 2026 14:58:29 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202605_final.parquet",
-        "data/processed/prices_202605_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202605_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202605_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -710,8 +710,8 @@
       "lastModified": "Sun, 05 Jul 2026 14:58:31 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202606_final.parquet",
-        "data/processed/prices_202606_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202606_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202606_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -732,8 +732,8 @@
       "lastModified": "Wed, 05 Aug 2026 14:58:30 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202607_final.parquet",
-        "data/processed/prices_202607_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202607_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202607_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -754,8 +754,8 @@
       "lastModified": "Sat, 05 Sep 2026 14:58:31 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202608_final.parquet",
-        "data/processed/prices_202608_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202608_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202608_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -776,8 +776,8 @@
       "lastModified": "Mon, 05 Oct 2026 13:59:35 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202609_final.parquet",
-        "data/processed/prices_202609_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202609_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202609_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -798,8 +798,8 @@
       "lastModified": "Thu, 05 Nov 2026 13:58:29 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202610_final.parquet",
-        "data/processed/prices_202610_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202610_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202610_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -820,8 +820,8 @@
       "lastModified": "Mon, 02 Nov 2026 18:06:49 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -842,8 +842,8 @@
       "lastModified": "Tue, 03 Nov 2026 18:06:29 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -864,8 +864,8 @@
       "lastModified": "Wed, 04 Nov 2026 18:05:03 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -886,8 +886,8 @@
       "lastModified": "Thu, 05 Nov 2026 18:07:15 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -908,8 +908,8 @@
       "lastModified": "Fri, 06 Nov 2026 18:06:28 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -930,8 +930,8 @@
       "lastModified": "Mon, 09 Nov 2026 18:05:51 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -952,8 +952,8 @@
       "lastModified": "Mon, 09 Nov 2026 18:06:01 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -974,8 +974,8 @@
       "lastModified": "Mon, 09 Nov 2026 18:06:08 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -996,8 +996,8 @@
       "lastModified": "Tue, 10 Nov 2026 18:06:34 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1018,8 +1018,8 @@
       "lastModified": "Wed, 11 Nov 2026 18:05:18 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1040,8 +1040,8 @@
       "lastModified": "Thu, 12 Nov 2026 18:07:17 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1062,8 +1062,8 @@
       "lastModified": "Fri, 13 Nov 2026 18:07:05 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1084,8 +1084,8 @@
       "lastModified": "Mon, 16 Nov 2026 18:08:40 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1106,8 +1106,8 @@
       "lastModified": "Mon, 16 Nov 2026 18:08:54 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1128,8 +1128,8 @@
       "lastModified": "Mon, 16 Nov 2026 18:09:08 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1150,8 +1150,8 @@
       "lastModified": "Tue, 17 Nov 2026 18:06:26 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1172,8 +1172,8 @@
       "lastModified": "Wed, 18 Nov 2026 18:06:45 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1194,8 +1194,8 @@
       "lastModified": "Thu, 19 Nov 2026 18:07:30 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1208,16 +1208,16 @@
       "bytes": 329960,
       "coverageEnd": "2026-11-19",
       "coverageStart": "2026-11-19",
-      "etag": null,
+      "etag": "0x8DF473114FD20C1",
       "filename": "20261119_FinalEnergyPrices.csv",
       "issue": null,
       "key": "daily:20261119",
       "kind": "daily_final",
-      "lastModified": null,
+      "lastModified": "Fri, 20 Nov 2026 18:07:04 GMT",
       "note": null,
       "outputs": [
-        "data/processed/prices_202611_final.parquet",
-        "data/processed/prices_202611_final.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
       "priceStatus": "Final",
       "processed": true,
@@ -1230,67 +1230,67 @@
       "bytes": 329606,
       "coverageEnd": "2026-11-20",
       "coverageStart": "2026-11-20",
-      "etag": "0x8DF47311827F126",
-      "filename": "20261120_FinalEnergyPrices_I.csv",
+      "etag": "0x8DF498C7F60A3B1",
+      "filename": "20261120_FinalEnergyPrices.csv",
       "issue": null,
       "key": "daily:20261120",
-      "kind": "daily_interim",
-      "lastModified": "Fri, 20 Nov 2026 18:07:09 GMT",
-      "note": "interim_prices",
+      "kind": "daily_final",
+      "lastModified": "Mon, 23 Nov 2026 18:06:29 GMT",
+      "note": null,
       "outputs": [
-        "data/processed/prices_202611_interim.parquet",
-        "data/processed/prices_202611_interim.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
-      "priceStatus": "Interim",
+      "priceStatus": "Final",
       "processed": true,
       "processedSha256": "8c8a20001d8cea57b3b2394284c6ca57550ee3096806b2e93f2872a45308e838",
       "sha256": "8c8a20001d8cea57b3b2394284c6ca57550ee3096806b2e93f2872a45308e838",
-      "status": "interim",
-      "url": "https://emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices/20261120_FinalEnergyPrices_I.csv"
+      "status": "ok",
+      "url": "https://emidatasets.blob.core.windows.net/publicdata/Datasets/Wholesale/DispatchAndPricing/FinalEnergyPrices/20261120_FinalEnergyPrices.csv"
     },
     {
       "bytes": 329177,
       "coverageEnd": "2026-11-21",
       "coverageStart": "2026-11-21",
-      "etag": "0x8DF47FA2C790EB8",
-      "filename": "20261121_FinalEnergyPrices_I.csv",
+      "etag": "0x8DF498C82FAC388",
+      "filename": "20261121_FinalEnergyPrices.csv",
       "issue": null,
       "key": "daily:20261121",
-      "kind": "daily_interim",
-      "lastModified": "Sat, 21 Nov 2026 18:06:32 GMT",
-      "note": "interim_prices",
+      "kind": "daily_final",
+      "lastModified": "Mon, 23 Nov 2026 18:06:35 GMT",
+      "note": null,
       "outputs": [
-        "data/processed/prices_202611_interim.parquet",
-        "data/processed/prices_202611_interim.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
-      "priceStatus": "Interim",
+      "priceStatus": "Final",
       "processed": true,
       "processedSha256": "ce13aae44f622f0cf6e73027fb73593c720ab0c097b889d0aa912f3ab96960f8",
       "sha256": "ce13aae44f622f0cf6e73027fb73593c720ab0c097b889d0aa912f3ab96960f8",
-      "status": "interim",
-      "url": "https://emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices/20261121_FinalEnergyPrices_I.csv"
+      "status": "ok",
+      "url": "https://emidatasets.blob.core.windows.net/publicdata/Datasets/Wholesale/DispatchAndPricing/FinalEnergyPrices/20261121_FinalEnergyPrices.csv"
     },
     {
       "bytes": 329799,
       "coverageEnd": "2026-11-22",
       "coverageStart": "2026-11-22",
-      "etag": null,
-      "filename": "20261122_FinalEnergyPrices_I.csv",
+      "etag": "0x8DF498C8586A9F3",
+      "filename": "20261122_FinalEnergyPrices.csv",
       "issue": null,
       "key": "daily:20261122",
-      "kind": "daily_interim",
-      "lastModified": null,
-      "note": "interim_prices",
+      "kind": "daily_final",
+      "lastModified": "Mon, 23 Nov 2026 18:06:39 GMT",
+      "note": null,
       "outputs": [
-        "data/processed/prices_202611_interim.parquet",
-        "data/processed/prices_202611_interim.csv.gz"
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.parquet",
+        "/home/runner/work/_temp/powerwatch-publish/processed/prices_202611_final.csv.gz"
       ],
-      "priceStatus": "Interim",
+      "priceStatus": "Final",
       "processed": true,
       "processedSha256": "faf06d63e997bb0c33f5d8df429adb86e7e81402299aa1bb2886a3aa801b8436",
       "sha256": "faf06d63e997bb0c33f5d8df429adb86e7e81402299aa1bb2886a3aa801b8436",
-      "status": "interim",
-      "url": "https://emi.ea.govt.nz/Wholesale/Datasets/DispatchAndPricing/FinalEnergyPrices/20261122_FinalEnergyPrices_I.csv"
+      "status": "ok",
+      "url": "https://emidatasets.blob.core.windows.net/publicdata/Datasets/Wholesale/DispatchAndPricing/FinalEnergyPrices/20261122_FinalEnergyPrices.csv"
     }
   ]
 }
