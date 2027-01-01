@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-31T09:46:14Z",
+  "generatedAt": "2027-01-01T10:03:54Z",
   "dataAsOf": "2026-11-23",
   "requestedRange": {
     "start": null,
@@ -78,7 +78,7 @@
       "bytes": 1442279
     },
     "v1/forecasts.json": {
-      "sha256": "27d64388c3dff1056698862a851445568158d7e790f74596bdf0167165a40fbd",
+      "sha256": "9ad43c4fc9b601a7204fa26448950f6bf02f188175f149bc0ca4014f0c62fa73",
       "bytes": 3401453
     },
     "v1/forecast-model.json": {
@@ -86,16 +86,16 @@
       "bytes": 1146908
     },
     "v1/spike-risk.json": {
-      "sha256": "adaa8a432d9b67f79bfce1a364be8eefb456cc8b3afc808ad799f35644a59033",
+      "sha256": "a6703c526249c741a2fb2d5c7a486346c35ba4612922378f8516ffdec1377ba8",
       "bytes": 2790011
     },
     "v1/node-clusters.json": {
-      "sha256": "7a5977e4f38a76d6e0d4c1708bf750fd6855e68cbe4e0eaae8afead41a275cc3",
+      "sha256": "d5318ff48c77a6970d765da3fb052b910202fb2eacd5f2912376ef6cce28ac23",
       "bytes": 38045
     },
     "v1/lstm-benchmark.json": {
-      "sha256": "d5547edfdf67d3be5ca1e514a104adef191502bac581169d8d9faf33887cac82",
-      "bytes": 1913633
+      "sha256": "6cc424312fead2eba5b93f6396253081d4bbd95f6812df3a7736d4f32957e866",
+      "bytes": 1913634
     }
   },
   "researchOnly": {
